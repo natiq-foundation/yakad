@@ -136,3 +136,10 @@ export type {
 
 export { getThemeInitScript } from "./init-script";
 export type { ThemeInitScriptOptions } from "./init-script";
+
+export {
+    colorSchemeNames, createColorScheme, resolveColorOptions,
+    createColorVariables, createColorTheme, createColorThemeCss,
+    createTonalPalettes, colorPaletteTones,
+} from "./color";
+export type { ColorSchemeName, ColorThemeOptions, ColorPaletteName, ColorPaletteTone } from "./color";

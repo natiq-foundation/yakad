@@ -1,6 +1,6 @@
 "use client";
 
-import {
+import React, {
     createContext,
     useCallback,
     useContext,
@@ -20,6 +20,12 @@ import {
     type ResolvedTheme,
 } from "./preferences";
 
+import { sourceColor } from "./color/source";
+import { createColorScheme, resolveColorOptions, type ColorThemeOptions } from "./color/scheme";
+import { getColorRoles } from "./color/roles";
+import { createColorVariables } from "./color/tokens";
+import { applyColorVariables } from "./color/document";
+
 export type { Theme, ResolvedTheme } from "./preferences";
 
 export interface ThemeContextValue {
@@ -30,7 +36,7 @@ export interface ThemeContextValue {
     setTheme: (theme: Theme) => void;
 }
 
-export interface ThemeProviderProps {
+export interface ThemeProviderProps extends ColorThemeOptions {
     children: ReactNode;
     defaultTheme?: Theme;
     storageKey?: string;
@@ -43,6 +49,9 @@ export function ThemeProvider({
     children,
     defaultTheme = "system",
     storageKey = defaultThemeStorageKey,
+    seedColor,
+    colorScheme,
+    contrastLevel,
 }: ThemeProviderProps) {
     const [preference, setPreference] = useState({
         key: storageKey,
@@ -54,6 +63,16 @@ export function ThemeProvider({
     const theme = preference.key === storageKey ? preference.theme : defaultTheme;
     const ready = readyKey === storageKey;
     const resolvedTheme = resolveTheme(theme, systemTheme);
+
+    // Controlled color options; preference storage remains mode-only.
+    const colorOptions = useMemo(() => resolveColorOptions({ seedColor, colorScheme, contrastLevel }),
+        [seedColor, colorScheme, contrastLevel]);
+    const customColors = useMemo(() => {
+        // Leave the baseline stylesheet (and consumer CSS overrides) untouched.
+        if (colorOptions.seedColor === sourceColor.toLowerCase() &&
+            colorOptions.colorScheme === "expressive" && colorOptions.contrastLevel === 0) return null;
+        return createColorVariables(getColorRoles(createColorScheme(resolvedTheme === "dark", colorOptions)));
+    }, [colorOptions, resolvedTheme]);
 
     const setTheme = useCallback((nextTheme: Theme) => {
         setPreference({ key: storageKey, theme: nextTheme });
@@ -101,6 +120,11 @@ export function ThemeProvider({
         // Do not overwrite a pre-paint bootstrap with the server fallback.
         if (ready) applyDocumentTheme(document.documentElement, resolvedTheme);
     }, [ready, resolvedTheme]);
+
+    useEffect(() => {
+        if (!ready || !customColors) return;
+        return applyColorVariables(document.documentElement.style, customColors);
+    }, [ready, customColors]);
 
     const value = useMemo(() => ({
         theme, resolvedTheme, ready, setTheme,

@@ -1,13 +1,16 @@
 {
     "name": "@yakad/ui",
-    "version": "2.0.15",
+    "version": "2.0.17",
     "private": false,
     "author": "Natiq",
     "description": "UI components for NextJS/React",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "style": "styles.css",
-    "files": ["dist", "styles.css"],
+    "files": [
+        "dist",
+        "styles.css"
+    ],
     "keywords": [
         "yakad",
         "react",

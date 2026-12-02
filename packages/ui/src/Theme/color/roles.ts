@@ -88,7 +88,7 @@ type MissingColorRoles = Exclude<ColorRole, typeof colorRoleNames[number]>;
 const missingColorRoles: Record<MissingColorRoles, never> = {};
 void missingColorRoles;
 
-export function getColorRoles(scheme: SchemeExpressive): ColorRoles {
+export function getColorRoles(scheme: Pick<SchemeExpressive, ColorRole>): ColorRoles {
     const roles = {} as ColorRoles;
 
     for (const role of colorRoleNames) {

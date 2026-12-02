@@ -23,3 +23,8 @@ export type {
 } from "./roles";
 
 export { createColorTokens } from "./tokens";
+export { colorSchemeNames, createColorScheme, resolveColorOptions } from "./scheme";
+export type { ColorSchemeName, ColorThemeOptions } from "./scheme";
+export { createColorVariables } from "./tokens";
+export { createColorTheme, createColorThemeCss, createTonalPalettes, colorPaletteTones } from "./theme";
+export type { ColorPaletteName, ColorPaletteTone } from "./theme";

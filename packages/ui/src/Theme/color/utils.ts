@@ -1,9 +1,13 @@
-export function hexToArgb(hex: string): number {
-    const normalized = hex.replace("#", "");
+import { argbFromHex } from "@material/material-color-utilities";
 
-    if (normalized.length !== 6) {
-        throw new Error("Invalid hex color");
+/** Only opaque six-digit sRGB hex colors are accepted. */
+export function normalizeSeedColor(value: string): string {
+    if (typeof value !== "string" || !/^#?[0-9a-f]{6}(?![\s\S])/i.test(value)) {
+        throw new TypeError("Expected an opaque six-digit hex color, e.g. #6750A4");
     }
+    return `#${value.replace(/^#/, "").toLowerCase()}`;
+}
 
-    return parseInt(`ff${normalized}`, 16);
+export function hexToArgb(hex: string): number {
+    return argbFromHex(normalizeSeedColor(hex));
 }
