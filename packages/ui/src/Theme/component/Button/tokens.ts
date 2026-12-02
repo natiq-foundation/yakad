@@ -185,9 +185,9 @@ export const buttonTokens = {
         alternatives: ["round", "square"],
     },
     stateLayer: {
-        hover: "var(--md-sys-state-hover-opacity)",
-        focus: "var(--md-sys-state-focus-opacity)",
-        pressed: "var(--md-sys-state-pressed-opacity)",
+        hover: "var(--md-sys-state-hover-state-layer-opacity)",
+        focus: "var(--md-sys-state-focus-state-layer-opacity)",
+        pressed: "var(--md-sys-state-pressed-state-layer-opacity)",
     },
     motion: {
         shapeChange: "defaultEffects",

@@ -6,6 +6,8 @@
     "description": "UI components for NextJS/React",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
+    "style": "styles.css",
+    "files": ["dist", "styles.css"],
     "keywords": [
         "yakad",
         "react",
@@ -30,7 +32,8 @@
         "build": "npm run clean && tsc && npm run generate:color && npm run generate:theme && npm run copy-files:css && npm run copy-files:svg",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src/**/*.{ts,tsx}",
-        "test": "echo \"No tests specified\" && exit 0",
+        "test": "npm run test:tokens",
+        "test:tokens": "tsx --test tests/theme-tokens.test.ts",
         "prepublishOnly": "npm run lint && npm run test && npm run build && npm run typecheck"
     },
     "dependencies": {

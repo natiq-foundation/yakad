@@ -158,14 +158,14 @@ function resolveComponentTokens(
             if (key === "thickness") {
                 return [
                     key,
-                    "var(--md-sys-state-focus-indicator-thickness)",
+                    "calc(var(--md-sys-state-focus-indicator-thickness) * 1px)",
                 ];
             }
 
             if (key === "offset") {
                 return [
                     key,
-                    "var(--md-sys-state-focus-indicator-outer-offset)",
+                    "calc(var(--md-sys-state-focus-indicator-outer-offset) * 1px)",
                 ];
             }
 
