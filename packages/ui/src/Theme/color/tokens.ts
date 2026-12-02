@@ -8,3 +8,11 @@ export function createColorTokens(roles: ColorRoles) {
         ])
     ) as Record<string, string>;
 }
+
+export function createColorVariables(roles: ColorRoles) {
+    return Object.fromEntries(
+        Object.entries(createColorTokens(roles)).map(([name, value]) => [
+            `--md-sys-color-${name}`, value,
+        ])
+    ) as Record<string, string>;
+}

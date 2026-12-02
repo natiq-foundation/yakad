@@ -1,3 +1,3 @@
-:root {
+:root, :root[data-yakad-theme="light"] {
     color-scheme: light;
 }

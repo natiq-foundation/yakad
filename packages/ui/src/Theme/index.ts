@@ -133,3 +133,6 @@ export type {
     DividerTokens,
 } from "./component";
 
+
+export { getThemeInitScript } from "./init-script";
+export type { ThemeInitScriptOptions } from "./init-script";
