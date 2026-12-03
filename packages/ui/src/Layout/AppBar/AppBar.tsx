@@ -1,5 +1,10 @@
-
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import {
+    forwardRef,
+    useEffect,
+    useState,
+    type ComponentPropsWithoutRef,
+    type ReactNode,
+} from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import styles from "./AppBar.module.css";
 
@@ -22,6 +27,8 @@ const appBarVariants = cva(styles.root, {
     },
 });
 
+export type AppBarScrollTarget = Window | HTMLElement;
+
 export type AppBarProps = Omit<
     ComponentPropsWithoutRef<"header">,
     "children"
@@ -30,32 +37,66 @@ export type AppBarProps = Omit<
         headline: ReactNode;
         leading?: ReactNode;
         actions?: ReactNode;
+        /** Track scroll position on the window or a scrollable element. */
+        trackScroll?: boolean;
+        /** Scroll source. Defaults to the window when trackScroll is enabled. */
+        scrollTarget?: AppBarScrollTarget | null;
+        /** Number of pixels that must be scrolled before the elevated state appears. */
+        scrollThreshold?: number;
     };
 
 const AppBar = forwardRef<HTMLElement, AppBarProps>(
     (
         {
             variant = "small",
-            scrolled = false,
+            scrolled,
             headline,
             leading,
             actions,
+            trackScroll = false,
+            scrollTarget,
+            scrollThreshold = 0,
             className,
             ...headerProps
         },
         ref
     ) => {
+        const [trackedScroll, setTrackedScroll] = useState(false);
         const currentVariant = variant ?? "small";
         const isExpanded =
             currentVariant === "medium" || currentVariant === "large";
+        const isScrolled = scrolled ?? (trackScroll && trackedScroll);
+
+        useEffect(() => {
+            if (!trackScroll || typeof window === "undefined") return;
+
+            const target = scrollTarget ?? window;
+            const updateScrollState = () => {
+                const scrollTop =
+                    target === window
+                        ? (target as Window).scrollY
+                        : (target as HTMLElement).scrollTop;
+                const threshold = Number.isFinite(scrollThreshold)
+                    ? Math.max(0, scrollThreshold)
+                    : 0;
+                setTrackedScroll(scrollTop > threshold);
+            };
+
+            updateScrollState();
+            target.addEventListener("scroll", updateScrollState, { passive: true });
+            return () => {
+                target.removeEventListener("scroll", updateScrollState);
+            };
+        }, [trackScroll, scrollTarget, scrollThreshold]);
 
         return (
             <header
                 ref={ref}
+                data-scrolled={isScrolled ? "true" : "false"}
                 className={[
                     appBarVariants({
                         variant: currentVariant,
-                        scrolled,
+                        scrolled: isScrolled,
                     }),
                     className,
                 ]

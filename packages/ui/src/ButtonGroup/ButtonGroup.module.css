@@ -1,0 +1,63 @@
+.root {
+    display: inline-flex;
+    align-items: stretch;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.horizontal {
+    flex-direction: row;
+}
+
+.vertical {
+    flex-direction: column;
+}
+
+.root > * {
+    position: relative;
+    min-width: 0;
+}
+
+.root > *:focus-visible {
+    z-index: 1;
+}
+
+.text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--yakad-spacing-small, 0.5rem);
+    box-sizing: border-box;
+    min-height: 40px;
+    padding-inline: var(--yakad-spacing-medium, 0.75rem);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-size: var(--md-sys-typescale-label-large-size);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.text :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex-shrink: 0;
+}
+
+.separator {
+    align-self: stretch;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.horizontal > .separator {
+    height: auto;
+}
+
+.vertical > .separator {
+    width: auto;
+}

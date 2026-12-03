@@ -1,4 +1,3 @@
-
 import React, { forwardRef } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -29,12 +28,17 @@ const buttonVariants = cva(styles.root, {
             true: styles.disabled,
             false: null,
         },
+        iconOnly: {
+            true: styles.iconOnly,
+            false: null,
+        },
     },
     defaultVariants: {
         variant: "filled",
         size: "medium",
         shape: buttonTokens.shape.default,
         disabled: false,
+        iconOnly: false,
     },
 });
 
@@ -69,9 +73,11 @@ const Button = forwardRef<HTMLElement, ButtonProps>((props, ref) => {
             size,
             shape,
             disabled = false,
+            iconOnly,
             className,
             children,
             tabIndex,
+            "aria-disabled": ariaDisabled,
             ...slotProps
         } = props;
 
@@ -80,20 +86,22 @@ const Button = forwardRef<HTMLElement, ButtonProps>((props, ref) => {
         return (
             <Slot
                 ref={ref}
+                {...slotProps}
                 className={[
                     buttonVariants({
                         variant,
                         size,
                         shape,
                         disabled,
+                        iconOnly,
                     }),
                     className,
                 ]
                     .filter(Boolean)
                     .join(" ")}
-                aria-disabled={disabled || undefined}
+                aria-disabled={disabled || ariaDisabled || undefined}
+                data-disabled={disabled ? "" : undefined}
                 tabIndex={disabled ? -1 : tabIndex}
-                {...slotProps}
             >
                 {children}
             </Slot>
@@ -105,6 +113,7 @@ const Button = forwardRef<HTMLElement, ButtonProps>((props, ref) => {
         size,
         shape,
         disabled = false,
+        iconOnly,
         className,
         type = "button",
         ...buttonProps
@@ -121,6 +130,7 @@ const Button = forwardRef<HTMLElement, ButtonProps>((props, ref) => {
                     size,
                     shape,
                     disabled,
+                    iconOnly,
                 }),
                 className,
             ]
@@ -133,4 +143,25 @@ const Button = forwardRef<HTMLElement, ButtonProps>((props, ref) => {
 
 Button.displayName = "Button";
 
-export { Button, buttonVariants };
+export type IconButtonProps = Omit<NativeButtonProps, "children" | "iconOnly"> & {
+    /** Accessible name describing the icon action. */
+    "aria-label": string;
+    children: React.ReactNode;
+};
+
+const IconButton = forwardRef<HTMLElement, IconButtonProps>(
+    ({ variant = "text", size = "small", shape = "round", ...props }, ref) => (
+        <Button
+            {...props}
+            ref={ref}
+            variant={variant}
+            size={size}
+            shape={shape}
+            iconOnly
+        />
+    )
+);
+
+IconButton.displayName = "IconButton";
+
+export { Button, IconButton, buttonVariants };

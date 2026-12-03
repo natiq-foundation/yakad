@@ -13,6 +13,7 @@ export * from "./Hr/Hr";
 // UI Components
 export * from "./Table/Table";
 export * from "./Button/Button";
+export * from "./ButtonGroup/ButtonGroup";
 export * from "./SvgIcon/SvgIcon";
 export * from "./Text/TextField";
 export * from "./Label/Label"

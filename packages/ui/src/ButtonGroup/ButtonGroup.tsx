@@ -2,99 +2,84 @@ import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Divider } from "../Divider/Divider";
+import styles from "./ButtonGroup.module.css";
 
-
-
-const buttonGroupVariants = cva(
-    "flex w-fit items-stretch [&>*]:focus-visible:z-10",
-    {
-        variants: {
-            orientation: {
-                horizontal: "flex-row",
-                vertical: "flex-col",
-            },
+const buttonGroupVariants = cva(styles.root, {
+    variants: {
+        orientation: {
+            horizontal: styles.horizontal,
+            vertical: styles.vertical,
         },
-        defaultVariants: {
-            orientation: "horizontal",
-        },
-    }
-);
+    },
+    defaultVariants: {
+        orientation: "horizontal",
+    },
+});
+
+export type ButtonGroupProps = React.ComponentPropsWithoutRef<"div"> &
+    VariantProps<typeof buttonGroupVariants>;
 
 function ButtonGroup({
     className,
-    orientation,
+    orientation = "horizontal",
     ...props
-}: React.ComponentProps<"div"> &
-    VariantProps<typeof buttonGroupVariants>) {
-    const buttonGroupClassName = [
-        buttonGroupVariants({ orientation }),
-        className,
-    ]
-        .filter(Boolean)
-        .join(" ");
-
+}: ButtonGroupProps) {
     return (
         <div
             role="group"
             data-slot="button-group"
             data-orientation={orientation}
-            className={buttonGroupClassName}
+            className={[buttonGroupVariants({ orientation }), className]
+                .filter(Boolean)
+                .join(" ")}
             {...props}
         />
     );
 }
+
+export type ButtonGroupTextProps = React.ComponentPropsWithoutRef<"div"> & {
+    asChild?: boolean;
+};
 
 function ButtonGroupText({
     className,
     asChild = false,
     ...props
-}: React.ComponentProps<"div"> & {
-    asChild?: boolean;
-}) {
-    const Comp = asChild ? Slot : "div";
-
-    const buttonGroupTextClassName = [
-        "bg-muted flex items-center gap-2 rounded-md border px-4 text-sm font-medium shadow-xs",
-        "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
-        className,
-    ]
-        .filter(Boolean)
-        .join(" ");
+}: ButtonGroupTextProps) {
+    const Component = asChild ? Slot : "div";
 
     return (
-        <Comp
+        <Component
             data-slot="button-group-text"
-            className={buttonGroupTextClassName}
+            className={[styles.text, className].filter(Boolean).join(" ")}
             {...props}
         />
     );
 }
+
+export type ButtonGroupSeparatorProps = Omit<
+    React.ComponentProps<typeof Divider>,
+    "orientation"
+> & {
+    orientation?: "horizontal" | "vertical";
+};
 
 function ButtonGroupSeparator({
     className,
     orientation = "vertical",
     ...props
-}: React.ComponentProps<typeof Divider>) {
-    const buttonGroupSeparatorClassName = [
-        "bg-border relative !m-0 self-stretch",
-        "data-[orientation=vertical]:h-auto",
-        className,
-    ]
-        .filter(Boolean)
-        .join(" ");
-
+}: ButtonGroupSeparatorProps) {
     return (
         <Divider
             data-slot="button-group-separator"
             orientation={orientation}
-            className={buttonGroupSeparatorClassName}
+            decorative
+            className={[styles.separator, className]
+                .filter(Boolean)
+                .join(" ")}
             {...props}
         />
     );
 }
 
-export {
-    ButtonGroup,
-    ButtonGroupSeparator,
-    ButtonGroupText,
-};
+export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText };

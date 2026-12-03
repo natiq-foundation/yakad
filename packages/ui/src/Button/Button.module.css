@@ -23,6 +23,7 @@
     box-sizing: border-box;
 
     min-height: var(--button-container-height);
+    min-width: 64px;
     padding-block: var(--button-content-padding-block);
     padding-inline: var(--button-content-padding-inline);
     gap: var(--button-icon-label-space);
@@ -299,6 +300,14 @@
     --button-shape-round: var(--md-comp-button-sizes-extra-large-container-shape-round);
     --button-shape-square: var(--md-comp-button-sizes-extra-large-container-shape-square);
     --button-pressed-container-shape: var(--md-comp-button-sizes-extra-large-pressed-container-shape);
+}
+
+.iconOnly {
+    width: var(--button-container-height);
+    min-width: var(--button-container-height);
+    height: var(--button-container-height);
+    padding-inline: 0;
+    gap: 0;
 }
 
 .round {
