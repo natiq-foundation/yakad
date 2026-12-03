@@ -15,8 +15,8 @@
     height: var(--md-comp-text-field-container-height);
     min-width: 0;
     transition:
-        background-color 150ms linear,
-        border-color 150ms linear;
+        background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
 }
 
 .filled .control {
@@ -78,9 +78,9 @@
     transform: translateY(-50%);
     transform-origin: top left;
     transition:
-        top 150ms linear,
-        transform 150ms linear,
-        color 150ms linear;
+        top var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
 }
 
 .input:focus+.label,

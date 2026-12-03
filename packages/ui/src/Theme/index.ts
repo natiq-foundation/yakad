@@ -20,6 +20,7 @@ export type {
 
 export {
     typographyTokens,
+    emphasizedTypographyTokens,
     typefaceTokens,
 } from "./typography";
 
@@ -28,6 +29,8 @@ export type {
     TypographyRole,
     TypographySize,
     TypefaceToken,
+    TypographyStyle,
+    TypographyScale,
 } from "./typography";
 
 export {
@@ -41,6 +44,7 @@ export type {
 
 export {
     elevationTokens,
+    elevationSurfaceRoles,
 } from "./elevation";
 
 export type {
@@ -51,6 +55,9 @@ export type {
 export {
     motionScheme,
     motionTokens,
+    motionSystemTokens,
+    motionDurationTokens,
+    motionEasingTokens,
 } from "./motion";
 
 
@@ -60,6 +67,8 @@ export type {
     MotionTokens,
     MotionSpeed,
     MotionProperty,
+    MotionDurationToken,
+    MotionEasingToken,
 } from "./motion";
 
 export {
@@ -73,12 +82,17 @@ export type {
 
 export {
     layoutTokens,
+    windowSizeClassBreakpoints,
+    getWindowWidthSizeClass,
+    getWindowHeightSizeClass,
 } from "./layout";
 
 export type {
     LayoutTokens,
     SpacingToken,
     BreakpointToken,
+    WindowWidthSizeClass,
+    WindowHeightSizeClass,
 } from "./layout";
 
 export {

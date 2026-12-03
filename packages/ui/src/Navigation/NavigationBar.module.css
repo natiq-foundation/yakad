@@ -108,7 +108,7 @@
     background-color: transparent;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 150ms linear;
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-linear);
 }
 
 .item[data-active="true"] .stateLayer {

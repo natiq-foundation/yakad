@@ -2,6 +2,9 @@
 export {
     motionScheme,
     motionTokens,
+    motionSystemTokens,
+    motionDurationTokens,
+    motionEasingTokens,
 } from "./tokens";
 
 export type {
@@ -9,4 +12,6 @@ export type {
     MotionTokens,
     MotionSpeed,
     MotionProperty,
+    MotionDurationToken,
+    MotionEasingToken,
 } from "./tokens";

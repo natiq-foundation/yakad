@@ -5,3 +5,14 @@ export type {
     SpacingToken,
     BreakpointToken,
 } from "./tokens";
+
+export {
+    windowSizeClassBreakpoints,
+    getWindowWidthSizeClass,
+    getWindowHeightSizeClass,
+} from "./window-size-class";
+
+export type {
+    WindowWidthSizeClass,
+    WindowHeightSizeClass,
+} from "./window-size-class";

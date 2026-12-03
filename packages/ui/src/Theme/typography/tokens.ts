@@ -127,3 +127,56 @@ export type TypographyTokens = typeof typographyTokens;
 export type TypographyRole = keyof TypographyTokens;
 export type TypographySize<R extends TypographyRole> =
     keyof TypographyTokens[R];
+
+export interface TypographyStyle {
+    fontFamily: TypefaceToken;
+    fontSize: string;
+    lineHeight: string;
+    fontWeight: number;
+    letterSpacing: string | number;
+}
+
+export type TypographyScale = {
+    [Role in TypographyRole]: Record<"large" | "medium" | "small", TypographyStyle>;
+};
+
+function emphasized(
+    style: TypographyStyle,
+    fontWeight: number,
+    letterSpacing: string | number = style.letterSpacing,
+): TypographyStyle {
+    return { ...style, fontWeight, letterSpacing };
+}
+
+/**
+ * Material 3 Expressive's emphasized companion styles.
+ * Size and line-height intentionally match the baseline scale so emphasis
+ * does not cause layout reflow when a component changes state.
+ */
+export const emphasizedTypographyTokens: TypographyScale = {
+    display: {
+        large: emphasized(typographyTokens.display.large, 500, "0rem"),
+        medium: emphasized(typographyTokens.display.medium, 500, "0rem"),
+        small: emphasized(typographyTokens.display.small, 500, "0rem"),
+    },
+    headline: {
+        large: emphasized(typographyTokens.headline.large, 500, "0rem"),
+        medium: emphasized(typographyTokens.headline.medium, 500, "0rem"),
+        small: emphasized(typographyTokens.headline.small, 500, "0rem"),
+    },
+    title: {
+        large: emphasized(typographyTokens.title.large, 500, "0rem"),
+        medium: emphasized(typographyTokens.title.medium, 700, "0.009375rem"),
+        small: emphasized(typographyTokens.title.small, 700, "0.00625rem"),
+    },
+    body: {
+        large: emphasized(typographyTokens.body.large, 500, "0.009375rem"),
+        medium: emphasized(typographyTokens.body.medium, 500, "0.015625rem"),
+        small: emphasized(typographyTokens.body.small, 500, "0.025rem"),
+    },
+    label: {
+        large: emphasized(typographyTokens.label.large, 700, "0.00625rem"),
+        medium: emphasized(typographyTokens.label.medium, 700, "0.03125rem"),
+        small: emphasized(typographyTokens.label.small, 700, "0.03125rem"),
+    },
+};

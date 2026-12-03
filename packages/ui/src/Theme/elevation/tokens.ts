@@ -1,4 +1,8 @@
 
+import type { ColorRole } from "../color/roles";
+
+export type ElevationLevel = "level0" | "level1" | "level2" | "level3" | "level4" | "level5";
+
 export const elevationTokens = {
     level0: {
         value: 0,
@@ -27,4 +31,17 @@ export const elevationTokens = {
 } as const;
 
 export type ElevationTokens = typeof elevationTokens;
-export type ElevationLevel = keyof ElevationTokens;
+
+/**
+ * YAKAD's suggested surface-role progression for layered surfaces.
+ * Material surface-container roles are not rigidly bound to elevation levels;
+ * consumers may choose a different role for a particular component.
+ */
+export const elevationSurfaceRoles = {
+    level0: "surface",
+    level1: "surfaceContainerLow",
+    level2: "surfaceContainer",
+    level3: "surfaceContainerHigh",
+    level4: "surfaceContainerHighest",
+    level5: "surfaceContainerHighest",
+} as const satisfies Record<ElevationLevel, ColorRole>;

@@ -2,17 +2,21 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { themeTokens } from "./theme";
 import { createCssRule, flattenTokens, type CssVariables } from "./utils/css";
-import { typographyTokens, typefaceTokens } from "./typography/tokens";
+import {
+    typographyTokens,
+    emphasizedTypographyTokens,
+    typefaceTokens,
+    type TypographyScale,
+} from "./typography/tokens";
 
-function createTypographyVariables(): CssVariables {
-    const variables: CssVariables = {
-        "--md-ref-typeface-brand": typefaceTokens.brand,
-        "--md-ref-typeface-plain": typefaceTokens.plain,
-    };
-
-    for (const [role, sizes] of Object.entries(typographyTokens)) {
+function addTypographyScaleVariables(
+    variables: CssVariables,
+    scale: TypographyScale,
+    prefixBase: string,
+): void {
+    for (const [role, sizes] of Object.entries(scale)) {
         for (const [size, properties] of Object.entries(sizes)) {
-            const prefix = `--md-sys-typescale-${role}-${size}`;
+            const prefix = `${prefixBase}-${role}-${size}`;
 
             variables[`${prefix}-font`] = `var(--md-ref-typeface-${properties.fontFamily})`;
             variables[`${prefix}-size`] = properties.fontSize;
@@ -21,6 +25,20 @@ function createTypographyVariables(): CssVariables {
             variables[`${prefix}-tracking`] = properties.letterSpacing;
         }
     }
+}
+
+function createTypographyVariables(): CssVariables {
+    const variables: CssVariables = {
+        "--md-ref-typeface-brand": typefaceTokens.brand,
+        "--md-ref-typeface-plain": typefaceTokens.plain,
+    };
+
+    addTypographyScaleVariables(variables, typographyTokens, "--md-sys-typescale");
+    addTypographyScaleVariables(
+        variables,
+        emphasizedTypographyTokens,
+        "--md-sys-typescale-emphasized",
+    );
 
     return variables;
 }
@@ -42,7 +60,14 @@ export function createThemeVariables(): CssVariables {
                 token.value,
             ])
         ),
+        ...Object.fromEntries(
+            Object.entries(themeTokens.elevationSurfaceRoles).map(([level, role]) => [
+                `--yakad-elevation-${level}-surface`,
+                `var(--md-sys-color-${role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)})`,
+            ])
+        ),
         ...flattenTokens(themeTokens.motion, "--yakad-motion"),
+        ...flattenTokens(themeTokens.motionSystem, "--md-sys-motion"),
         ...flattenTokens(themeTokens.state, "--md-sys-state"),
         ...flattenTokens(themeTokens.layout.spacing, "--yakad-spacing"),
         ...flattenTokens(themeTokens.layout.breakpoint, "--yakad-breakpoint"),
