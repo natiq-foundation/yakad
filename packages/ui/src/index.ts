@@ -22,3 +22,6 @@ export * from "./CheckBox/CheckBox";
 export * from "./Radio/Radio";
 // Overlays
 export * from "./Avatar/Avatar";
+
+// Foundational primitives
+export * from "./Primitives";
