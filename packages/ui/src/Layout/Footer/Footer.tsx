@@ -1,9 +1,13 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
-import { spacingTokens, type YakadSpacing } from "../../Types/spacing";
 import type { FlexAlign, FlexJustify } from "../Flex/Flex";
 import styles from "./Footer.module.css";
+import {
+    createResponsiveStyleVariables,
+    type LayoutSpacingValue,
+    type ResponsiveValue,
+} from "../responsive";
 
 export type FooterPosition = "static" | "sticky" | "fixed";
 
@@ -12,18 +16,22 @@ export type FooterScrollBehavior = "none" | "hide-on-scroll";
 export interface FooterProps extends React.ComponentProps<"footer"> {
     align?: FlexAlign;
     justify?: FlexJustify;
-    gap?: YakadSpacing;
+    gap?: ResponsiveValue<LayoutSpacingValue>;
+    paddingInline?: ResponsiveValue<LayoutSpacingValue>;
+    paddingBlock?: ResponsiveValue<LayoutSpacingValue>;
     wrap?: boolean;
     position?: FooterPosition;
     scrollBehavior?: FooterScrollBehavior;
     blur?: boolean;
-    contentMaxWidth?: React.CSSProperties["maxWidth"];
+    contentMaxWidth?: ResponsiveValue<NonNullable<React.CSSProperties["maxWidth"]>>;
 }
 
 export function Footer({
     align = "center",
     justify = "between",
     gap = "medium",
+    paddingInline,
+    paddingBlock,
     wrap = true,
     position = "static",
     scrollBehavior = "none",
@@ -71,6 +79,35 @@ export function Footer({
         };
     }, [scrollBehavior]);
 
+    const {
+        paddingInline: stylePaddingInline,
+        paddingBlock: stylePaddingBlock,
+        ...otherStyle
+    } = style ?? {};
+    const footerStyle = {
+        ...otherStyle,
+        ...createResponsiveStyleVariables(
+            paddingInline ?? stylePaddingInline,
+            "--yakad-footer-padding-inline",
+        ),
+        ...createResponsiveStyleVariables(
+            paddingBlock ?? stylePaddingBlock,
+            "--yakad-footer-padding-block",
+        ),
+    } as React.CSSProperties;
+    const contentStyle = {
+        maxWidth: undefined,
+        gap: undefined,
+        ...createResponsiveStyleVariables(
+            contentMaxWidth,
+            "--yakad-footer-content-max-width",
+        ),
+        ...createResponsiveStyleVariables(
+            gap,
+            "--yakad-footer-content-gap",
+        ),
+    } as React.CSSProperties;
+
     return (
         <footer
             {...restProps}
@@ -81,15 +118,9 @@ export function Footer({
             data-align={align}
             data-justify={justify}
             data-wrap={wrap}
-            style={style}
+            style={footerStyle}
         >
-            <div
-                className={styles.content}
-                style={{
-                    maxWidth: contentMaxWidth,
-                    gap: spacingTokens[gap],
-                }}
-            >
+            <div className={styles.content} style={contentStyle}>
                 {children}
             </div>
         </footer>

@@ -2,7 +2,9 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    padding-inline: 16px;
+    max-width: var(--yakad-container-max-width-compact, var(--yakad-container-max-width, 100%));
+    padding-inline: var(--yakad-container-padding-inline-compact, var(--yakad-container-padding-inline, var(--yakad-layout-container-padding-inline-compact, 16px)));
+    padding-block: var(--yakad-container-padding-block-compact, var(--yakad-container-padding-block, 0));
 }
 
 .centered {
@@ -11,6 +13,32 @@
 
 @media (min-width: 600px) {
     .container {
-        padding-inline: 24px;
+        max-width: var(--yakad-container-max-width-medium, var(--yakad-container-max-width-compact, var(--yakad-container-max-width, 100%)));
+        padding-inline: var(--yakad-container-padding-inline-medium, var(--yakad-container-padding-inline-compact, var(--yakad-container-padding-inline, var(--yakad-layout-container-padding-inline-medium, 24px))));
+        padding-block: var(--yakad-container-padding-block-medium, var(--yakad-container-padding-block-compact, var(--yakad-container-padding-block, 0)));
+    }
+}
+
+@media (min-width: 840px) {
+    .container {
+        max-width: var(--yakad-container-max-width-expanded, var(--yakad-container-max-width-medium, var(--yakad-container-max-width, 100%)));
+        padding-inline: var(--yakad-container-padding-inline-expanded, var(--yakad-container-padding-inline-medium, var(--yakad-container-padding-inline, var(--yakad-layout-container-padding-inline-expanded, 24px))));
+        padding-block: var(--yakad-container-padding-block-expanded, var(--yakad-container-padding-block-medium, var(--yakad-container-padding-block, 0)));
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: var(--yakad-container-max-width-large, var(--yakad-container-max-width-expanded, var(--yakad-container-max-width, 100%)));
+        padding-inline: var(--yakad-container-padding-inline-large, var(--yakad-container-padding-inline-expanded, var(--yakad-container-padding-inline, var(--yakad-layout-container-padding-inline-large, 24px))));
+        padding-block: var(--yakad-container-padding-block-large, var(--yakad-container-padding-block-expanded, var(--yakad-container-padding-block, 0)));
+    }
+}
+
+@media (min-width: 1600px) {
+    .container {
+        max-width: var(--yakad-container-max-width-extra-large, var(--yakad-container-max-width-large, var(--yakad-container-max-width, 100%)));
+        padding-inline: var(--yakad-container-padding-inline-extra-large, var(--yakad-container-padding-inline-large, var(--yakad-container-padding-inline, var(--yakad-layout-container-padding-inline-extra-large, 24px))));
+        padding-block: var(--yakad-container-padding-block-extra-large, var(--yakad-container-padding-block-large, var(--yakad-container-padding-block, 0)));
     }
 }

@@ -71,6 +71,8 @@ export function createThemeVariables(): CssVariables {
         ...flattenTokens(themeTokens.state, "--md-sys-state"),
         ...flattenTokens(themeTokens.layout.spacing, "--yakad-spacing"),
         ...flattenTokens(themeTokens.layout.breakpoint, "--yakad-breakpoint"),
+        ...flattenTokens(themeTokens.layout.container, "--yakad-layout-container"),
+        ...flattenTokens(themeTokens.layout.grid, "--yakad-layout-grid"),
         ...flattenTokens(
             themeTokens.component.button,
             "--md-comp-button"

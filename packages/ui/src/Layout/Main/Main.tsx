@@ -1,13 +1,17 @@
 import * as React from "react";
 import classNames from "classnames";
-import { spacingTokens, type YakadSpacing } from "../../Types/spacing";
 import type { FlexAlign, FlexJustify } from "../Flex/Flex";
 import styles from "./Main.module.css";
+import {
+    createResponsiveStyleVariables,
+    type LayoutSpacingValue,
+    type ResponsiveValue,
+} from "../responsive";
 
 export interface MainProps extends React.ComponentProps<"main"> {
     align?: FlexAlign;
     justify?: FlexJustify;
-    gap?: YakadSpacing;
+    gap?: ResponsiveValue<LayoutSpacingValue>;
 }
 
 export function Main({
@@ -26,7 +30,8 @@ export function Main({
             data-justify={justify}
             style={{
                 ...style,
-                gap: spacingTokens[gap],
+                gap: undefined,
+                ...createResponsiveStyleVariables(gap, "--yakad-main-gap"),
             }}
         />
     );

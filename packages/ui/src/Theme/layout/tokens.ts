@@ -21,6 +21,28 @@ export const layoutTokens = {
         expanded: "1200px",
         large: "1600px",
     },
+    /** Default page gutters by available app-window width. */
+    container: {
+        paddingInline: {
+            compact: "1rem",
+            medium: "1.5rem",
+            expanded: "1.5rem",
+            large: "1.5rem",
+            extraLarge: "1.5rem",
+        },
+    },
+    /** Default adaptive grid columns. These are layout defaults, not device classes. */
+    grid: {
+        columns: {
+            compact: 4,
+            medium: 8,
+            expanded: 12,
+            large: 12,
+            extraLarge: 12,
+        },
+        gap: "var(--yakad-spacing-medium)",
+        minColumnWidth: "16rem",
+    },
 } as const;
 
 export type LayoutTokens = typeof layoutTokens;

@@ -1,31 +1,56 @@
 .grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--yakad-grid-columns-compact, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-compact, 4))), minmax(0, 1fr));
     width: 100%;
     min-width: 0;
+    gap: var(--yakad-grid-gap-compact, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem))));
+    row-gap: var(--yakad-grid-row-gap-compact, var(--yakad-grid-row-gap, var(--yakad-grid-gap-compact, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem))))));
+    column-gap: var(--yakad-grid-column-gap-compact, var(--yakad-grid-column-gap, var(--yakad-grid-gap-compact, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem))))));
+}
+
+.grid[data-auto-fit="true"] {
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--yakad-grid-min-column-width, var(--yakad-layout-grid-min-column-width, 16rem)), 100%), 1fr));
 }
 
 .gridItem {
-    grid-column: span var(--grid-span-compact, 4);
     min-width: 0;
+    grid-column: 1 / -1;
+}
+
+.gridItem[data-has-span="true"] {
+    grid-column: span var(--yakad-grid-span-compact, 4);
 }
 
 @media (min-width: 600px) {
     .grid {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--yakad-grid-columns-medium, var(--yakad-grid-columns-compact, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-medium, 8)))), minmax(0, 1fr));
+        gap: var(--yakad-grid-gap-medium, var(--yakad-grid-gap-compact, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))));
+        row-gap: var(--yakad-grid-row-gap-medium, var(--yakad-grid-row-gap-compact, var(--yakad-grid-row-gap, var(--yakad-grid-gap-medium, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))))));
+        column-gap: var(--yakad-grid-column-gap-medium, var(--yakad-grid-column-gap-compact, var(--yakad-grid-column-gap, var(--yakad-grid-gap-medium, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))))));
     }
-
-    .gridItem {
-        grid-column: span var(--grid-span-medium, 8);
-    }
+    .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 8)); }
 }
 
 @media (min-width: 840px) {
     .grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-columns: repeat(var(--yakad-grid-columns-expanded, var(--yakad-grid-columns-medium, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-expanded, 12)))), minmax(0, 1fr));
+        gap: var(--yakad-grid-gap-expanded, var(--yakad-grid-gap-medium, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))));
+        row-gap: var(--yakad-grid-row-gap-expanded, var(--yakad-grid-row-gap-medium, var(--yakad-grid-row-gap, var(--yakad-grid-gap-expanded, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))))));
+        column-gap: var(--yakad-grid-column-gap-expanded, var(--yakad-grid-column-gap-medium, var(--yakad-grid-column-gap, var(--yakad-grid-gap-expanded, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))))));
     }
+    .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-expanded, var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 12))); }
+}
 
-    .gridItem {
-        grid-column: span var(--grid-span-expanded, 12);
+@media (min-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(var(--yakad-grid-columns-large, var(--yakad-grid-columns-expanded, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-large, var(--yakad-layout-grid-columns-expanded, 12))))), minmax(0, 1fr));
     }
+    .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-large, var(--yakad-grid-span-expanded, var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 12)))); }
+}
+
+@media (min-width: 1600px) {
+    .grid {
+        grid-template-columns: repeat(var(--yakad-grid-columns-extra-large, var(--yakad-grid-columns-large, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-extra-large, var(--yakad-layout-grid-columns-large, 12))))), minmax(0, 1fr));
+    }
+    .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-extra-large, var(--yakad-grid-span-large, var(--yakad-grid-span-expanded, var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 12))))); }
 }
