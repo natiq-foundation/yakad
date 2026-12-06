@@ -24,7 +24,10 @@ import { sourceColor } from "./color/source";
 import { createColorScheme, resolveColorOptions, type ColorThemeOptions } from "./color/scheme";
 import { getColorRoles } from "./color/roles";
 import { createColorVariables } from "./color/tokens";
-import { applyColorVariables } from "./color/document";
+import {
+    applyColorVariables,
+    restoreBootstrapColorVariables,
+} from "./color/document";
 
 export type { Theme, ResolvedTheme } from "./preferences";
 
@@ -122,8 +125,16 @@ export function ThemeProvider({
     }, [ready, resolvedTheme]);
 
     useEffect(() => {
-        if (!ready || !customColors) return;
-        return applyColorVariables(document.documentElement.style, customColors);
+        if (!ready) return;
+
+        const root = document.documentElement;
+
+        // The pre-paint script owns temporary inline colors until the provider
+        // takes over. Restore its snapshot before applying provider-owned values.
+        restoreBootstrapColorVariables(root);
+
+        if (!customColors) return;
+        return applyColorVariables(root.style, customColors);
     }, [ready, customColors]);
 
     const value = useMemo(() => ({

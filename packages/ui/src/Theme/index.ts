@@ -157,3 +157,6 @@ export {
     createTonalPalettes, colorPaletteTones,
 } from "./color";
 export type { ColorSchemeName, ColorThemeOptions, ColorPaletteName, ColorPaletteTone } from "./color";
+
+export { ThemeScript } from "./ThemeScript";
+export type { ThemeScriptProps } from "./ThemeScript";

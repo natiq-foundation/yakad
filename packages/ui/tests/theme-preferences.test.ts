@@ -11,6 +11,8 @@ function fakeRoot() {
     const style = { colorScheme: "" };
     const root = {
         setAttribute: (key: string, value: string) => { attrs[key] = value; },
+        getAttribute: (key: string) => attrs[key] ?? null,
+        removeAttribute: (key: string) => { delete attrs[key]; },
         classList: { toggle: (key: string, enabled: boolean) => enabled ? classes.add(key) : classes.delete(key) },
         style,
     };
