@@ -1,0 +1,3 @@
+.dark, :root[data-yakad-theme="dark"] {
+    color-scheme: dark;
+}

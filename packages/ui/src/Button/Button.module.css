@@ -1,0 +1,327 @@
+.root {
+    --button-container-color: var(--md-comp-button-variants-filled-container-color);
+    --button-content-color: var(--md-comp-button-variants-filled-content-color);
+    --button-icon-color: var(--md-comp-button-variants-filled-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-filled-state-layer-color);
+    --button-disabled-container-color: var(--md-comp-button-variants-filled-disabled-container-color);
+    --button-disabled-container-opacity: var(--md-comp-button-variants-filled-disabled-container-opacity, 1);
+    --button-disabled-content-color: var(--md-comp-button-variants-filled-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-filled-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-filled-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-filled-disabled-icon-opacity, 1);
+    --button-outline-color: transparent;
+    --button-disabled-outline-color: transparent;
+    --button-outline-width: 0px;
+    --button-elevation: var(--md-comp-button-variants-filled-elevation-default);
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    min-height: var(--button-container-height);
+    min-width: 64px;
+    padding-block: var(--button-content-padding-block);
+    padding-inline: var(--button-content-padding-inline);
+    gap: var(--button-icon-label-space);
+
+    border: var(--button-outline-width) solid var(--button-outline-color);
+    border-radius: var(--button-container-shape);
+
+    background-color: var(--button-container-color);
+    color: var(--button-content-color);
+    box-shadow: var(--button-elevation);
+
+    font-family: var(--md-comp-button-typography-label);
+    font-size: var(--md-sys-typescale-label-large-size);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        border-radius var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized);
+}
+
+.root::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+
+    border-radius: inherit;
+    background-color: var(--button-state-layer-color);
+
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.root>* {
+    position: relative;
+    z-index: 1;
+}
+
+.root :global(svg) {
+    width: var(--button-icon-size);
+    height: var(--button-icon-size);
+    flex-shrink: 0;
+    color: var(--button-icon-color);
+}
+
+.root:hover:not(:disabled):not(.disabled) {
+    box-shadow: var(--button-elevation-hover);
+}
+
+.root:hover:not(:disabled):not(.disabled)::before {
+    opacity: var(--md-comp-button-state-layer-hover);
+}
+
+.root:focus-visible {
+    outline: calc(var(--md-sys-state-focus-indicator-thickness) * 1px) solid var(--md-sys-color-secondary);
+    outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset) * 1px);
+    box-shadow: var(--button-elevation-focus);
+}
+
+.root:focus-visible::before {
+    opacity: var(--md-comp-button-state-layer-focus);
+}
+
+.root:active:not(:disabled):not(.disabled) {
+    border-radius: var(--button-pressed-container-shape);
+    box-shadow: var(--button-elevation-pressed);
+}
+
+.root:active:not(:disabled):not(.disabled)::before {
+    opacity: var(--md-comp-button-state-layer-pressed);
+}
+
+.root:disabled,
+.disabled {
+    background-color: color-mix(in srgb,
+            var(--button-disabled-container-color) calc(var(--button-disabled-container-opacity) * 100%),
+            transparent);
+    color: color-mix(in srgb,
+            var(--button-disabled-content-color) calc(var(--button-disabled-content-opacity) * 100%),
+            transparent);
+    box-shadow: var(--button-elevation-disabled);
+    cursor: not-allowed;
+}
+
+.root:disabled::before,
+.disabled::before {
+    opacity: 0;
+}
+
+.root:disabled :global(svg),
+.disabled :global(svg) {
+    color: color-mix(in srgb,
+            var(--button-disabled-icon-color) calc(var(--button-disabled-icon-opacity) * 100%),
+            transparent);
+}
+
+.disabled {
+    pointer-events: none;
+}
+
+.filled {
+    --button-container-color: var(--md-comp-button-variants-filled-container-color);
+    --button-content-color: var(--md-comp-button-variants-filled-content-color);
+    --button-icon-color: var(--md-comp-button-variants-filled-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-filled-state-layer-color);
+
+    --button-disabled-container-color: var(--md-comp-button-variants-filled-disabled-container-color);
+    --button-disabled-container-opacity: var(--md-comp-button-variants-filled-disabled-container-opacity, 1);
+    --button-disabled-content-color: var(--md-comp-button-variants-filled-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-filled-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-filled-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-filled-disabled-icon-opacity, 1);
+
+    --button-elevation: var(--md-comp-button-variants-filled-elevation-default);
+    --button-elevation-hover: var(--md-comp-button-variants-filled-elevation-hover);
+    --button-elevation-focus: var(--md-comp-button-variants-filled-elevation-focus);
+    --button-elevation-pressed: var(--md-comp-button-variants-filled-elevation-pressed);
+    --button-elevation-disabled: var(--md-comp-button-variants-filled-elevation-disabled);
+}
+
+.tonal {
+    --button-container-color: var(--md-comp-button-variants-filled-tonal-container-color);
+    --button-content-color: var(--md-comp-button-variants-filled-tonal-content-color);
+    --button-icon-color: var(--md-comp-button-variants-filled-tonal-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-filled-tonal-state-layer-color);
+
+    --button-disabled-container-color: var(--md-comp-button-variants-filled-tonal-disabled-container-color);
+    --button-disabled-container-opacity: var(--md-comp-button-variants-filled-tonal-disabled-container-opacity, 1);
+    --button-disabled-content-color: var(--md-comp-button-variants-filled-tonal-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-filled-tonal-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-filled-tonal-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-filled-tonal-disabled-icon-opacity, 1);
+
+    --button-elevation: var(--md-comp-button-variants-filled-tonal-elevation-default);
+    --button-elevation-hover: var(--md-comp-button-variants-filled-tonal-elevation-hover);
+    --button-elevation-focus: var(--md-comp-button-variants-filled-tonal-elevation-focus);
+    --button-elevation-pressed: var(--md-comp-button-variants-filled-tonal-elevation-pressed);
+    --button-elevation-disabled: var(--md-comp-button-variants-filled-tonal-elevation-disabled);
+}
+
+.elevated {
+    --button-container-color: var(--md-comp-button-variants-elevated-container-color);
+    --button-content-color: var(--md-comp-button-variants-elevated-content-color);
+    --button-icon-color: var(--md-comp-button-variants-elevated-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-elevated-state-layer-color);
+
+    --button-disabled-container-color: var(--md-comp-button-variants-elevated-disabled-container-color);
+    --button-disabled-container-opacity: var(--md-comp-button-variants-elevated-disabled-container-opacity, 1);
+    --button-disabled-content-color: var(--md-comp-button-variants-elevated-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-elevated-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-elevated-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-elevated-disabled-icon-opacity, 1);
+
+    --button-elevation: var(--md-comp-button-variants-elevated-elevation-default);
+    --button-elevation-hover: var(--md-comp-button-variants-elevated-elevation-hover);
+    --button-elevation-focus: var(--md-comp-button-variants-elevated-elevation-focus);
+    --button-elevation-pressed: var(--md-comp-button-variants-elevated-elevation-pressed);
+    --button-elevation-disabled: var(--md-comp-button-variants-elevated-elevation-disabled);
+}
+
+.outlined {
+    --button-container-color: var(--md-comp-button-variants-outlined-container-color);
+    --button-content-color: var(--md-comp-button-variants-outlined-content-color);
+    --button-icon-color: var(--md-comp-button-variants-outlined-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-outlined-state-layer-color);
+
+    --button-disabled-container-color: var(--md-comp-button-variants-outlined-disabled-container-color);
+    --button-disabled-content-color: var(--md-comp-button-variants-outlined-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-outlined-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-outlined-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-outlined-disabled-icon-opacity, 1);
+
+    --button-outline-color: var(--md-comp-button-variants-outlined-outline-color);
+    --button-disabled-outline-color: var(--md-comp-button-variants-outlined-disabled-outline-color);
+    --button-outline-width: var(--button-outlined-outline-width);
+
+    --button-elevation: var(--md-comp-button-variants-outlined-elevation-default);
+    --button-elevation-hover: var(--md-comp-button-variants-outlined-elevation-hover);
+    --button-elevation-focus: var(--md-comp-button-variants-outlined-elevation-focus);
+    --button-elevation-pressed: var(--md-comp-button-variants-outlined-elevation-pressed);
+    --button-elevation-disabled: var(--md-comp-button-variants-outlined-elevation-disabled);
+}
+
+.text {
+    --button-container-color: var(--md-comp-button-variants-text-container-color);
+    --button-content-color: var(--md-comp-button-variants-text-content-color);
+    --button-icon-color: var(--md-comp-button-variants-text-icon-color);
+    --button-state-layer-color: var(--md-comp-button-variants-text-state-layer-color);
+
+    --button-disabled-container-color: var(--md-comp-button-variants-text-disabled-container-color);
+    --button-disabled-content-color: var(--md-comp-button-variants-text-disabled-content-color);
+    --button-disabled-content-opacity: var(--md-comp-button-variants-text-disabled-content-opacity, 1);
+    --button-disabled-icon-color: var(--md-comp-button-variants-text-disabled-icon-color);
+    --button-disabled-icon-opacity: var(--md-comp-button-variants-text-disabled-icon-opacity, 1);
+
+    --button-elevation: var(--md-comp-button-variants-text-elevation-default);
+    --button-elevation-hover: var(--md-comp-button-variants-text-elevation-hover);
+    --button-elevation-focus: var(--md-comp-button-variants-text-elevation-focus);
+    --button-elevation-pressed: var(--md-comp-button-variants-text-elevation-pressed);
+    --button-elevation-disabled: var(--md-comp-button-variants-text-elevation-disabled);
+}
+
+.outlined.disabled {
+    border-color: var(--button-disabled-outline-color);
+}
+
+.extraSmall {
+    --button-container-height: var(--md-comp-button-sizes-extra-small-container-height);
+    --button-content-padding-inline: var(--md-comp-button-sizes-extra-small-content-padding-inline);
+    --button-content-padding-block: var(--md-comp-button-sizes-extra-small-content-padding-block);
+    --button-icon-size: var(--md-comp-button-sizes-extra-small-icon-size);
+    --button-icon-label-space: var(--md-comp-button-sizes-extra-small-icon-label-space);
+    --button-outlined-outline-width: var(--md-comp-button-sizes-extra-small-outlined-outline-width);
+    --button-shape-round: var(--md-comp-button-sizes-extra-small-container-shape-round);
+    --button-shape-square: var(--md-comp-button-sizes-extra-small-container-shape-square);
+    --button-pressed-container-shape: var(--md-comp-button-sizes-extra-small-pressed-container-shape);
+}
+
+.small {
+    --button-container-height: var(--md-comp-button-sizes-small-container-height);
+    --button-content-padding-inline: var(--md-comp-button-sizes-small-content-padding-inline);
+    --button-content-padding-block: var(--md-comp-button-sizes-small-content-padding-block);
+    --button-icon-size: var(--md-comp-button-sizes-small-icon-size);
+    --button-icon-label-space: var(--md-comp-button-sizes-small-icon-label-space);
+    --button-outlined-outline-width: var(--md-comp-button-sizes-small-outlined-outline-width);
+    --button-shape-round: var(--md-comp-button-sizes-small-container-shape-round);
+    --button-shape-square: var(--md-comp-button-sizes-small-container-shape-square);
+    --button-pressed-container-shape: var(--md-comp-button-sizes-small-pressed-container-shape);
+}
+
+.medium {
+    --button-container-height: var(--md-comp-button-sizes-medium-container-height);
+    --button-content-padding-inline: var(--md-comp-button-sizes-medium-content-padding-inline);
+    --button-content-padding-block: var(--md-comp-button-sizes-medium-content-padding-block);
+    --button-icon-size: var(--md-comp-button-sizes-medium-icon-size);
+    --button-icon-label-space: var(--md-comp-button-sizes-medium-icon-label-space);
+    --button-outlined-outline-width: var(--md-comp-button-sizes-medium-outlined-outline-width);
+    --button-shape-round: var(--md-comp-button-sizes-medium-container-shape-round);
+    --button-shape-square: var(--md-comp-button-sizes-medium-container-shape-square);
+    --button-pressed-container-shape: var(--md-comp-button-sizes-medium-pressed-container-shape);
+}
+
+.large {
+    --button-container-height: var(--md-comp-button-sizes-large-container-height);
+    --button-content-padding-inline: var(--md-comp-button-sizes-large-content-padding-inline);
+    --button-content-padding-block: var(--md-comp-button-sizes-large-content-padding-block);
+    --button-icon-size: var(--md-comp-button-sizes-large-icon-size);
+    --button-icon-label-space: var(--md-comp-button-sizes-large-icon-label-space);
+    --button-outlined-outline-width: var(--md-comp-button-sizes-large-outlined-outline-width);
+    --button-shape-round: var(--md-comp-button-sizes-large-container-shape-round);
+    --button-shape-square: var(--md-comp-button-sizes-large-container-shape-square);
+    --button-pressed-container-shape: var(--md-comp-button-sizes-large-pressed-container-shape);
+}
+
+.extraLarge {
+    --button-container-height: var(--md-comp-button-sizes-extra-large-container-height);
+    --button-content-padding-inline: var(--md-comp-button-sizes-extra-large-content-padding-inline);
+    --button-content-padding-block: var(--md-comp-button-sizes-extra-large-content-padding-block);
+    --button-icon-size: var(--md-comp-button-sizes-extra-large-icon-size);
+    --button-icon-label-space: var(--md-comp-button-sizes-extra-large-icon-label-space);
+    --button-outlined-outline-width: var(--md-comp-button-sizes-extra-large-outlined-outline-width);
+    --button-shape-round: var(--md-comp-button-sizes-extra-large-container-shape-round);
+    --button-shape-square: var(--md-comp-button-sizes-extra-large-container-shape-square);
+    --button-pressed-container-shape: var(--md-comp-button-sizes-extra-large-pressed-container-shape);
+}
+
+.iconOnly {
+    width: var(--button-container-height);
+    min-width: var(--button-container-height);
+    height: var(--button-container-height);
+    padding-inline: 0;
+    gap: 0;
+}
+
+.round {
+    --button-container-shape: var(--button-shape-round);
+}
+
+.square {
+    --button-container-shape: var(--button-shape-square);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .root,
+    .root::before {
+        transition: none;
+    }
+}

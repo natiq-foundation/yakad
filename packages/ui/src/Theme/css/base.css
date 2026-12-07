@@ -1,0 +1,129 @@
+/* YAKAD application foundations.
+ * Imported by @yakad/ui/styles.css. Keep selectors low-specificity so
+ * application styles and component styles can override them intentionally.
+ */
+:where(*, *::before, *::after) {
+    box-sizing: border-box;
+}
+
+:where(html) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    color-scheme: light;
+}
+
+:where(html[data-yakad-theme="dark"], html.dark) {
+    color-scheme: dark;
+}
+
+:where(body) {
+    min-block-size: 100vh;
+    margin: 0;
+    background-color: var(--md-sys-color-surface, #fff);
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    font-family: var(--md-ref-typeface-plain, system-ui, sans-serif);
+    font-size: var(--md-sys-typescale-body-large-size, 1rem);
+    font-weight: var(--md-sys-typescale-body-large-weight, 400);
+    line-height: var(--md-sys-typescale-body-large-line-height, 1.5);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking, normal);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+:where(button, input, select, textarea) {
+    font: inherit;
+}
+
+:where(button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]) {
+    touch-action: manipulation;
+}
+
+:where(button:disabled, input:disabled, select:disabled, textarea:disabled) {
+    cursor: not-allowed;
+}
+
+:where(img, picture, video, canvas, svg) {
+    max-inline-size: 100%;
+}
+
+:where(img, video) {
+    block-size: auto;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote) {
+    margin: 0;
+}
+
+:where(a) {
+    color: inherit;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+}
+
+:where(:focus-visible) {
+    outline: 2px solid var(--md-sys-color-primary, currentColor);
+    outline-offset: 2px;
+}
+
+/* Reusable focus treatment for composite controls and custom primitives. */
+.yakad-focus-ring:focus-within {
+    outline: 2px solid var(--md-sys-color-primary, currentColor);
+    outline-offset: 2px;
+}
+
+.yakad-focus-ring:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Screen-reader-only content remains available to assistive technology. */
+.yakad-visually-hidden,
+.yakad-sr-only {
+    position: absolute !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Small layout primitives for app composition. Use logical properties for RTL. */
+.yakad-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--yakad-stack-gap, var(--yakad-spacing-medium, 0.75rem));
+}
+
+.yakad-inline {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: var(--yakad-inline-wrap, wrap);
+    align-items: var(--yakad-inline-align, center);
+    gap: var(--yakad-inline-gap, var(--yakad-spacing-medium, 0.75rem));
+}
+
+.yakad-surface {
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    background: var(--md-sys-color-surface, #fff);
+    border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(*, *::before, *::after) {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .yakad-focus-ring:focus-within,
+    :where(:focus-visible) {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}

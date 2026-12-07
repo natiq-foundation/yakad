@@ -17,10 +17,8 @@
         "publish:sync": "cd packages/sync && npm publish",
         "publish:symbols": "cd packages/symbols && npm publish",
         "publish:ui": "cd packages/ui && npm publish",
-        "publish:x": "cd packages/x && npm publish",
         "publish:use-interactions": "cd packages/use-interactions && npm publish",
-        "publish:fonts": "cd packages/fonts && npm publish",
-        "idev:docs": "cd docs && npm run idev"
+        "publish:fonts": "cd packages/fonts && npm publish"
     },
     "devDependencies": {
         "@types/jest": "^30.0.0",

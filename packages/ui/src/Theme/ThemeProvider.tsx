@@ -1,3 +1,4 @@
+"use client";
 
 import React, {
     createContext,
@@ -8,124 +9,137 @@ import React, {
     useState,
     type ReactNode,
 } from "react";
+import {
+    applyDocumentTheme,
+    defaultThemeStorageKey,
+    isTheme,
+    readThemePreference,
+    resolveTheme,
+    writeThemePreference,
+    type Theme,
+    type ResolvedTheme,
+} from "./preferences";
 
-export type Theme = "light" | "dark" | "system";
+import { sourceColor } from "./color/source";
+import { createColorScheme, resolveColorOptions, type ColorThemeOptions } from "./color/scheme";
+import { getColorRoles } from "./color/roles";
+import { createColorVariables } from "./color/tokens";
+import {
+    applyColorVariables,
+    restoreBootstrapColorVariables,
+} from "./color/document";
 
-export type ResolvedTheme = "light" | "dark";
+export type { Theme, ResolvedTheme } from "./preferences";
 
 export interface ThemeContextValue {
     theme: Theme;
     resolvedTheme: ResolvedTheme;
+    /** True after browser preferences have been read. */
+    ready: boolean;
     setTheme: (theme: Theme) => void;
 }
 
-export interface ThemeProviderProps {
+export interface ThemeProviderProps extends ColorThemeOptions {
     children: ReactNode;
     defaultTheme?: Theme;
     storageKey?: string;
 }
 
-const ThemeContext = createContext<ThemeContextValue | undefined>(
-    undefined
-);
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+/** Document-level provider. Mount once per application. */
 export function ThemeProvider({
     children,
     defaultTheme = "system",
-    storageKey = "yakad-theme",
+    storageKey = defaultThemeStorageKey,
+    seedColor,
+    colorScheme,
+    contrastLevel,
 }: ThemeProviderProps) {
-    const [theme, setThemeState] = useState<Theme>(defaultTheme);
-    const [systemTheme, setSystemTheme] =
-        useState<ResolvedTheme>("light");
+    const [preference, setPreference] = useState({
+        key: storageKey,
+        theme: defaultTheme,
+    });
+    const [readyKey, setReadyKey] = useState<string | null>(null);
+    const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
 
-    const setTheme = useCallback(
-        (nextTheme: Theme) => {
-            setThemeState(nextTheme);
+    const theme = preference.key === storageKey ? preference.theme : defaultTheme;
+    const ready = readyKey === storageKey;
+    const resolvedTheme = resolveTheme(theme, systemTheme);
 
-            if (typeof window !== "undefined") {
-                try {
-                    window.localStorage.setItem(storageKey, nextTheme);
-                } catch (error) {
-                    console.error("Failed to save theme preference:", error);
-                }
-            }
-        },
-        [storageKey]
-    );
+    // Controlled color options; preference storage remains mode-only.
+    const colorOptions = useMemo(() => resolveColorOptions({ seedColor, colorScheme, contrastLevel }),
+        [seedColor, colorScheme, contrastLevel]);
+    const customColors = useMemo(() => {
+        // Leave the baseline stylesheet (and consumer CSS overrides) untouched.
+        if (colorOptions.seedColor === sourceColor.toLowerCase() &&
+            colorOptions.colorScheme === "expressive" && colorOptions.contrastLevel === 0) return null;
+        return createColorVariables(getColorRoles(createColorScheme(resolvedTheme === "dark", colorOptions)));
+    }, [colorOptions, resolvedTheme]);
 
-    useEffect(() => {
-        try {
-            const storedTheme = window.localStorage.getItem(storageKey);
-
-            if (
-                storedTheme === "light" ||
-                storedTheme === "dark" ||
-                storedTheme === "system"
-            ) {
-                setThemeState(storedTheme);
-            }
-        } catch {
-            return;
-        }
+    const setTheme = useCallback((nextTheme: Theme) => {
+        setPreference({ key: storageKey, theme: nextTheme });
+        writeThemePreference(storageKey, nextTheme);
     }, [storageKey]);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia(
-            "(prefers-color-scheme: dark)"
-        );
+        setPreference({ key: storageKey, theme: readThemePreference(storageKey, defaultTheme) });
 
-        const updateSystemTheme = () => {
-            setSystemTheme(mediaQuery.matches ? "dark" : "light");
-        };
-
+        let media: MediaQueryList | undefined;
+        try {
+            media = window.matchMedia("(prefers-color-scheme: dark)");
+        } catch {
+            // Some browser environments do not expose matchMedia.
+        }
+        const updateSystemTheme = () => setSystemTheme(media?.matches ? "dark" : "light");
         updateSystemTheme();
-        mediaQuery.addEventListener("change", updateSystemTheme);
+        setReadyKey(storageKey);
 
-        return () => {
-            mediaQuery.removeEventListener("change", updateSystemTheme);
-        };
-    }, []);
-
-    const resolvedTheme: ResolvedTheme =
-        theme === "system" ? systemTheme : theme;
-
-    useEffect(() => {
-        const root = document.documentElement;
-
-        root.classList.toggle("dark", resolvedTheme === "dark");
-        root.style.colorScheme = resolvedTheme;
-    }, [resolvedTheme]);
-
-    useEffect(() => {
         const handleStorage = (event: StorageEvent) => {
-            if (event.key !== storageKey || !event.newValue) {
+            if (event.key !== storageKey && event.key !== null) return;
+            try {
+                if (event.storageArea !== window.localStorage) return;
+            } catch {
                 return;
             }
-
-            if (
-                event.newValue === "light" ||
-                event.newValue === "dark" ||
-                event.newValue === "system"
-            ) {
-                setThemeState(event.newValue);
-            }
+            setPreference({
+                key: storageKey,
+                theme: isTheme(event.newValue) ? event.newValue : defaultTheme,
+            });
         };
 
         window.addEventListener("storage", handleStorage);
+        if (media?.addEventListener) media.addEventListener("change", updateSystemTheme);
+        else media?.addListener?.(updateSystemTheme);
 
         return () => {
             window.removeEventListener("storage", handleStorage);
+            if (media?.removeEventListener) media.removeEventListener("change", updateSystemTheme);
+            else media?.removeListener?.(updateSystemTheme);
         };
-    }, [storageKey]);
+    }, [storageKey, defaultTheme]);
 
-    const value = useMemo(
-        () => ({
-            theme,
-            resolvedTheme,
-            setTheme,
-        }),
-        [theme, resolvedTheme, setTheme]
-    );
+    useEffect(() => {
+        // Do not overwrite a pre-paint bootstrap with the server fallback.
+        if (ready) applyDocumentTheme(document.documentElement, resolvedTheme);
+    }, [ready, resolvedTheme]);
+
+    useEffect(() => {
+        if (!ready) return;
+
+        const root = document.documentElement;
+
+        // The pre-paint script owns temporary inline colors until the provider
+        // takes over. Restore its snapshot before applying provider-owned values.
+        restoreBootstrapColorVariables(root);
+
+        if (!customColors) return;
+        return applyColorVariables(root.style, customColors);
+    }, [ready, customColors]);
+
+    const value = useMemo(() => ({
+        theme, resolvedTheme, ready, setTheme,
+    }), [theme, resolvedTheme, ready, setTheme]);
 
     return (
         <ThemeContext.Provider value={value}>
@@ -136,12 +150,6 @@ export function ThemeProvider({
 
 export function useTheme(): ThemeContextValue {
     const context = useContext(ThemeContext);
-
-    if (!context) {
-        throw new Error(
-            "useTheme must be used within a ThemeProvider"
-        );
-    }
-
+    if (!context) throw new Error("useTheme must be used within a ThemeProvider");
     return context;
 }

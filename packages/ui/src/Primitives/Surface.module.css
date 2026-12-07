@@ -1,0 +1,32 @@
+.root {
+    color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-surface);
+    border-radius: var(--md-sys-shape-corner-medium);
+    box-shadow: var(--md-sys-elevation-level0);
+}
+
+.root[data-tone="surface-container-lowest"] {
+    background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+.root[data-tone="surface-container-low"] {
+    background-color: var(--md-sys-color-surface-container-low);
+}
+
+.root[data-tone="surface-container"] {
+    background-color: var(--md-sys-color-surface-container);
+}
+
+.root[data-tone="surface-container-high"] {
+    background-color: var(--md-sys-color-surface-container-high);
+}
+
+.root[data-tone="surface-container-highest"] {
+    background-color: var(--md-sys-color-surface-container-highest);
+}
+
+.root[data-elevation="1"] { box-shadow: var(--md-sys-elevation-level1); }
+.root[data-elevation="2"] { box-shadow: var(--md-sys-elevation-level2); }
+.root[data-elevation="3"] { box-shadow: var(--md-sys-elevation-level3); }
+.root[data-elevation="4"] { box-shadow: var(--md-sys-elevation-level4); }
+.root[data-elevation="5"] { box-shadow: var(--md-sys-elevation-level5); }

@@ -1,7 +1,0 @@
-.xthRow .showOnHover {
-    visibility: hidden;
-}
-
-.xthRow:hover .showOnHover {
-    visibility: visible;
-}

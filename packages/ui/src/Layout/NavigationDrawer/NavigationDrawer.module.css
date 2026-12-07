@@ -1,0 +1,160 @@
+.dialog {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+}
+
+.dialog::backdrop {
+    background: var(--md-sys-color-scrim, #000);
+    opacity: 0.32;
+}
+
+.panel {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(var(--yakad-navigation-drawer-width, 360px), calc(100vw - 56px));
+    max-width: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    border-radius: 0;
+    box-shadow: var(--md-sys-elevation-level3);
+}
+
+.dialog[data-side="start"] .panel {
+    inset-inline-start: 0;
+    border-start-end-radius: var(--md-sys-shape-corner-large);
+    border-end-end-radius: var(--md-sys-shape-corner-large);
+}
+
+.dialog[data-side="end"] .panel {
+    inset-inline-end: 0;
+    border-start-start-radius: var(--md-sys-shape-corner-large);
+    border-end-start-radius: var(--md-sys-shape-corner-large);
+}
+
+.dialog[data-size="compact"] {
+    --yakad-navigation-drawer-width: 280px;
+}
+
+.dialog[data-size="medium"] {
+    --yakad-navigation-drawer-width: 360px;
+}
+
+.dialog[data-size="expanded"] {
+    --yakad-navigation-drawer-width: 400px;
+}
+
+.header {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--yakad-spacing-large);
+    padding: var(--yakad-spacing-large);
+    flex: 0 0 auto;
+}
+
+.heading {
+    min-width: 0;
+}
+
+.title {
+    margin: 0;
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--md-sys-typescale-title-large-font);
+    font-size: var(--md-sys-typescale-title-large-size);
+    font-weight: var(--md-sys-typescale-title-large-weight);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking);
+}
+
+.description {
+    margin: var(--yakad-spacing-extra-small) 0 0;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-sys-typescale-body-medium-font);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+
+.content {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--yakad-spacing-large) var(--yakad-spacing-large);
+}
+
+.footer {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    padding: var(--yakad-spacing-large);
+    border-block-start: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.closeButton {
+    display: inline-flex;
+    flex: 0 0 40px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.closeButton:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .panel {
+        animation: yakad-drawer-enter 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @keyframes yakad-drawer-enter {
+        from { opacity: 0.92; transform: translateX(-8px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .dialog[data-side="end"] .panel {
+        animation-name: yakad-drawer-enter-end;
+    }
+
+    .dialog[data-side="start"]:dir(rtl) .panel {
+        animation-name: yakad-drawer-enter-end;
+    }
+
+    .dialog[data-side="end"]:dir(rtl) .panel {
+        animation-name: yakad-drawer-enter;
+    }
+
+    @keyframes yakad-drawer-enter-end {
+        from { opacity: 0.92; transform: translateX(8px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+}

@@ -1,4 +1,4 @@
-export { elevationTokens } from "./tokens";
+export { elevationTokens, elevationSurfaceRoles } from "./tokens";
 
 export type {
     ElevationTokens,

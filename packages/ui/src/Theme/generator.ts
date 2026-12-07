@@ -1,136 +1,139 @@
-
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { typographyTokens } from "./typography/tokens";
-import { shapeTokens } from "./shape/tokens";
-import { elevationTokens } from "./elevation/tokens";
-import { motionTokens } from "./motion/tokens";
-import { stateTokens } from "./state/tokens";
-import { layoutTokens } from "./layout/tokens";
+import { themeTokens } from "./theme";
+import { createCssRule, flattenTokens, type CssVariables } from "./utils/css";
+import {
+    typographyTokens,
+    emphasizedTypographyTokens,
+    typefaceTokens,
+    type TypographyScale,
+} from "./typography/tokens";
 
-function toKebabCase(value: string): string {
-    return value.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-}
-
-function createVariables(
-    tokens: Record<string, string | number>
-): string {
-    return Object.entries(tokens)
-        .map(([name, value]) => `    ${name}: ${value};`)
-        .join("\n");
-}
-
-function createTypographyVariables(): string {
-    const variables: Record<string, string | number> = {
-        "--yakad-font-family": "Roboto, sans-serif",
-    };
-
-    for (const [role, sizes] of Object.entries(typographyTokens)) {
+function addTypographyScaleVariables(
+    variables: CssVariables,
+    scale: TypographyScale,
+    prefixBase: string,
+): void {
+    for (const [role, sizes] of Object.entries(scale)) {
         for (const [size, properties] of Object.entries(sizes)) {
-            const prefix = `--md-sys-typescale-${role}-${size}`;
+            const prefix = `${prefixBase}-${role}-${size}`;
 
+            variables[`${prefix}-font`] = `var(--md-ref-typeface-${properties.fontFamily})`;
             variables[`${prefix}-size`] = properties.fontSize;
             variables[`${prefix}-line-height`] = properties.lineHeight;
             variables[`${prefix}-weight`] = properties.fontWeight;
             variables[`${prefix}-tracking`] = properties.letterSpacing;
         }
     }
-
-    return createVariables(variables);
 }
 
-function createShapeVariables(): string {
-    const variables: Record<string, string | number> = {};
+function createTypographyVariables(): CssVariables {
+    const variables: CssVariables = {
+        "--md-ref-typeface-brand": typefaceTokens.brand,
+        "--md-ref-typeface-plain": typefaceTokens.plain,
+    };
 
-    for (const [name, value] of Object.entries(shapeTokens)) {
-        variables[`--md-sys-shape-corner-${toKebabCase(name)}`] = value;
-    }
+    addTypographyScaleVariables(variables, typographyTokens, "--md-sys-typescale");
+    addTypographyScaleVariables(
+        variables,
+        emphasizedTypographyTokens,
+        "--md-sys-typescale-emphasized",
+    );
 
-    return createVariables(variables);
+    return variables;
 }
 
-function createElevationVariables(): string {
-    const variables: Record<string, string | number> = {};
 
-    for (const [name, token] of Object.entries(elevationTokens)) {
-        variables[`--md-sys-elevation-${toKebabCase(name)}`] =
-            token.shadow;
-    }
+export function createThemeVariables(): CssVariables {
+    const variables: CssVariables = {
+        ...createTypographyVariables(),
+        ...flattenTokens(themeTokens.shape, "--md-sys-shape-corner"),
+        ...Object.fromEntries(
+            Object.entries(themeTokens.elevation).map(([level, token]) => [
+                `--md-sys-elevation-${level}`,
+                token.shadow,
+            ])
+        ),
+        ...Object.fromEntries(
+            Object.entries(themeTokens.elevation).map(([level, token]) => [
+                `--yakad-elevation-${level}-value`,
+                token.value,
+            ])
+        ),
+        ...Object.fromEntries(
+            Object.entries(themeTokens.elevationSurfaceRoles).map(([level, role]) => [
+                `--yakad-elevation-${level}-surface`,
+                `var(--md-sys-color-${role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)})`,
+            ])
+        ),
+        ...flattenTokens(themeTokens.motion, "--yakad-motion"),
+        ...flattenTokens(themeTokens.motionSystem, "--md-sys-motion"),
+        ...flattenTokens(themeTokens.state, "--md-sys-state"),
+        ...flattenTokens(themeTokens.layout.spacing, "--yakad-spacing"),
+        ...flattenTokens(themeTokens.layout.breakpoint, "--yakad-breakpoint"),
+        ...flattenTokens(themeTokens.layout.container, "--yakad-layout-container"),
+        ...flattenTokens(themeTokens.layout.grid, "--yakad-layout-grid"),
+        ...flattenTokens(
+            themeTokens.component.button,
+            "--md-comp-button"
+        ),
+        ...flattenTokens(
+            themeTokens.component.textField,
+            "--md-comp-text-field"
+        ),
+        ...flattenTokens(
+            themeTokens.component.appBar,
+            "--md-comp-top-app-bar"
+        ),
 
-    return createVariables(variables);
+        ...flattenTokens(
+            themeTokens.component.card.elevatedCard,
+            "--md-comp-elevated-card"
+        ),
+        ...flattenTokens(
+            themeTokens.component.card.filledCard,
+            "--md-comp-filled-card"
+        ),
+        ...flattenTokens(
+            themeTokens.component.card.outlinedCard,
+            "--md-comp-outlined-card"
+        ),
+        ...flattenTokens(
+            themeTokens.component.checkbox,
+            "--md-comp-checkbox"
+        ),
+        ...flattenTokens(
+            themeTokens.component.navigationBar,
+            "--md-comp-navigation-bar"
+        ),
+        ...flattenTokens(
+            themeTokens.component.radio,
+            "--md-comp-radio"
+        ),
+        ...flattenTokens(
+            themeTokens.component.divider,
+            "--md-comp-divider"
+        ),
+    };
+
+    return variables;
 }
 
-function createMotionVariables(): string {
-    const variables: Record<string, string | number> = {};
 
-    for (const [name, value] of Object.entries(motionTokens.duration)) {
-        variables[`--md-sys-motion-duration-${toKebabCase(name)}`] =
-            value;
-    }
-
-    for (const [name, value] of Object.entries(motionTokens.easing)) {
-        variables[`--md-sys-motion-easing-${toKebabCase(name)}`] =
-            value;
-    }
-
-    return createVariables(variables);
+export function generateThemeCss(): string {
+    return `${createCssRule(":root", createThemeVariables())}\n`;
 }
 
-function createStateVariables(): string {
-    const variables: Record<string, string | number> = {};
+export function writeThemeCss(): string {
+    const output = resolve(process.cwd(), "dist/theme/theme.css");
+    const css = generateThemeCss();
 
-    for (const name of ["hover", "focus", "pressed", "dragged"] as const) {
-        variables[
-            `--md-sys-state-${toKebabCase(name)}-state-layer-opacity`
-        ] = stateTokens[name].opacity;
-    }
+    mkdirSync(dirname(output), { recursive: true });
+    writeFileSync(output, css);
 
-    variables["--md-sys-state-disabled-state-layer-opacity"] =
-        stateTokens.disabled.stateLayerOpacity;
-
-    variables["--md-sys-state-disabled-content-opacity"] =
-        stateTokens.disabled.contentOpacity;
-
-    return createVariables(variables);
+    return output;
 }
 
-function createLayoutVariables(): string {
-    const variables: Record<string, string | number> = {};
-
-    for (const [name, value] of Object.entries(layoutTokens.spacing)) {
-        variables[`--yakad-spacing-${toKebabCase(name)}`] = value;
-    }
-
-    for (const [name, value] of Object.entries(layoutTokens.breakpoint)) {
-        variables[`--yakad-breakpoint-${toKebabCase(name)}`] = value;
-    }
-
-    return createVariables(variables);
+if (process.argv[1]?.replace(/\\/g, "/").endsWith("/Theme/generator.ts")) {
+    writeThemeCss();
 }
-
-const sections = [
-    createTypographyVariables(),
-    createShapeVariables(),
-    createElevationVariables(),
-    createMotionVariables(),
-    createStateVariables(),
-    createLayoutVariables(),
-];
-
-const css = `:root {
-${sections.join("\n\n")}
-}
-`;
-
-const outputDirectory = resolve(process.cwd(), "dist/theme");
-const tokensOutput = resolve(outputDirectory, "tokens.css");
-const themeOutput = resolve(outputDirectory, "theme.css");
-
-mkdirSync(dirname(tokensOutput), { recursive: true });
-
-writeFileSync(tokensOutput, css);
-
-writeFileSync(
-    themeOutput,
-    '@import "./color/colors.css";\n@import "./tokens.css";\n'
-);

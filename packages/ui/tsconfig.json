@@ -4,6 +4,6 @@
         "outDir": "./dist",
         "rootDir": "./src"
     },
-    "include": ["src", "../../docs/app/testzone/LoadingControlV5.tsx"],
-    "exclude": ["node_modules", "dist", "tests"]
+    "include": ["src", "global.d.ts"],
+    "exclude": ["node_modules", "dist", "tests", "src/Theme/color/test.ts"]
 }

@@ -1,7 +1,17 @@
-export { motionTokens } from "./tokens";
+
+export {
+    motionScheme,
+    motionTokens,
+    motionSystemTokens,
+    motionDurationTokens,
+    motionEasingTokens,
+} from "./tokens";
 
 export type {
+    MotionScheme,
     MotionTokens,
-    MotionDuration,
-    MotionEasing,
+    MotionSpeed,
+    MotionProperty,
+    MotionDurationToken,
+    MotionEasingToken,
 } from "./tokens";

@@ -1,0 +1,200 @@
+.root {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+    background-color: var(--app-bar-container-color);
+    border-radius: var(--app-bar-container-shape);
+    box-shadow: var(--app-bar-container-elevation);
+    color: var(--app-bar-headline-color);
+}
+
+.topRow {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    width: 100%;
+    padding-inline: var(--yakad-spacing-large);
+    gap: var(--yakad-spacing-large);
+}
+
+.leading,
+.actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.leading {
+    justify-content: flex-start;
+    color: var(--app-bar-leading-icon-color);
+}
+
+.actions {
+    justify-content: flex-end;
+    gap: var(--yakad-spacing-small);
+    color: var(--app-bar-trailing-icon-color);
+}
+
+.leading :global(svg) {
+    width: calc(var(--app-bar-leading-icon-size) * 1px);
+    height: calc(var(--app-bar-leading-icon-size) * 1px);
+}
+
+.actions :global(svg) {
+    width: calc(var(--app-bar-trailing-icon-size) * 1px);
+    height: calc(var(--app-bar-trailing-icon-size) * 1px);
+}
+
+.headline {
+    min-width: 0;
+    color: var(--app-bar-headline-color);
+    font-family: var(--app-bar-headline-font);
+    font-size: var(--app-bar-headline-size);
+    font-weight: var(--app-bar-headline-weight);
+    line-height: var(--app-bar-headline-line-height);
+    letter-spacing: var(--app-bar-headline-tracking);
+}
+
+/* Small */
+
+.small {
+    --app-bar-container-color: var(--md-comp-top-app-bar-small-container-color);
+    --app-bar-container-elevation: var(--md-comp-top-app-bar-small-container-elevation);
+    --app-bar-container-shape: var(--md-comp-top-app-bar-small-container-shape);
+    --app-bar-headline-color: var(--md-comp-top-app-bar-small-headline-color);
+    --app-bar-headline-font: var(--md-comp-top-app-bar-small-headline-typography-font);
+    --app-bar-headline-size: var(--md-comp-top-app-bar-small-headline-typography-size);
+    --app-bar-headline-weight: var(--md-comp-top-app-bar-small-headline-typography-weight);
+    --app-bar-headline-line-height: var(--md-comp-top-app-bar-small-headline-typography-line-height);
+    --app-bar-headline-tracking: var(--md-comp-top-app-bar-small-headline-typography-tracking);
+    --app-bar-leading-icon-color: var(--md-comp-top-app-bar-small-leading-icon-color);
+    --app-bar-leading-icon-size: var(--md-comp-top-app-bar-small-leading-icon-size);
+    --app-bar-trailing-icon-color: var(--md-comp-top-app-bar-small-trailing-icon-color);
+    --app-bar-trailing-icon-size: var(--md-comp-top-app-bar-small-trailing-icon-size);
+    --app-bar-scrolled-elevation: var(--md-comp-top-app-bar-small-on-scroll-container-elevation);
+
+    height: calc(var(--md-comp-top-app-bar-small-container-height) * 1px);
+}
+
+.small .topRow {
+    height: 100%;
+}
+
+.small .headline {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Center Aligned */
+
+.centerAligned {
+    --app-bar-container-color: var(--md-comp-top-app-bar-center-aligned-container-color);
+    --app-bar-container-elevation: var(--md-comp-top-app-bar-center-aligned-container-elevation);
+    --app-bar-container-shape: var(--md-comp-top-app-bar-center-aligned-container-shape);
+    --app-bar-headline-color: var(--md-comp-top-app-bar-center-aligned-headline-color);
+    --app-bar-headline-font: var(--md-comp-top-app-bar-center-aligned-headline-typography-font);
+    --app-bar-headline-size: var(--md-comp-top-app-bar-center-aligned-headline-typography-size);
+    --app-bar-headline-weight: var(--md-comp-top-app-bar-center-aligned-headline-typography-weight);
+    --app-bar-headline-line-height: var(--md-comp-top-app-bar-center-aligned-headline-typography-line-height);
+    --app-bar-headline-tracking: var(--md-comp-top-app-bar-center-aligned-headline-typography-tracking);
+    --app-bar-leading-icon-color: var(--md-comp-top-app-bar-center-aligned-leading-icon-color);
+    --app-bar-leading-icon-size: var(--md-comp-top-app-bar-center-aligned-leading-icon-size);
+    --app-bar-trailing-icon-color: var(--md-comp-top-app-bar-center-aligned-trailing-icon-color);
+    --app-bar-trailing-icon-size: var(--md-comp-top-app-bar-center-aligned-trailing-icon-size);
+    --app-bar-scrolled-elevation: var(--md-comp-top-app-bar-center-aligned-on-scroll-container-elevation);
+
+    height: calc(var(--md-comp-top-app-bar-center-aligned-container-height) * 1px);
+}
+
+.centerAligned .topRow {
+    height: 100%;
+    grid-template-columns: minmax(48px, 1fr) auto minmax(48px, 1fr);
+}
+
+.centerAligned .headline {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.centerAligned .leading {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.centerAligned .actions {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+/* Medium */
+
+.medium {
+    --app-bar-container-color: var(--md-comp-top-app-bar-medium-container-color);
+    --app-bar-container-elevation: var(--md-comp-top-app-bar-medium-container-elevation);
+    --app-bar-container-shape: var(--md-comp-top-app-bar-medium-container-shape);
+    --app-bar-headline-color: var(--md-comp-top-app-bar-medium-headline-color);
+    --app-bar-headline-font: var(--md-comp-top-app-bar-medium-headline-typography-font);
+    --app-bar-headline-size: var(--md-comp-top-app-bar-medium-headline-typography-size);
+    --app-bar-headline-weight: var(--md-comp-top-app-bar-medium-headline-typography-weight);
+    --app-bar-headline-line-height: var(--md-comp-top-app-bar-medium-headline-typography-line-height);
+    --app-bar-headline-tracking: var(--md-comp-top-app-bar-medium-headline-typography-tracking);
+    --app-bar-leading-icon-color: var(--md-comp-top-app-bar-medium-leading-icon-color);
+    --app-bar-leading-icon-size: var(--md-comp-top-app-bar-medium-leading-icon-size);
+    --app-bar-trailing-icon-color: var(--md-comp-top-app-bar-medium-trailing-icon-color);
+    --app-bar-trailing-icon-size: var(--md-comp-top-app-bar-medium-trailing-icon-size);
+    --app-bar-scrolled-elevation: var(--md-comp-top-app-bar-medium-on-scroll-container-elevation);
+
+    height: calc(var(--md-comp-top-app-bar-medium-container-height) * 1px);
+}
+
+.medium .topRow {
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.medium .headline {
+    margin: auto var(--yakad-spacing-large) var(--yakad-spacing-large);
+}
+
+/* Large */
+
+.large {
+    --app-bar-container-color: var(--md-comp-top-app-bar-large-container-color);
+    --app-bar-container-elevation: var(--md-comp-top-app-bar-large-container-elevation);
+    --app-bar-container-shape: var(--md-comp-top-app-bar-large-container-shape);
+    --app-bar-headline-color: var(--md-comp-top-app-bar-large-headline-color);
+    --app-bar-headline-font: var(--md-comp-top-app-bar-large-headline-typography-font);
+    --app-bar-headline-size: var(--md-comp-top-app-bar-large-headline-typography-size);
+    --app-bar-headline-weight: var(--md-comp-top-app-bar-large-headline-typography-weight);
+    --app-bar-headline-line-height: var(--md-comp-top-app-bar-large-headline-typography-line-height);
+    --app-bar-headline-tracking: var(--md-comp-top-app-bar-large-headline-typography-tracking);
+    --app-bar-leading-icon-color: var(--md-comp-top-app-bar-large-leading-icon-color);
+    --app-bar-leading-icon-size: var(--md-comp-top-app-bar-large-leading-icon-size);
+    --app-bar-trailing-icon-color: var(--md-comp-top-app-bar-large-trailing-icon-color);
+    --app-bar-trailing-icon-size: var(--md-comp-top-app-bar-large-trailing-icon-size);
+    --app-bar-scrolled-elevation: var(--md-comp-top-app-bar-large-on-scroll-container-elevation);
+
+    height: calc(var(--md-comp-top-app-bar-large-container-height) * 1px);
+}
+
+.large .topRow {
+    height: 64px;
+    flex-shrink: 0;
+}
+
+.large .headline {
+    margin: auto var(--yakad-spacing-large) var(--yakad-spacing-large);
+}
+
+/* Scroll State */
+
+.scrolled {
+    box-shadow: var(--app-bar-scrolled-elevation);
+}

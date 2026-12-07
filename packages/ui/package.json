@@ -1,11 +1,16 @@
 {
     "name": "@yakad/ui",
-    "version": "2.0.5",
+    "version": "2.0.19",
     "private": false,
     "author": "Natiq",
     "description": "UI components for NextJS/React",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
+    "style": "styles.css",
+    "files": [
+        "dist",
+        "styles.css"
+    ],
     "keywords": [
         "yakad",
         "react",
@@ -25,12 +30,13 @@
         "clean": "rimraf dist/",
         "generate:color": "tsx src/Theme/color/generator.ts",
         "generate:theme": "tsx src/Theme/generator.ts",
-        "copy-files:css": "copyfiles -u 1 src/*.css src/**/*.css dist/",
+        "copy-files:css": "copyfiles -u 1 \"src/**/*.css\" \"src/*.css\" dist/",
         "copy-files:svg": "copyfiles -u 1 src/*.svg src/**/*.svg dist/",
         "build": "npm run clean && tsc && npm run generate:color && npm run generate:theme && npm run copy-files:css && npm run copy-files:svg",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src/**/*.{ts,tsx}",
-        "test": "echo \"No tests specified\" && exit 0",
+        "test": "npm run test:tokens",
+        "test:tokens": "tsx --test tests/theme-tokens.test.ts tests/theme-preferences.test.ts tests/theme-color-contract.test.ts tests/theme-ssr.test.tsx tests/theme-foundations.test.ts tests/base-styles.test.ts tests/layout-system.test.ts tests/application-layout.test.ts tests/core-components.test.ts tests/theme-bootstrap.test.ts",
         "prepublishOnly": "npm run lint && npm run test && npm run build && npm run typecheck"
     },
     "dependencies": {
@@ -40,7 +46,7 @@
         "@radix-ui/react-label": "^2.1.15",
         "@radix-ui/react-navigation-menu": "^1.3.0",
         "@radix-ui/react-radio-group": "^1.4.8",
-        "@radix-ui/react-separator": "^1.1.15",
+        "@radix-ui/react-separator": "^1.2.0",
         "@radix-ui/react-slot": "^1.3.3",
         "@yakad/lib": "1.0.32",
         "@yakad/symbols": "1.0.43",
