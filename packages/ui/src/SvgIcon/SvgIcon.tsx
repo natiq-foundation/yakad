@@ -1,33 +1,36 @@
-import classNames from "classnames";
+import React, { forwardRef } from "react";
 import styles from "./SvgIcon.module.css";
 
-export interface SvgIconProps extends React.HTMLAttributes<HTMLElement> {
+export interface SvgIconProps extends React.HTMLAttributes<HTMLSpanElement> {
+    /** Icon width and height in rem units. Defaults to 1.5rem. */
     size?: number;
     children?: React.ReactNode;
-    ref?: React.Ref<HTMLDivElement>;
 }
 
-export function SvgIcon({
-    size,
-    className,
-    style,
-    children,
-    ...restProps
-}: SvgIconProps) {
-    const joinedClassNames = classNames(styles.svg, className!);
+const SvgIcon = forwardRef<HTMLSpanElement, SvgIconProps>(
+    function SvgIcon({ size, className, style, children, ...props }, ref) {
+        const resolvedSize = typeof size === "number" && Number.isFinite(size) && size > 0
+            ? size
+            : undefined;
+        const iconStyle = {
+            ...style,
+            ...(resolvedSize !== undefined ? { "--yakad-svg-icon-size": `${resolvedSize}rem` } : {}),
+        } as React.CSSProperties;
 
-    const sizeStyle = size && { width: `${size}rem`, height: `${size}rem` };
+        return (
+            <span
+                {...props}
+                ref={ref}
+                data-slot="svg-icon"
+                className={[styles.root, className].filter(Boolean).join(" ")}
+                style={iconStyle}
+            >
+                {children}
+            </span>
+        );
+    },
+);
 
-    return (
-        <div
-            {...restProps}
-            className={joinedClassNames}
-            style={{
-                ...style,
-                ...sizeStyle,
-            }}
-        >
-            {children}
-        </div>
-    );
-}
+SvgIcon.displayName = "SvgIcon";
+
+export { SvgIcon };

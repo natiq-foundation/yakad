@@ -63,6 +63,19 @@ import { Typography } from "@yakad/ui";
 - `align`: `start`, `center`, `end`, or `justify`.
 - `truncate`: single-line ellipsis.
 - `maxLines`: multi-line clamp when `truncate` is false.
+- `fontAxes`: optional variable-font `width`, `grade`, and `opticalSize` axes; only use axes supported by the configured font.
 - Standard accessible text attributes, `className`, and `style` are forwarded. Neither `className` nor `style` is required.
+
+Example variable-font usage:
+
+```tsx
+<Typography
+    variant="headline-large"
+    emphasized
+    fontAxes={{ width: 105, grade: 20, opticalSize: 32 }}
+>
+    Expressive heading
+</Typography>
+```
 
 Typography tokens are sourced from `Theme/typography`. The component uses the generated `--md-sys-typescale-*` and `--md-sys-typescale-emphasized-*` variables, with the TypeScript token values as fallbacks.

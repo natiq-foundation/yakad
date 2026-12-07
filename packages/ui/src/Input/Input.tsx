@@ -1,55 +1,55 @@
-"use client";
-
-
-import React from "react";
+import React, { forwardRef } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import styles from "./Input.module.css";
 
-const inputVariants = cva(
-    "flex w-full rounded-md border px-3 text-sm shadow-sm transition-colors outline-none placeholder:text-[var(--md-sys-color-on-surface-variant)] focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50",
-    {
-        variants: {
-            variant: {
-                outlined:
-                    "border-[var(--md-sys-color-outline)] bg-transparent text-[var(--md-sys-color-on-surface)] focus-visible:border-[var(--md-sys-color-primary)] focus-visible:ring-[var(--md-sys-color-primary)]",
-
-                filled:
-                    "border-transparent bg-[var(--md-sys-color-surface-container-highest)] text-[var(--md-sys-color-on-surface)] focus-visible:border-[var(--md-sys-color-primary)] focus-visible:ring-[var(--md-sys-color-primary)]",
-            },
-            boxSize: {
-                small: "h-8",
-                normal: "h-10",
-            },
+const inputVariants = cva(styles.root, {
+    variants: {
+        variant: {
+            outlined: styles.outlined,
+            filled: styles.filled,
         },
-        defaultVariants: {
-            variant: "outlined",
-            boxSize: "normal",
+        boxSize: {
+            small: styles.small,
+            normal: styles.normal,
+            large: styles.large,
         },
-    }
-);
+    },
+    defaultVariants: {
+        variant: "outlined",
+        boxSize: "normal",
+    },
+});
 
 export interface InputProps
-    extends React.InputHTMLAttributes<HTMLInputElement>,
-    VariantProps<typeof inputVariants> {
-    ref?: React.Ref<HTMLInputElement>;
+    extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size">,
+        VariantProps<typeof inputVariants> {
 }
 
-export function Input({
-    variant,
-    boxSize,
-    className,
-    ref,
-    ...restProps
-}: InputProps) {
-    return (
-        <input
-            ref={ref}
-            data-slot="input"
-            className={inputVariants({
-                variant,
-                boxSize,
-                className,
-            })}
-            {...restProps}
-        />
-    );
-}
+export const Input = forwardRef<HTMLInputElement, InputProps>(
+    function Input({
+        variant,
+        boxSize,
+        className,
+        disabled = false,
+        "aria-invalid": ariaInvalid,
+        ...props
+    }, ref) {
+        const isInvalid = Boolean(ariaInvalid && ariaInvalid !== "false");
+
+        return (
+            <input
+                {...props}
+                ref={ref}
+                disabled={disabled}
+                aria-invalid={ariaInvalid}
+                data-slot="input"
+                data-invalid={isInvalid ? "true" : undefined}
+                className={inputVariants({ variant, boxSize, className })}
+            />
+        );
+    },
+);
+
+Input.displayName = "Input";
+
+export { inputVariants };

@@ -53,13 +53,11 @@ test("components using effects declare client boundaries", () => {
         "src/Button/Button.tsx",
         "src/ButtonGroup/ButtonGroup.tsx",
         "src/Card/Card.tsx",
-        "src/Input/Input.tsx",
         "src/Text/TextField.tsx",
         "src/CheckBox/CheckBox.tsx",
         "src/Radio/Radio.tsx",
         "src/Label/Label.tsx",
         "src/Avatar/Avatar.tsx",
-        "src/Divider/Divider.tsx",
         "src/Navigation/Navigation.tsx",
         "src/Layout/AppBar/AppBar.tsx",
         "src/Layout/Footer/Footer.tsx",
@@ -79,5 +77,17 @@ test("public layout and typography do not require consumer class or style props"
     ]) {
         const text = source(file);
         assert.match(text, /ComponentPropsWithoutRef|HTMLAttributes/);
+    }
+});
+
+test("static primitives remain server-compatible without unnecessary client boundaries", () => {
+    for (const file of [
+        "src/Input/Input.tsx",
+        "src/Table/Table.tsx",
+        "src/SvgIcon/SvgIcon.tsx",
+        "src/Divider/Divider.tsx",
+        "src/Hr/Hr.tsx",
+    ]) {
+        assert.doesNotMatch(source(file), /^\s*["']use client["']/, `${file} should remain server-compatible`);
     }
 });

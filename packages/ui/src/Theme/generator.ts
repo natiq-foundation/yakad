@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { themeTokens } from "./theme";
+import { createShapeMorphVariables } from "./shape/morph";
 import { createCssRule, flattenTokens, type CssVariables } from "./utils/css";
 import {
     typographyTokens,
@@ -48,6 +49,7 @@ export function createThemeVariables(): CssVariables {
     const variables: CssVariables = {
         ...createTypographyVariables(),
         ...flattenTokens(themeTokens.shape, "--md-sys-shape-corner"),
+        ...createShapeMorphVariables(),
         ...Object.fromEntries(
             Object.entries(themeTokens.elevation).map(([level, token]) => [
                 `--md-sys-elevation-${level}`,
@@ -67,12 +69,16 @@ export function createThemeVariables(): CssVariables {
             ])
         ),
         ...flattenTokens(themeTokens.motion, "--yakad-motion"),
+        ...flattenTokens(themeTokens.motionSchemes, "--yakad-motion-scheme"),
         ...flattenTokens(themeTokens.motionSystem, "--md-sys-motion"),
+        ...flattenTokens(themeTokens.motionSpring, "--yakad-motion-spring"),
         ...flattenTokens(themeTokens.state, "--md-sys-state"),
         ...flattenTokens(themeTokens.layout.spacing, "--yakad-spacing"),
         ...flattenTokens(themeTokens.layout.breakpoint, "--yakad-breakpoint"),
         ...flattenTokens(themeTokens.layout.container, "--yakad-layout-container"),
         ...flattenTokens(themeTokens.layout.grid, "--yakad-layout-grid"),
+        ...flattenTokens(themeTokens.density, "--yakad-density"),
+        ...flattenTokens(themeTokens.typography.axes, "--yakad-typography-axis"),
         ...flattenTokens(
             themeTokens.component.button,
             "--md-comp-button"

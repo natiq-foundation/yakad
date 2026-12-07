@@ -1,7 +1,5 @@
 
-export const motionScheme = "expressive" as const;
-
-const motionSchemeTokens = {
+export const motionSchemeTokens = {
     standard: {
         fast: {
             spatial: {
@@ -68,10 +66,16 @@ const motionSchemeTokens = {
     },
 } as const;
 
+export type MotionScheme = keyof typeof motionSchemeTokens;
+
+export const motionScheme: MotionScheme = "expressive";
 export const motionTokens = motionSchemeTokens[motionScheme];
 
-export type MotionScheme = keyof typeof motionSchemeTokens;
-export type MotionTokens = typeof motionTokens;
+export function getMotionTokens(scheme: MotionScheme = motionScheme) {
+    return motionSchemeTokens[scheme];
+}
+
+export type MotionTokens = (typeof motionSchemeTokens)[MotionScheme];
 export type MotionSpeed = keyof MotionTokens;
 export type MotionProperty = keyof MotionTokens[MotionSpeed];
 

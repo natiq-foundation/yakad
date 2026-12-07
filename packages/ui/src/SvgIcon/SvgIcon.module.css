@@ -1,7 +1,18 @@
-.svg svg {
-    display: flex;
-    justify-content: center;
+.root {
+    display: inline-flex;
+    flex: 0 0 auto;
     align-items: center;
+    justify-content: center;
+    width: var(--yakad-svg-icon-size, 1.5rem);
+    height: var(--yakad-svg-icon-size, 1.5rem);
+    overflow: hidden;
+    color: inherit;
+    line-height: 0;
+    vertical-align: middle;
+}
+
+.root :global(svg) {
+    display: block;
     width: 100%;
     height: 100%;
 }

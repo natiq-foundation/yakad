@@ -1,0 +1,63 @@
+.root {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--yakad-input-height, 3.5rem);
+    padding-block: 0.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    outline: none;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    caret-color: var(--md-sys-color-primary);
+    font-family: var(--md-sys-typescale-body-large-font);
+    font-size: var(--md-sys-typescale-body-large-size);
+    font-weight: var(--md-sys-typescale-body-large-weight);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    transition:
+        background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+.root::placeholder { color: var(--md-sys-color-on-surface-variant); opacity: 1; }
+
+.root:hover:not(:disabled) { border-color: var(--md-sys-color-on-surface); }
+
+.root:focus-visible {
+    border-color: var(--md-sys-color-primary);
+    outline: calc(var(--md-sys-state-focus-indicator-thickness) * 1px) solid var(--md-sys-color-secondary);
+    outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset) * 1px);
+}
+
+.filled {
+    border-color: transparent;
+    border-block-end-color: var(--md-sys-color-on-surface-variant);
+    border-radius: var(--md-sys-shape-corner-extra-small) var(--md-sys-shape-corner-extra-small) 0 0;
+    background: var(--md-sys-color-surface-container-highest);
+}
+
+.filled:hover:not(:disabled) { border-block-end-color: var(--md-sys-color-on-surface); }
+.filled:focus-visible { border-block-end: 2px solid var(--md-sys-color-primary); }
+
+.small { --yakad-input-height: 2.5rem; padding-block: 0.5rem; padding-inline: 0.75rem; }
+.normal { --yakad-input-height: 3.5rem; }
+.large { --yakad-input-height: 4rem; padding-inline: 1.25rem; }
+
+.root[data-invalid="true"] { border-color: var(--md-sys-color-error); caret-color: var(--md-sys-color-error); }
+.root:disabled {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+    background: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.root:disabled::placeholder { color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+    .root { transition: none; }
+}

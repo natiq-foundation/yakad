@@ -1,133 +1,91 @@
 "use client";
 
-import React from "react";
+import * as React from "react";
 import * as AvatarPrimitive from "@radix-ui/react-avatar";
 import { cva, type VariantProps } from "class-variance-authority";
+import styles from "./Avatar.module.css";
 
-const avatarVariants = cva(
-    "relative flex shrink-0 overflow-hidden rounded-full",
-    {
-        variants: {
-            size: {
-                default: "size-10",
-            },
+const avatarVariants = cva(styles.root, {
+    variants: {
+        size: {
+            extraSmall: styles.extraSmall,
+            small: styles.small,
+            medium: styles.medium,
+            large: styles.large,
+            extraLarge: styles.extraLarge,
+            /** @deprecated Use `medium`. */
+            default: styles.medium,
         },
-        defaultVariants: {
-            size: "default",
+        shape: {
+            circular: styles.circular,
+            rounded: styles.rounded,
+            square: styles.square,
         },
-    }
-);
+    },
+    defaultVariants: {
+        size: "medium",
+        shape: "circular",
+    },
+});
 
 export interface AvatarProps
-    extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>,
-    VariantProps<typeof avatarVariants> { }
+    extends Omit<React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>, "className">,
+        VariantProps<typeof avatarVariants> {
+    className?: string;
+}
 
 const Avatar = React.forwardRef<
     React.ElementRef<typeof AvatarPrimitive.Root>,
     AvatarProps
->(
-    (
-        {
-            className,
-            size,
-            ...props
-        },
-        ref
-    ) => {
-        const avatarClassName = [
-            avatarVariants({
-                size,
-            }),
-            className,
-        ]
-            .filter(Boolean)
-            .join(" ");
+>(function Avatar({ size, shape, className, ...props }, ref) {
+    return (
+        <AvatarPrimitive.Root
+            {...props}
+            ref={ref}
+            data-slot="avatar"
+            data-size={size === "default" ? "medium" : size ?? "medium"}
+            data-shape={shape ?? "circular"}
+            className={[avatarVariants({ size, shape }), className].filter(Boolean).join(" ")}
+        />
+    );
+});
 
-        return (
-            <AvatarPrimitive.Root
-                ref={ref}
-                data-slot="avatar"
-                className={avatarClassName}
-                {...props}
-            />
-        );
-    }
-);
+Avatar.displayName = "Avatar";
 
-Avatar.displayName = AvatarPrimitive.Root.displayName;
-
-export interface AvatarImageProps
-    extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image> { }
+export interface AvatarImageProps extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Image> {}
 
 const AvatarImage = React.forwardRef<
     React.ElementRef<typeof AvatarPrimitive.Image>,
     AvatarImageProps
->(
-    (
-        {
-            className,
-            ...props
-        },
-        ref
-    ) => {
-        const avatarImageClassName = [
-            "aspect-square size-full",
-            className,
-        ]
-            .filter(Boolean)
-            .join(" ");
+>(function AvatarImage({ className, ...props }, ref) {
+    return (
+        <AvatarPrimitive.Image
+            {...props}
+            ref={ref}
+            data-slot="avatar-image"
+            className={[styles.image, className].filter(Boolean).join(" ")}
+        />
+    );
+});
 
-        return (
-            <AvatarPrimitive.Image
-                ref={ref}
-                data-slot="avatar-image"
-                className={avatarImageClassName}
-                {...props}
-            />
-        );
-    }
-);
+AvatarImage.displayName = "AvatarImage";
 
-AvatarImage.displayName = AvatarPrimitive.Image.displayName;
-
-export interface AvatarFallbackProps
-    extends React.ComponentPropsWithoutRef<
-        typeof AvatarPrimitive.Fallback
-    > { }
+export interface AvatarFallbackProps extends React.ComponentPropsWithoutRef<typeof AvatarPrimitive.Fallback> {}
 
 const AvatarFallback = React.forwardRef<
     React.ElementRef<typeof AvatarPrimitive.Fallback>,
     AvatarFallbackProps
->(
-    (
-        {
-            className,
-            ...props
-        },
-        ref
-    ) => {
-        const avatarFallbackClassName = [
-            "flex size-full items-center justify-center rounded-full bg-muted text-sm font-medium text-muted-foreground",
-            className,
-        ]
-            .filter(Boolean)
-            .join(" ");
+>(function AvatarFallback({ className, ...props }, ref) {
+    return (
+        <AvatarPrimitive.Fallback
+            {...props}
+            ref={ref}
+            data-slot="avatar-fallback"
+            className={[styles.fallback, className].filter(Boolean).join(" ")}
+        />
+    );
+});
 
-        return (
-            <AvatarPrimitive.Fallback
-                ref={ref}
-                data-slot="avatar-fallback"
-                className={avatarFallbackClassName}
-                {...props}
-            />
-        );
-    }
-);
+AvatarFallback.displayName = "AvatarFallback";
 
-AvatarFallback.displayName = AvatarPrimitive.Fallback.displayName;
-
-export {
-    Avatar,
-    AvatarImage,
-    AvatarFallback,
-};
+export { Avatar, AvatarImage, AvatarFallback, avatarVariants };

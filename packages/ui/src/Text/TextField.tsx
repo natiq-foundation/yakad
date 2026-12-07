@@ -64,9 +64,12 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         const inputId = id ?? generatedId;
         const supportingTextId = `${inputId}-supporting-text`;
 
+        const hasSupportingText = supportingText !== undefined
+            && supportingText !== null
+            && supportingText !== false;
         const describedBy = [
             ariaDescribedBy,
-            supportingText ? supportingTextId : undefined,
+            hasSupportingText ? supportingTextId : undefined,
         ]
             .filter(Boolean)
             .join(" ") || undefined;
@@ -79,6 +82,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                 })}
                 data-error={error ? "true" : undefined}
                 data-disabled={disabled ? "true" : undefined}
+                data-readonly={props.readOnly ? "true" : undefined}
             >
                 <div className={styles.control}>
                     {leadingIcon && (
@@ -106,6 +110,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                             placeholder=" "
                             aria-invalid={error || undefined}
                             aria-describedby={describedBy}
+                            aria-errormessage={error && hasSupportingText ? supportingTextId : undefined}
                             className={styles.input}
                         />
 
@@ -115,7 +120,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                         >
                             {label}
                             {required && (
-                                <span className={styles.required}>
+                                <span className={styles.required} aria-hidden="true">
                                     {" "}*
                                 </span>
                             )}
@@ -138,7 +143,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
                     )}
                 </div>
 
-                {supportingText && (
+                {hasSupportingText && (
                     <div
                         id={supportingTextId}
                         className={styles.supporting}

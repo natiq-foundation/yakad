@@ -5,6 +5,8 @@ import {
     emphasizedTypographyTokens,
     typographyTokens,
     type TypographyRole,
+    createFontVariationSettings,
+    type TypographyFontAxes,
 } from "../Theme/typography";
 import { typefaceTokens } from "../Theme/typography/tokens";
 
@@ -106,6 +108,8 @@ export interface TypographyProps extends Omit<
     truncate?: boolean;
     /** Clamp to a maximum number of lines. Ignored when truncate is true. */
     maxLines?: number;
+    /** Optional variable-font axes; ignored by fonts that do not expose them. */
+    fontAxes?: TypographyFontAxes;
     htmlFor?: string;
 }
 
@@ -145,6 +149,7 @@ export const Typography = React.forwardRef<HTMLElement, TypographyProps>(
             align = "start",
             truncate = false,
             maxLines,
+            fontAxes,
             className,
             style,
             children,
@@ -157,8 +162,11 @@ export const Typography = React.forwardRef<HTMLElement, TypographyProps>(
         const lineClamp = typeof maxLines === "number" && Number.isFinite(maxLines)
             ? Math.max(1, Math.floor(maxLines))
             : undefined;
+        const fontVariationSettings = createFontVariationSettings(fontAxes);
         const typographyStyle = {
             ...createTypographyTokenStyle(config.role, config.size, emphasized),
+            ...(fontVariationSettings ? { fontVariationSettings } : {}),
+            ...(fontAxes?.opticalSize !== undefined ? { fontOpticalSizing: "none" as const } : {}),
             ...(lineClamp !== undefined ? { "--yakad-typography-max-lines": lineClamp } : {}),
             ...style,
         } as React.CSSProperties;

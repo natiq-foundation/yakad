@@ -69,3 +69,4 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 - [Typography](./docs/typography.md)
 - [Layout System](./docs/layout-system.md)
 - [Component API Contract](./docs/component-api.md)
+- [Design Foundations](./docs/design-foundations.md)

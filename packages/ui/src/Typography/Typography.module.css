@@ -4,6 +4,8 @@
     margin: 0;
     color: var(--md-sys-color-on-surface, currentColor);
     font-synthesis: none;
+    font-optical-sizing: auto;
+    font-kerning: normal;
     text-decoration-thickness: from-font;
     text-underline-offset: 0.15em;
     overflow-wrap: break-word;
