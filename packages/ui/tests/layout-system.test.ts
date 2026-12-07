@@ -127,3 +127,39 @@ test("footer supports responsive padding, content width, and spacing", () => {
     assert.match(css, /footer-content-max-width-extra-large/);
     assert.match(css, /footer-content-gap-extra-large/);
 });
+
+
+test("Box exposes token-backed responsive spacing and sizing", () => {
+    const tsx = source("src/Layout/Box/Box.tsx");
+    const css = source("src/Layout/Box/Box.module.css");
+    for (const prop of ["padding", "paddingInline", "paddingBlock", "margin", "marginInline", "marginBlock", "width", "height", "minWidth", "maxWidth"]) {
+        assert.ok(tsx.includes(`${prop}?:`), `Box misses ${prop}`);
+    }
+    for (const breakpoint of [600, 840, 1200, 1600]) {
+        assert.ok(css.includes(`min-width: ${breakpoint}px`), `Box misses ${breakpoint}px`);
+    }
+    assert.match(css, /padding-inline/);
+    assert.match(css, /margin-block/);
+});
+
+test("Center, Spacer, and AspectRatio provide reusable responsive layout primitives", () => {
+    const center = source("src/Layout/Center/Center.tsx");
+    const spacer = source("src/Layout/Spacer/Spacer.tsx");
+    const aspectRatio = source("src/Layout/AspectRatio/AspectRatio.tsx");
+    assert.match(center, /axis\?: CenterAxis/);
+    assert.match(center, /createResponsiveStyleVariables/);
+    assert.match(spacer, /axis\?: SpacerAxis/);
+    assert.match(spacer, /grow\?: number/);
+    assert.match(aspectRatio, /ResponsiveValue<number \| AspectRatioPreset>/);
+    assert.match(aspectRatio, /createResponsiveStyleVariables/);
+});
+
+test("semantic layout components preserve landmarks and logical spacing", () => {
+    const tsx = source("src/Layout/Semantic/Semantic.tsx");
+    const css = source("src/Layout/Semantic/Semantic.module.css");
+    for (const tag of ["section", "article", "header", "aside", "nav"]) {
+        assert.ok(tsx.includes(`"${tag}"`), `missing semantic ${tag}`);
+    }
+    assert.match(css, /padding-inline/);
+    assert.match(css, /padding-block/);
+});

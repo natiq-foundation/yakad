@@ -1,9 +1,14 @@
 export * from "./AppBar";
+export * from "./AspectRatio";
+export * from "./Box";
+export * from "./Center";
 export * from "./Container";
 export * from "./Flex";
 export * from "./Grid";
 export * from "./Footer";
 export * from "./Main";
+export * from "./Semantic";
+export * from "./Spacer";
 export type { ResponsiveValue, LayoutCssValue, LayoutSpacingValue } from "./responsive";
 export * from "./NavigationRail";
 export * from "./NavigationDrawer";

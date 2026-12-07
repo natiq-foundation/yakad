@@ -36,7 +36,7 @@
         "typecheck": "tsc --noEmit",
         "lint": "eslint src/**/*.{ts,tsx}",
         "test": "npm run test:tokens",
-        "test:tokens": "tsx --test tests/theme-tokens.test.ts tests/theme-preferences.test.ts tests/theme-color-contract.test.ts tests/theme-ssr.test.tsx tests/theme-foundations.test.ts tests/base-styles.test.ts tests/layout-system.test.ts tests/application-layout.test.ts tests/core-components.test.ts tests/theme-bootstrap.test.ts",
+        "test:tokens": "tsx --test tests/theme-tokens.test.ts tests/theme-preferences.test.ts tests/theme-color-contract.test.ts tests/theme-ssr.test.tsx tests/theme-foundations.test.ts tests/base-styles.test.ts tests/layout-system.test.ts tests/application-layout.test.ts tests/core-components.test.ts tests/theme-bootstrap.test.ts tests/typography.test.ts tests/zero-html-api.test.ts",
         "prepublishOnly": "npm run lint && npm run test && npm run build && npm run typecheck"
     },
     "dependencies": {

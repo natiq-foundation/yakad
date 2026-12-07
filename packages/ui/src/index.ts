@@ -1,5 +1,7 @@
 
 // Layout & Structure
+export * from "./Document";
+export * from "./Typography";
 export * from "./Layout/AppBar/AppBar";
 export * from "./Layout/Main/Main";
 export * from "./Layout/Footer/Footer";
@@ -16,7 +18,7 @@ export * from "./Button/Button";
 export * from "./ButtonGroup/ButtonGroup";
 export * from "./SvgIcon/SvgIcon";
 export * from "./Text/TextField";
-export * from "./Label/Label"
+export * from "./Label/Label";
 // Form Components
 export * from "./Input/Input";
 export * from "./CheckBox/CheckBox";
