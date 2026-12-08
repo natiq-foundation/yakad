@@ -18,6 +18,7 @@ import { navigationBarTokens } from "./NavigationBar/tokens";
 import { radioTokens } from "./Radio/tokens";
 import { dividerTokens } from "./Divider/tokens";
 import { overlayTokens } from "./Overlay/tokens";
+import { formTokens } from "./Form/tokens";
 
 const buttonVariantCssTokens = Object.fromEntries(
     Object.entries(buttonVariantTokens).map(([variant, tokens]) => {
@@ -223,4 +224,5 @@ export const componentCssTokens = {
     radio: radioCssTokens,
     divider: dividerCssTokens,
     overlay: overlayTokens,
+    form: formTokens,
 } as const;

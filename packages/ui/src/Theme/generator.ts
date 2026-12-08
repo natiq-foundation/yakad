@@ -124,6 +124,10 @@ export function createThemeVariables(): CssVariables {
             themeTokens.component.overlay,
             "--md-comp-overlay"
         ),
+        ...flattenTokens(
+            themeTokens.component.form,
+            "--md-comp-form"
+        ),
     };
 
     return variables;

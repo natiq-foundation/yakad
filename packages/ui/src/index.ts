@@ -20,6 +20,16 @@ export * from "./SvgIcon/SvgIcon";
 export * from "./Text/TextField";
 export * from "./Label/Label";
 // Form Components
+export * from "./FormField";
+export * from "./Switch";
+export * from "./Slider";
+export * from "./Chip";
+export * from "./Select";
+export * from "./SearchBar";
+export * from "./Autocomplete";
+export * from "./TextArea";
+export * from "./DatePicker";
+export * from "./TimePicker";
 export * from "./Input/Input";
 export * from "./CheckBox/CheckBox";
 export * from "./Radio/Radio";

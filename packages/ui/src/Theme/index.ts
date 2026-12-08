@@ -184,3 +184,6 @@ export type { ColorSchemeName, ColorThemeOptions, ColorPaletteName, ColorPalette
 
 export { ThemeScript } from "./ThemeScript";
 export type { ThemeScriptProps } from "./ThemeScript";
+
+export { formTokens } from "./component/Form";
+export type { FormTokens } from "./component/Form";
