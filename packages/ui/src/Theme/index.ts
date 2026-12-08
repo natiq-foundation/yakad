@@ -146,6 +146,7 @@ export {
     navigationBarTokens,
     radioTokens,
     dividerTokens,
+    overlayTokens,
 } from "./component";
 
 export type {
@@ -163,6 +164,7 @@ export type {
     NavigationBarTokens,
     RadioTokens,
     DividerTokens,
+    OverlayTokens,
 } from "./component";
 
 

@@ -1,0 +1,386 @@
+/* Shared Material 3 Expressive surfaces for the overlay component family. */
+.overlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: var(--md-sys-color-scrim, #000);
+    opacity: var(--md-comp-overlay-scrim-opacity, 0.32);
+    touch-action: none;
+}
+
+.overlay[data-state="open"] {
+    animation: yakad-overlay-in var(--md-sys-motion-duration-medium2, 300ms)
+        var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1)) both;
+}
+
+.overlay[data-state="closed"] {
+    animation: yakad-overlay-out var(--md-sys-motion-duration-short3, 150ms)
+        var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+.dialogContent {
+    position: fixed;
+    z-index: 1001;
+    inset-block-start: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: var(--md-comp-overlay-dialog-width, min(35rem, calc(100vw - 2rem)));
+    max-block-size: var(--md-comp-overlay-dialog-max-block-size, min(52rem, 88dvh, calc(100dvh - 2rem)));
+    overflow: auto;
+    padding: var(--md-comp-overlay-dialog-padding, var(--yakad-spacing-extra-large, 1.5rem));
+    border: 1px solid var(--md-sys-color-outline-variant, transparent);
+    border-radius: var(--md-comp-overlay-dialog-shape, var(--md-sys-shape-corner-extra-large, 1.75rem));
+    outline: none;
+    background: var(--md-comp-overlay-dialog-surface, var(--md-sys-color-surface-container-high, var(--md-sys-color-surface, #fff)));
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    box-shadow: var(--md-comp-overlay-dialog-elevation, var(--md-sys-elevation-level3, 0 6px 16px rgb(0 0 0 / 16%)));
+    transform: translate(-50%, -50%);
+    overscroll-behavior: contain;
+}
+
+.dialogContent[data-state="open"] {
+    animation: yakad-dialog-in var(--md-sys-motion-duration-medium3, 350ms)
+        var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1)) both;
+}
+
+.dialogContent[data-state="closed"] {
+    animation: yakad-dialog-out var(--md-sys-motion-duration-short3, 150ms)
+        var(--md-sys-motion-easing-emphasized-accelerate, cubic-bezier(0.3, 0, 0.8, 0.15)) both;
+}
+
+.dialogHeader,
+.dialogFooter {
+    display: flex;
+    align-items: center;
+    gap: var(--yakad-spacing-medium, 0.75rem);
+}
+
+.dialogHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-block-end: var(--yakad-spacing-large-increased, 1.25rem);
+}
+
+.dialogFooter {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin-block-start: var(--yakad-spacing-extra-large, 1.5rem);
+}
+
+.dialogTitle {
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    font-family: var(--md-sys-typescale-title-large-font, inherit);
+    font-size: var(--md-sys-typescale-title-large-size, 1.375rem);
+    font-weight: var(--md-sys-typescale-title-large-weight, 400);
+    line-height: var(--md-sys-typescale-title-large-line-height, 1.27);
+    letter-spacing: var(--md-sys-typescale-title-large-tracking, 0);
+}
+
+.dialogDescription {
+    max-inline-size: 65ch;
+    color: var(--md-sys-color-on-surface-variant, #49454f);
+    font-family: var(--md-sys-typescale-body-medium-font, inherit);
+    font-size: var(--md-sys-typescale-body-medium-size, 0.875rem);
+    line-height: var(--md-sys-typescale-body-medium-line-height, 1.43);
+}
+
+.dialogClose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant, currentColor);
+    cursor: pointer;
+}
+
+.dialogClose:hover {
+    background: color-mix(in srgb, var(--md-sys-color-on-surface, #000) 8%, transparent);
+}
+
+.dialogContent:focus-visible,
+.dialogClose:focus-visible,
+.popoverContent:focus-visible,
+.menuContent:focus-visible,
+.bottomSheetContent:focus-visible {
+    outline: 2px solid var(--md-sys-color-secondary, currentColor);
+    outline-offset: 2px;
+}
+
+.popoverContent,
+.menuContent {
+    z-index: 1002;
+    box-sizing: border-box;
+    min-inline-size: var(--md-comp-overlay-popover-min-width, 12rem);
+    max-inline-size: var(--md-comp-overlay-popover-max-width, min(24rem, calc(100vw - 1rem)));
+    max-block-size: min(var(--md-comp-overlay-popover-max-block-size, 28rem), var(--radix-popper-available-height, 70dvh));
+    overflow: auto;
+    padding: var(--md-comp-overlay-popover-padding, var(--yakad-spacing-small, 0.5rem));
+    border: 1px solid var(--md-sys-color-outline-variant, transparent);
+    border-radius: var(--md-comp-overlay-popover-shape, var(--md-sys-shape-corner-large, 1rem));
+    outline: none;
+    background: var(--md-comp-overlay-popover-surface, var(--md-sys-color-surface-container, var(--md-sys-color-surface, #fff)));
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    box-shadow: var(--md-comp-overlay-popover-elevation, var(--md-sys-elevation-level2, 0 3px 8px rgb(0 0 0 / 14%)));
+    transform-origin: var(--radix-popper-transform-origin);
+    overscroll-behavior: contain;
+}
+
+.popoverContent[data-state="open"],
+.menuContent[data-state="open"] {
+    animation: yakad-popover-in var(--md-sys-motion-duration-short4, 200ms)
+        var(--md-sys-motion-easing-emphasized-decelerate, ease-out) both;
+}
+
+.popoverContent[data-state="closed"],
+.menuContent[data-state="closed"] {
+    animation: yakad-popover-out var(--md-sys-motion-duration-short2, 100ms)
+        var(--md-sys-motion-easing-emphasized-accelerate, ease-in) both;
+}
+
+.popoverArrow,
+.menuArrow {
+    fill: var(--md-comp-overlay-popover-surface, var(--md-sys-color-surface-container, var(--md-sys-color-surface, #fff)));
+}
+
+.menuContent {
+    min-inline-size: var(--md-comp-overlay-menu-min-width, 13rem);
+}
+
+.menuLabel {
+    padding-block: var(--yakad-spacing-small, 0.5rem) var(--yakad-spacing-extra-small, 0.25rem);
+    padding-inline: var(--yakad-spacing-medium, 0.75rem);
+    color: var(--md-sys-color-on-surface-variant, #49454f);
+    font-family: var(--md-sys-typescale-label-medium-font, inherit);
+    font-size: var(--md-sys-typescale-label-medium-size, 0.75rem);
+    font-weight: var(--md-sys-typescale-label-medium-weight, 500);
+}
+
+.menuItem,
+.menuSubTrigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--yakad-spacing-medium, 0.75rem);
+    min-block-size: 2.75rem;
+    padding-block: var(--yakad-spacing-small, 0.5rem);
+    padding-inline: var(--yakad-spacing-medium, 0.75rem);
+    border-radius: var(--md-sys-shape-corner-small, 0.5rem);
+    outline: none;
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    font-family: var(--md-sys-typescale-label-large-font, inherit);
+    font-size: var(--md-sys-typescale-label-large-size, 0.875rem);
+    cursor: pointer;
+    user-select: none;
+}
+
+.menuItem[data-highlighted],
+.menuSubTrigger[data-highlighted] {
+    background: var(--md-sys-color-secondary-container, #e8def8);
+    color: var(--md-sys-color-on-secondary-container, #1d192b);
+}
+
+.menuItem[data-disabled],
+.menuSubTrigger[data-disabled] {
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    opacity: 0.38;
+    pointer-events: none;
+}
+
+.menuItemIndicator {
+    display: inline-flex;
+    inline-size: 1rem;
+    block-size: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 1rem;
+}
+
+.menuItemInset {
+    padding-inline-start: 2.5rem;
+}
+
+.menuSeparator {
+    block-size: 1px;
+    margin-block: var(--yakad-spacing-extra-small, 0.25rem) var(--yakad-spacing-small, 0.5rem);
+    background: var(--md-sys-color-outline-variant, #cac4d0);
+}
+
+.menuShortcut {
+    margin-inline-start: auto;
+    color: var(--md-sys-color-on-surface-variant, #49454f);
+    font-size: var(--md-sys-typescale-label-small-size, 0.6875rem);
+    letter-spacing: 0.04em;
+}
+
+.tooltipContent {
+    position: relative;
+    z-index: 1003;
+    max-inline-size: var(--md-comp-overlay-tooltip-max-width, min(20rem, calc(100vw - 1rem)));
+    padding-block: var(--md-comp-overlay-tooltip-padding-block, var(--yakad-spacing-small, 0.5rem));
+    padding-inline: var(--md-comp-overlay-tooltip-padding-inline, var(--yakad-spacing-medium, 0.75rem));
+    border-radius: var(--md-comp-overlay-tooltip-shape, var(--md-sys-shape-corner-small, 0.5rem));
+    background: var(--md-comp-overlay-tooltip-surface, var(--md-sys-color-inverse-surface, #322f35));
+    color: var(--md-comp-overlay-tooltip-content-color, var(--md-sys-color-inverse-on-surface, #f5eff7));
+    box-shadow: var(--md-comp-overlay-tooltip-elevation, var(--md-sys-elevation-level2, 0 3px 8px rgb(0 0 0 / 14%)));
+    font-family: var(--md-sys-typescale-body-small-font, inherit);
+    font-size: var(--md-sys-typescale-body-small-size, 0.75rem);
+    line-height: var(--md-sys-typescale-body-small-line-height, 1.33);
+    transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+.tooltipContent[data-state="delayed-open"],
+.tooltipContent[data-state="instant-open"] {
+    animation: yakad-tooltip-in var(--md-sys-motion-duration-short3, 150ms)
+        var(--md-sys-motion-easing-standard, ease-out) both;
+}
+
+.tooltipArrow {
+    fill: var(--md-comp-overlay-tooltip-surface, var(--md-sys-color-inverse-surface, #322f35));
+}
+
+.bottomSheetContent {
+    position: fixed;
+    z-index: 1001;
+    inset-block-end: 0;
+    inset-inline: 0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    inline-size: min(100%, var(--md-comp-overlay-bottom-sheet-max-width, 40rem));
+    max-block-size: min(var(--md-comp-overlay-bottom-sheet-max-block-size, 88dvh), 60rem);
+    margin-inline: auto;
+    overflow: auto;
+    padding-block: var(--yakad-spacing-medium, 0.75rem) calc(var(--yakad-spacing-large-increased, 1.25rem) + env(safe-area-inset-bottom, 0px));
+    padding-inline: var(--md-comp-overlay-bottom-sheet-padding-inline, var(--yakad-spacing-extra-large, 1.5rem));
+    border: 1px solid var(--md-sys-color-outline-variant, transparent);
+    border-block-end: 0;
+    border-start-start-radius: var(--md-comp-overlay-bottom-sheet-shape, var(--md-sys-shape-corner-extra-large, 1.75rem));
+    border-start-end-radius: var(--md-comp-overlay-bottom-sheet-shape, var(--md-sys-shape-corner-extra-large, 1.75rem));
+    outline: none;
+    background: var(--md-comp-overlay-bottom-sheet-surface, var(--md-sys-color-surface-container-low, var(--md-sys-color-surface, #fff)));
+    color: var(--md-sys-color-on-surface, #1d1b20);
+    box-shadow: var(--md-comp-overlay-bottom-sheet-elevation, var(--md-sys-elevation-level3, 0 6px 16px rgb(0 0 0 / 16%)));
+    overscroll-behavior: contain;
+}
+
+.bottomSheetContent[data-size="small"] { max-block-size: 40dvh; }
+.bottomSheetContent[data-size="medium"] { max-block-size: 65dvh; }
+.bottomSheetContent[data-size="large"] { max-block-size: 88dvh; }
+.bottomSheetContent[data-size="full"] { max-block-size: 96dvh; }
+
+.bottomSheetContent[data-state="open"] {
+    animation: yakad-sheet-in var(--md-sys-motion-duration-medium4, 400ms)
+        var(--md-sys-motion-easing-emphasized-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1)) both;
+}
+
+.bottomSheetContent[data-state="closed"] {
+    animation: yakad-sheet-out var(--md-sys-motion-duration-short4, 200ms)
+        var(--md-sys-motion-easing-emphasized-accelerate, cubic-bezier(0.3, 0, 0.8, 0.15)) both;
+}
+
+.bottomSheetHandle {
+    inline-size: 2rem;
+    block-size: 0.25rem;
+    flex: 0 0 auto;
+    margin: var(--yakad-spacing-extra-small, 0.25rem) auto var(--yakad-spacing-large, 1rem);
+    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    background: var(--md-sys-color-on-surface-variant, #49454f);
+    opacity: 0.4;
+}
+
+.bottomSheetHeader {
+    display: flex;
+    flex-direction: column;
+    gap: var(--yakad-spacing-extra-small, 0.25rem);
+    margin-block-end: var(--yakad-spacing-large, 1rem);
+}
+
+.bottomSheetFooter {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--yakad-spacing-medium, 0.75rem);
+    margin-block-start: var(--yakad-spacing-large-increased, 1.25rem);
+}
+
+.alertAction,
+.alertCancel {
+    display: inline-flex;
+    min-block-size: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full, 9999px);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.alertAction {
+    background: var(--md-sys-color-primary, #6750a4);
+    color: var(--md-sys-color-on-primary, #fff);
+}
+
+.alertCancel {
+    background: transparent;
+    color: var(--md-sys-color-primary, #6750a4);
+}
+
+.alertAction:focus-visible,
+.alertCancel:focus-visible,
+.menuItem:focus-visible,
+.menuSubTrigger:focus-visible {
+    outline: 2px solid var(--md-sys-color-secondary, currentColor);
+    outline-offset: 2px;
+}
+
+@keyframes yakad-overlay-in { from { opacity: 0; } to { opacity: var(--md-comp-overlay-scrim-opacity, 0.32); } }
+@keyframes yakad-overlay-out { from { opacity: var(--md-comp-overlay-scrim-opacity, 0.32); } to { opacity: 0; } }
+@keyframes yakad-dialog-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 0.75rem)) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes yakad-dialog-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, calc(-50% + 0.5rem)) scale(0.98); } }
+@keyframes yakad-popover-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yakad-popover-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes yakad-tooltip-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes yakad-sheet-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes yakad-sheet-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(100%); } }
+
+@media (max-width: 40rem) {
+    .dialogContent {
+        inline-size: calc(100vw - 2rem);
+        max-block-size: calc(100dvh - 2rem);
+        padding: 1.25rem;
+    }
+
+    .bottomSheetContent {
+        inline-size: 100%;
+        border-inline: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .overlay,
+    .dialogContent,
+    .popoverContent,
+    .menuContent,
+    .tooltipContent,
+    .bottomSheetContent {
+        animation-duration: 1ms !important;
+        transition-duration: 1ms !important;
+    }
+}
+
+@media (forced-colors: active) {
+    .dialogContent,
+    .popoverContent,
+    .menuContent,
+    .bottomSheetContent {
+        border: 1px solid CanvasText;
+    }
+}

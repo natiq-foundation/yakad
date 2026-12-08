@@ -17,6 +17,7 @@ import { checkboxTokens } from "./CheckBox/tokens";
 import { navigationBarTokens } from "./NavigationBar/tokens";
 import { radioTokens } from "./Radio/tokens";
 import { dividerTokens } from "./Divider/tokens";
+import { overlayTokens } from "./Overlay/tokens";
 
 const buttonVariantCssTokens = Object.fromEntries(
     Object.entries(buttonVariantTokens).map(([variant, tokens]) => {
@@ -221,4 +222,5 @@ export const componentCssTokens = {
     navigationBar: navigationBarCssTokens,
     radio: radioCssTokens,
     divider: dividerCssTokens,
+    overlay: overlayTokens,
 } as const;

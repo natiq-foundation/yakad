@@ -62,3 +62,6 @@ export type {
     DividerTokens,
 } from "./types";
 
+
+export { overlayTokens } from "./Overlay";
+export type { OverlayTokens } from "./Overlay";

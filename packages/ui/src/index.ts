@@ -24,6 +24,12 @@ export * from "./Input/Input";
 export * from "./CheckBox/CheckBox";
 export * from "./Radio/Radio";
 // Overlays
+export * from "./Dialog";
+export * from "./AlertDialog";
+export * from "./Popover";
+export * from "./Menu";
+export * from "./Tooltip";
+export * from "./BottomSheet";
 export * from "./Avatar/Avatar";
 
 // Foundational primitives

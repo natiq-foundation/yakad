@@ -120,6 +120,10 @@ export function createThemeVariables(): CssVariables {
             themeTokens.component.divider,
             "--md-comp-divider"
         ),
+        ...flattenTokens(
+            themeTokens.component.overlay,
+            "--md-comp-overlay"
+        ),
     };
 
     return variables;
