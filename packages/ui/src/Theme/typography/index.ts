@@ -12,3 +12,5 @@ export type {
     TypographyStyle,
     TypographyScale,
 } from "./tokens";
+export { typographyAxisTokens, createFontVariationSettings } from "./axes";
+export type { TypographyFontAxes } from "./axes";

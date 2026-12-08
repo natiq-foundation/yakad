@@ -1,0 +1,40 @@
+.root {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    color: var(--md-sys-color-on-surface, currentColor);
+    font-synthesis: none;
+    font-optical-sizing: auto;
+    font-kerning: normal;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+    overflow-wrap: break-word;
+}
+
+.root[data-color="default"] { color: var(--md-sys-color-on-surface, currentColor); }
+.root[data-color="primary"] { color: var(--md-sys-color-primary, currentColor); }
+.root[data-color="secondary"] { color: var(--md-sys-color-secondary, currentColor); }
+.root[data-color="tertiary"] { color: var(--md-sys-color-tertiary, currentColor); }
+.root[data-color="error"] { color: var(--md-sys-color-error, currentColor); }
+.root[data-color="muted"] { color: var(--md-sys-color-on-surface-variant, currentColor); }
+.root[data-color="inverse"] { color: var(--md-sys-color-inverse-on-surface, currentColor); }
+
+.root[data-align="start"] { text-align: start; }
+.root[data-align="center"] { text-align: center; }
+.root[data-align="end"] { text-align: end; }
+.root[data-align="justify"] { text-align: justify; }
+
+.root[data-truncate="true"] {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.root[data-clamp="true"] {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--yakad-typography-max-lines, 2);
+    line-clamp: var(--yakad-typography-max-lines, 2);
+}

@@ -1,0 +1,39 @@
+/* The last supplied layout remains active until a larger slot is provided. */
+.root { display: contents; }
+.compact,
+.medium,
+.expanded,
+.large,
+.extraLarge { min-inline-size: 0; }
+
+.compact { display: block; }
+.medium,
+.expanded,
+.large,
+.extraLarge { display: none; }
+
+@media (min-width: 600px) {
+    .root[data-has-medium="true"] .compact { display: none; }
+    .root[data-has-medium="true"] .medium { display: block; }
+}
+
+@media (min-width: 840px) {
+    .root[data-has-expanded="true"] .compact,
+    .root[data-has-expanded="true"] .medium { display: none; }
+    .root[data-has-expanded="true"] .expanded { display: block; }
+}
+
+@media (min-width: 1200px) {
+    .root[data-has-large="true"] .compact,
+    .root[data-has-large="true"] .medium,
+    .root[data-has-large="true"] .expanded { display: none; }
+    .root[data-has-large="true"] .large { display: block; }
+}
+
+@media (min-width: 1600px) {
+    .root[data-has-extra-large="true"] .compact,
+    .root[data-has-extra-large="true"] .medium,
+    .root[data-has-extra-large="true"] .expanded,
+    .root[data-has-extra-large="true"] .large { display: none; }
+    .root[data-has-extra-large="true"] .extraLarge { display: block; }
+}

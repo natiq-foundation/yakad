@@ -1,15 +1,50 @@
 .root {
     flex-shrink: 0;
     box-sizing: border-box;
-    background-color: var(--md-comp-divider-color);
+    margin: 0;
+    border: 0;
+    background-color: var(--md-comp-divider-color, var(--md-sys-color-outline-variant));
 }
 
 .horizontal {
     width: 100%;
-    height: var(--md-comp-divider-thickness);
+    height: var(--yakad-divider-thickness, var(--md-comp-divider-thickness, 1px));
 }
 
 .vertical {
-    width: var(--md-comp-divider-thickness);
+    width: var(--yakad-divider-thickness, var(--md-comp-divider-thickness, 1px));
     height: 100%;
 }
+
+.solid { border: 0; }
+
+.dotted,
+.dashed {
+    height: 0;
+    background: transparent;
+    border: 0;
+    border-block-start: var(--yakad-divider-thickness, 1px) dotted var(--md-comp-divider-color, var(--md-sys-color-outline-variant));
+}
+
+.dashed { border-block-start-style: dashed; }
+
+.shortLine {
+    width: min(4rem, 100%);
+    margin-inline: auto;
+}
+
+.vertical.shortLine {
+    width: var(--yakad-divider-thickness, var(--md-comp-divider-thickness, 1px));
+    height: min(4rem, 100%);
+    margin-block: auto;
+}
+
+.vertical.dotted,
+.vertical.dashed {
+    width: 0;
+    height: 100%;
+    border-block-start: 0;
+    border-inline-start: var(--yakad-divider-thickness, 1px) dotted var(--md-comp-divider-color, var(--md-sys-color-outline-variant));
+}
+
+.vertical.dashed { border-inline-start-style: dashed; }

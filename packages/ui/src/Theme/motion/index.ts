@@ -1,7 +1,9 @@
 
 export {
     motionScheme,
+    motionSchemeTokens,
     motionTokens,
+    getMotionTokens,
     motionSystemTokens,
     motionDurationTokens,
     motionEasingTokens,
@@ -15,3 +17,6 @@ export type {
     MotionDurationToken,
     MotionEasingToken,
 } from "./tokens";
+
+export { motionSpringTokens, resolveSpringConfig, simulateSpring } from "./spring";
+export type { SpringConfig, SpringConfigOverrides, SpringFrame, SpringSimulationOptions } from "./spring";

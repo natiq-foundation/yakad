@@ -1,3 +1,5 @@
+"use client";
+
 
 import {
     forwardRef,
@@ -27,6 +29,8 @@ export type NavigationBarProps = Omit<
 > &
     Omit<VariantProps<typeof navigationBarVariants>, "orientation"> & {
         orientation?: NavigationBarOrientation;
+        labelVisibility?: "always" | "selected" | "never";
+        "data-size"?: string;
         children: ReactNode;
     };
 
@@ -34,6 +38,7 @@ const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
     (
         {
             orientation = "horizontal",
+            labelVisibility = "always",
             className,
             children,
             ...props
@@ -45,6 +50,7 @@ const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
                 {...props}
                 ref={ref}
                 data-orientation={orientation}
+                data-label-visibility={labelVisibility}
                 className={navigationBarVariants({
                     orientation,
                     className,
@@ -57,6 +63,14 @@ const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
 );
 
 NavigationBar.displayName = "NavigationBar";
+
+const ShortNavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
+    function ShortNavigationBar({ labelVisibility = "selected", ...props }, ref) {
+        return <NavigationBar {...props} ref={ref} data-size="short" labelVisibility={labelVisibility} />;
+    },
+);
+
+ShortNavigationBar.displayName = "ShortNavigationBar";
 
 export type NavigationBarListProps =
     ComponentPropsWithoutRef<"ul">;
@@ -141,6 +155,7 @@ NavigationBarItem.displayName = "NavigationBarItem";
 
 export {
     NavigationBar,
+    ShortNavigationBar,
     NavigationBarList,
     NavigationBarItem,
     navigationBarVariants,

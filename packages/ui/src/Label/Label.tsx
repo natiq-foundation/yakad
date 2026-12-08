@@ -1,26 +1,49 @@
+"use client";
+
 import React from "react";
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { cva, type VariantProps } from "class-variance-authority";
+import styles from "./Label.module.css";
 
-const labelVariants = cva(
-    "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-);
+const labelVariants = cva(styles.root, {
+    variants: {
+        size: {
+            small: styles.small,
+            medium: styles.medium,
+            large: styles.large,
+        },
+        disabled: {
+            true: styles.disabled,
+            false: null,
+        },
+    },
+    defaultVariants: {
+        size: "medium",
+        disabled: false,
+    },
+});
 
 export interface LabelProps
-    extends React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>,
-    VariantProps<typeof labelVariants> { }
+    extends Omit<React.ComponentPropsWithoutRef<typeof LabelPrimitive.Root>, "className">,
+        VariantProps<typeof labelVariants> {
+    className?: string;
+}
 
 const Label = React.forwardRef<
     React.ElementRef<typeof LabelPrimitive.Root>,
     LabelProps
->(({ className, ...restProps }, ref) => (
-    <LabelPrimitive.Root
-        ref={ref}
-        className={labelVariants({ className })}
-        {...restProps}
-    />
-));
+>(function Label({ className, size, disabled, ...props }, ref) {
+    return (
+        <LabelPrimitive.Root
+            {...props}
+            ref={ref}
+            data-slot="label"
+            data-disabled={disabled ? "true" : undefined}
+            className={[labelVariants({ size, disabled }), className].filter(Boolean).join(" ")}
+        />
+    );
+});
 
-Label.displayName = LabelPrimitive.Root.displayName;
+Label.displayName = "Label";
 
 export { Label, labelVariants };

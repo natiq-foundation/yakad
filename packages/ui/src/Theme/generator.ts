@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { themeTokens } from "./theme";
+import { createShapeMorphVariables } from "./shape/morph";
 import { createCssRule, flattenTokens, type CssVariables } from "./utils/css";
 import {
     typographyTokens,
@@ -48,6 +49,7 @@ export function createThemeVariables(): CssVariables {
     const variables: CssVariables = {
         ...createTypographyVariables(),
         ...flattenTokens(themeTokens.shape, "--md-sys-shape-corner"),
+        ...createShapeMorphVariables(),
         ...Object.fromEntries(
             Object.entries(themeTokens.elevation).map(([level, token]) => [
                 `--md-sys-elevation-${level}`,
@@ -67,12 +69,16 @@ export function createThemeVariables(): CssVariables {
             ])
         ),
         ...flattenTokens(themeTokens.motion, "--yakad-motion"),
+        ...flattenTokens(themeTokens.motionSchemes, "--yakad-motion-scheme"),
         ...flattenTokens(themeTokens.motionSystem, "--md-sys-motion"),
+        ...flattenTokens(themeTokens.motionSpring, "--yakad-motion-spring"),
         ...flattenTokens(themeTokens.state, "--md-sys-state"),
         ...flattenTokens(themeTokens.layout.spacing, "--yakad-spacing"),
         ...flattenTokens(themeTokens.layout.breakpoint, "--yakad-breakpoint"),
         ...flattenTokens(themeTokens.layout.container, "--yakad-layout-container"),
         ...flattenTokens(themeTokens.layout.grid, "--yakad-layout-grid"),
+        ...flattenTokens(themeTokens.density, "--yakad-density"),
+        ...flattenTokens(themeTokens.typography.axes, "--yakad-typography-axis"),
         ...flattenTokens(
             themeTokens.component.button,
             "--md-comp-button"
@@ -114,6 +120,26 @@ export function createThemeVariables(): CssVariables {
             themeTokens.component.divider,
             "--md-comp-divider"
         ),
+        ...flattenTokens(
+            themeTokens.component.overlay,
+            "--md-comp-overlay"
+        ),
+        ...flattenTokens(
+            themeTokens.component.form,
+            "--md-comp-form"
+        ),
+        ...flattenTokens(
+            themeTokens.component.actions,
+            "--md-comp-actions"
+        ),
+        ...flattenTokens(
+            themeTokens.component.feedback,
+            "--md-comp-feedback"
+        ),
+        ...flattenTokens(
+            themeTokens.component.dataDisplay,
+            "--md-comp-data-display"
+        ),
     };
 
     return variables;
@@ -130,6 +156,13 @@ export function writeThemeCss(): string {
 
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, css);
+
+    // Keep the package-level stylesheet stable and delegate the generated
+    // theme imports to the canonical stylesheet copied into dist.
+    const publicStylesheet = resolve(process.cwd(), "styles.css");
+    const publicStylesheetContent = '@import "./dist/Theme/css/index.css";\n';
+
+    writeFileSync(publicStylesheet, publicStylesheetContent, "utf8");
 
     return output;
 }

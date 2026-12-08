@@ -1,0 +1,37 @@
+.root {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--md-comp-feedback-loading-indicator-size, 3rem);
+    block-size: var(--md-comp-feedback-loading-indicator-size, 3rem);
+    color: var(--md-comp-feedback-loading-indicator-color, var(--md-sys-color-primary));
+}
+.root[data-size="small"] { inline-size: 1.5rem; block-size: 1.5rem; }
+.root[data-size="large"] { inline-size: 4rem; block-size: 4rem; }
+.spinner { inline-size: 100%; block-size: 100%; animation: yakad-spinner 1.4s linear infinite; }
+.spinner circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--md-comp-feedback-loading-indicator-stroke, 4px);
+    stroke-linecap: round;
+    stroke-dasharray: 76 100;
+    transform-origin: center;
+    animation: yakad-spinner-dash 1.4s ease-in-out infinite;
+}
+.dots { display: flex; align-items: center; gap: 0.25rem; }
+.dots span {
+    inline-size: 0.35em;
+    block-size: 0.35em;
+    border-radius: 50%;
+    background: currentColor;
+    animation: yakad-dot 900ms ease-in-out infinite alternate;
+}
+.dots span:nth-child(2) { animation-delay: 150ms; }
+.dots span:nth-child(3) { animation-delay: 300ms; }
+@keyframes yakad-spinner { to { transform: rotate(360deg); } }
+@keyframes yakad-spinner-dash { 0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; } 50% { stroke-dasharray: 76 100; stroke-dashoffset: -20; } 100% { stroke-dasharray: 1 100; stroke-dashoffset: -100; } }
+@keyframes yakad-dot { to { transform: translateY(-0.3em); opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+    .spinner, .spinner circle, .dots span { animation-duration: 3s; }
+}
+@media (forced-colors: active) { .root { color: Highlight; } }

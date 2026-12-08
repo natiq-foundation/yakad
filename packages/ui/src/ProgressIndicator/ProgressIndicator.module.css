@@ -1,0 +1,58 @@
+.linear { inline-size: 100%; }
+.track {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    inline-size: 100%;
+    block-size: var(--md-comp-feedback-progress-height, 4px);
+    border-radius: 999px;
+    background: var(--md-comp-feedback-progress-track-color, var(--md-sys-color-secondary-container));
+}
+.buffer, .indicator {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: block;
+    border-radius: inherit;
+}
+.buffer { background: color-mix(in srgb, var(--md-comp-feedback-progress-active-color, var(--md-sys-color-primary)) 24%, transparent); }
+.indicator { background: var(--md-comp-feedback-progress-active-color, var(--md-sys-color-primary)); }
+.linear[data-indeterminate="true"] .indicator { inline-size: 35%; animation: linear-indeterminate 1.8s var(--md-sys-motion-easing-emphasized, ease-in-out) infinite; }
+.circular { display: inline-flex; inline-size: var(--md-comp-feedback-progress-circular-size, 2.5rem); block-size: var(--md-comp-feedback-progress-circular-size, 2.5rem); }
+.circular[data-size="small"] { inline-size: 1.5rem; block-size: 1.5rem; }
+.circular[data-size="large"] { inline-size: 3.5rem; block-size: 3.5rem; }
+.circular svg { inline-size: 100%; block-size: 100%; transform: rotate(-90deg); overflow: visible; }
+.circularTrack, .circularIndicator { fill: none; stroke-width: var(--md-comp-feedback-progress-circular-stroke, 4px); }
+.circularTrack { stroke: var(--md-comp-feedback-progress-track-color, var(--md-sys-color-secondary-container)); }
+.circularIndicator {
+    stroke: var(--md-comp-feedback-progress-active-color, var(--md-sys-color-primary));
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--md-sys-motion-duration-medium2, 250ms) ease;
+}
+.circular[data-indeterminate="true"] .circularIndicator {
+    stroke-dasharray: 70 113;
+    animation: circular-indeterminate 1.4s linear infinite;
+}
+.wavy { inline-size: 100%; block-size: 1rem; color: var(--md-comp-feedback-progress-active-color, var(--md-sys-color-primary)); }
+.wavy svg { inline-size: 100%; block-size: 100%; overflow: visible; transform: scaleY(var(--yakad-wave-scale, 0.5)); transform-origin: center; }
+.wavyTrack, .wavyIndicator { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.wavyTrack { stroke: var(--md-comp-feedback-progress-track-color, var(--md-sys-color-secondary-container)); }
+.wavyIndicator {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-dasharray: var(--yakad-progress, 100%) 100%;
+    animation: wavy-motion 1.5s ease-in-out infinite;
+}
+.wavy[data-indeterminate="true"] .wavyIndicator { stroke-dasharray: 24 76; animation: wavy-indeterminate 1.8s ease-in-out infinite; }
+@keyframes linear-indeterminate { 0% { transform: translateX(-120%); } 50% { transform: translateX(180%); } 100% { transform: translateX(320%); } }
+@keyframes circular-indeterminate { to { transform: rotate(360deg); } }
+@keyframes wavy-motion { 0%,100% { stroke-dashoffset: 0; } 50% { stroke-dashoffset: 4; } }
+@keyframes wavy-indeterminate { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .linear[data-indeterminate="true"] .indicator, .circular[data-indeterminate="true"] .circularIndicator, .wavyIndicator { animation-duration: 3s; }
+    .circularIndicator { transition: none; }
+}
+@media (forced-colors: active) {
+    .track, .circularTrack, .wavyTrack { forced-color-adjust: none; background: Canvas; stroke: CanvasText; }
+    .indicator, .circularIndicator, .wavyIndicator { forced-color-adjust: none; background: Highlight; stroke: Highlight; }
+}

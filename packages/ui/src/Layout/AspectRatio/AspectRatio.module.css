@@ -1,0 +1,40 @@
+.root {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    aspect-ratio: var(--yakad-aspect-ratio-compact, var(--yakad-aspect-ratio, 16 / 9));
+}
+
+.root > :where(img, video, iframe, picture, canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.root[data-fit="cover"] > :where(img, video, picture, canvas) { object-fit: cover; }
+.root[data-fit="contain"] > :where(img, video, picture, canvas) { object-fit: contain; }
+
+.root > :where(iframe) {
+    position: absolute;
+    inset: 0;
+    border: 0;
+}
+
+@media (min-width: 600px) {
+    .root { aspect-ratio: var(--yakad-aspect-ratio-medium, var(--yakad-aspect-ratio-compact, var(--yakad-aspect-ratio, 16 / 9))); }
+}
+
+@media (min-width: 840px) {
+    .root { aspect-ratio: var(--yakad-aspect-ratio-expanded, var(--yakad-aspect-ratio-medium, var(--yakad-aspect-ratio, 16 / 9))); }
+}
+
+@media (min-width: 1200px) {
+    .root { aspect-ratio: var(--yakad-aspect-ratio-large, var(--yakad-aspect-ratio-expanded, var(--yakad-aspect-ratio, 16 / 9))); }
+}
+
+@media (min-width: 1600px) {
+    .root { aspect-ratio: var(--yakad-aspect-ratio-extra-large, var(--yakad-aspect-ratio-large, var(--yakad-aspect-ratio, 16 / 9))); }
+}

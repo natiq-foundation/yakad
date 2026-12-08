@@ -17,6 +17,11 @@ import { checkboxTokens } from "./CheckBox/tokens";
 import { navigationBarTokens } from "./NavigationBar/tokens";
 import { radioTokens } from "./Radio/tokens";
 import { dividerTokens } from "./Divider/tokens";
+import { overlayTokens } from "./Overlay/tokens";
+import { formTokens } from "./Form/tokens";
+import { actionsTokens } from "./Actions/tokens";
+import { feedbackTokens } from "./Feedback/tokens";
+import { dataDisplayTokens } from "./DataDisplay/tokens";
 
 const buttonVariantCssTokens = Object.fromEntries(
     Object.entries(buttonVariantTokens).map(([variant, tokens]) => {
@@ -206,6 +211,9 @@ export const appBarCssTokens = {
 } as const;
 
 export const radioCssTokens = resolveComponentTokens(radioTokens);
+export const actionsCssTokens = resolveComponentTokens(actionsTokens);
+export const feedbackCssTokens = resolveComponentTokens(feedbackTokens);
+export const dataDisplayCssTokens = resolveComponentTokens(dataDisplayTokens);
 
 export const dividerCssTokens = {
     color: resolveColorToken(dividerTokens.color),
@@ -221,4 +229,9 @@ export const componentCssTokens = {
     navigationBar: navigationBarCssTokens,
     radio: radioCssTokens,
     divider: dividerCssTokens,
+    overlay: overlayTokens,
+    form: formTokens,
+    actions: actionsCssTokens,
+    feedback: feedbackCssTokens,
+    dataDisplay: dataDisplayCssTokens,
 } as const;

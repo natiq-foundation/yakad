@@ -23,6 +23,8 @@
     background-color: var(--md-sys-color-surface, #fff);
     color: var(--md-sys-color-on-surface, #1d1b20);
     font-family: var(--md-ref-typeface-plain, system-ui, sans-serif);
+    font-optical-sizing: auto;
+    font-kerning: normal;
     font-size: var(--md-sys-typescale-body-large-size, 1rem);
     font-weight: var(--md-sys-typescale-body-large-weight, 400);
     line-height: var(--md-sys-typescale-body-large-line-height, 1.5);

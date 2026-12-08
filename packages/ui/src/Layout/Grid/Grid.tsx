@@ -8,7 +8,7 @@ import {
     type ResponsiveValue,
 } from "../responsive";
 
-export interface GridProps extends React.ComponentProps<"div"> {
+export interface GridProps extends React.ComponentPropsWithoutRef<"div"> {
     /** Column count at each adaptive window width. Defaults to 4 / 8 / 12 / 12 / 12. */
     columns?: ResponsiveValue<number>;
     gap?: ResponsiveValue<LayoutSpacingValue>;
@@ -18,39 +18,48 @@ export interface GridProps extends React.ComponentProps<"div"> {
     minColumnWidth?: React.CSSProperties["minWidth"];
 }
 
-export function Grid({
-    columns,
-    gap = "medium",
-    rowGap,
-    columnGap,
-    minColumnWidth,
-    className,
-    style,
-    ...restProps
-}: GridProps) {
-    const gridStyle = {
-        ...style,
-        gap: undefined,
-        rowGap: rowGap === undefined ? style?.rowGap : undefined,
-        columnGap: columnGap === undefined ? style?.columnGap : undefined,
-        ...createResponsiveStyleVariables(columns, "--yakad-grid-columns", (value) => String(normalizeGridCount(value))),
-        ...createResponsiveStyleVariables(gap, "--yakad-grid-gap"),
-        ...createResponsiveStyleVariables(rowGap, "--yakad-grid-row-gap"),
-        ...createResponsiveStyleVariables(columnGap, "--yakad-grid-column-gap"),
-        ...(minColumnWidth !== undefined
-            ? { "--yakad-grid-min-column-width": typeof minColumnWidth === "number" ? `${minColumnWidth}px` : minColumnWidth }
-            : {}),
-    } as React.CSSProperties;
+export const Grid = React.forwardRef<HTMLDivElement, GridProps>(
+    function Grid(
+        {
+            columns,
+            gap,
+            rowGap,
+            columnGap,
+            minColumnWidth,
+            className,
+            style,
+            ...restProps
+        },
+        ref,
+    ) {
+        const resolvedGap = gap ?? (style?.gap as LayoutSpacingValue | undefined) ?? "medium";
+        const gridStyle = {
+            ...style,
+            gap: undefined,
+            rowGap: rowGap === undefined ? style?.rowGap : undefined,
+            columnGap: columnGap === undefined ? style?.columnGap : undefined,
+            ...createResponsiveStyleVariables(columns, "--yakad-grid-columns", (value) => String(normalizeGridCount(value))),
+            ...createResponsiveStyleVariables(resolvedGap, "--yakad-grid-gap"),
+            ...createResponsiveStyleVariables(rowGap, "--yakad-grid-row-gap"),
+            ...createResponsiveStyleVariables(columnGap, "--yakad-grid-column-gap"),
+            ...(minColumnWidth !== undefined
+                ? { "--yakad-grid-min-column-width": typeof minColumnWidth === "number" ? `${minColumnWidth}px` : minColumnWidth }
+                : {}),
+        } as React.CSSProperties;
 
-    return (
-        <div
-            {...restProps}
-            className={classNames(styles.grid, className)}
-            data-auto-fit={minColumnWidth !== undefined}
-            style={gridStyle}
-        />
-    );
-}
+        return (
+            <div
+                {...restProps}
+                ref={ref}
+                className={classNames(styles.grid, className)}
+                data-auto-fit={minColumnWidth !== undefined}
+                style={gridStyle}
+            />
+        );
+    },
+);
+
+Grid.displayName = "Grid";
 
 export interface GridItemSpan {
     compact?: number;
@@ -60,7 +69,7 @@ export interface GridItemSpan {
     extraLarge?: number;
 }
 
-export interface GridItemProps extends React.ComponentProps<"div"> {
+export interface GridItemProps extends React.ComponentPropsWithoutRef<"div"> {
     span?: number | GridItemSpan;
 }
 
@@ -77,37 +86,45 @@ function normalizeSpan(value: number, maximum: number): number {
     return Math.min(maximum, Math.max(1, Math.floor(value)));
 }
 
-export function GridItem({
-    span,
-    className,
-    style,
-    ...restProps
-}: GridItemProps) {
-    const spanStyle: Record<string, number> = {};
+export const GridItem = React.forwardRef<HTMLDivElement, GridItemProps>(
+    function GridItem(
+        {
+            span,
+            className,
+            style,
+            ...restProps
+        },
+        ref,
+    ) {
+        const spanStyle: Record<string, number> = {};
 
-    if (typeof span === "number") {
-        for (const [size, maximum] of Object.entries(gridColumnCounts)) {
-            const cssSize = size === "extraLarge" ? "extra-large" : size;
-            spanStyle[`--yakad-grid-span-${cssSize}`] = normalizeSpan(span, maximum);
-        }
-    } else if (span) {
-        for (const [size, value] of Object.entries(span)) {
-            if (value !== undefined) {
+        if (typeof span === "number") {
+            for (const [size, maximum] of Object.entries(gridColumnCounts)) {
                 const cssSize = size === "extraLarge" ? "extra-large" : size;
-                spanStyle[`--yakad-grid-span-${cssSize}`] = normalizeSpan(
-                    value,
-                    gridColumnCounts[size as keyof typeof gridColumnCounts],
-                );
+                spanStyle[`--yakad-grid-span-${cssSize}`] = normalizeSpan(span, maximum);
+            }
+        } else if (span) {
+            for (const [size, value] of Object.entries(span)) {
+                if (value !== undefined) {
+                    const cssSize = size === "extraLarge" ? "extra-large" : size;
+                    spanStyle[`--yakad-grid-span-${cssSize}`] = normalizeSpan(
+                        value,
+                        gridColumnCounts[size as keyof typeof gridColumnCounts],
+                    );
+                }
             }
         }
-    }
 
-    return (
-        <div
-            {...restProps}
-            className={classNames(styles.gridItem, className)}
-            data-has-span={span !== undefined}
-            style={{ ...style, ...spanStyle } as React.CSSProperties}
-        />
-    );
-}
+        return (
+            <div
+                {...restProps}
+                ref={ref}
+                className={classNames(styles.gridItem, className)}
+                data-has-span={span !== undefined}
+                style={{ ...style, ...spanStyle } as React.CSSProperties}
+            />
+        );
+    },
+);
+
+GridItem.displayName = "GridItem";

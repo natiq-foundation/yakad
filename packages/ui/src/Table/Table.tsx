@@ -1,175 +1,179 @@
-
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
+import styles from "./Table.module.css";
 
-const tableVariants = cva(
-    "w-full caption-bottom text-sm text-[var(--md-sys-color-on-surface)]",
-    {
-        variants: {
-            size: {
-                small: "[&_th]:h-8 [&_th]:px-3 [&_td]:px-3 [&_td]:py-2",
-                medium: "[&_th]:h-10 [&_th]:px-4 [&_td]:px-4 [&_td]:py-3",
-                large: "[&_th]:h-12 [&_th]:px-5 [&_td]:px-5 [&_td]:py-4",
-            },
-        },
-        defaultVariants: {
-            size: "medium",
+const tableVariants = cva(styles.root, {
+    variants: {
+        size: {
+            small: styles.small,
+            medium: styles.medium,
+            large: styles.large,
         },
     },
-);
+    defaultVariants: {
+        size: "medium",
+    },
+});
 
-type TableProps =
-    React.ComponentPropsWithoutRef<"table"> &
-    VariantProps<typeof tableVariants>;
+export type TableSize = "small" | "medium" | "large";
+
+export type TableProps = Omit<
+    React.ComponentPropsWithoutRef<"table">,
+    "size"
+> &
+    VariantProps<typeof tableVariants> & {
+        /** Class applied to the horizontal-overflow container, not the table element. */
+        containerClassName?: string;
+        /** Adds a sticky header for long, vertically scrolling table regions. */
+        stickyHeader?: boolean;
+        /** Maximum height of the scroll container; enables vertical scrolling. */
+        containerMaxHeight?: React.CSSProperties["maxHeight"];
+        /** Accessible name for the scrollable table region. */
+        containerLabel?: string;
+    };
 
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
-    ({ className, size, ...props }, ref) => (
-        <div className="relative w-full overflow-auto">
-            <table
-                ref={ref}
-                data-slot="table"
-                className={tableVariants({
-                    size,
-                    className,
-                })}
-                {...props}
-            />
-        </div>
-    ),
+    function Table(
+        {
+            className,
+            containerClassName,
+            size = "medium",
+            stickyHeader = false,
+            containerMaxHeight,
+            containerLabel,
+            ...props
+        },
+        ref,
+    ) {
+        return (
+            <div
+                className={[styles.container, containerClassName].filter(Boolean).join(" ")}
+                data-slot="table-container"
+                data-scrollable={containerMaxHeight !== undefined ? "true" : undefined}
+                style={containerMaxHeight !== undefined ? { maxHeight: containerMaxHeight } : undefined}
+                role={containerLabel ? "region" : undefined}
+                aria-label={containerLabel}
+                tabIndex={containerLabel ? 0 : undefined}
+            >
+                <table
+                    {...props}
+                    ref={ref}
+                    data-slot="table"
+                    data-size={size}
+                    data-sticky-header={stickyHeader ? "true" : undefined}
+                    className={tableVariants({ size, className })}
+                />
+            </div>
+        );
+    },
 );
 
 Table.displayName = "Table";
 
-const TableHeader = React.forwardRef<
-    HTMLTableSectionElement,
-    React.ComponentPropsWithoutRef<"thead">
->(({ className, ...props }, ref) => (
-    <thead
-        ref={ref}
-        data-slot="table-header"
-        className={[
-            "[&_tr]:border-b",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableHeaderProps = React.ComponentPropsWithoutRef<"thead">;
+const TableHeader = React.forwardRef<HTMLTableSectionElement, TableHeaderProps>(
+    function TableHeader({ className, ...props }, ref) {
+        return (
+            <thead
+                {...props}
+                ref={ref}
+                data-slot="table-header"
+                className={[styles.header, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableHeader.displayName = "TableHeader";
 
-const TableBody = React.forwardRef<
-    HTMLTableSectionElement,
-    React.ComponentPropsWithoutRef<"tbody">
->(({ className, ...props }, ref) => (
-    <tbody
-        ref={ref}
-        data-slot="table-body"
-        className={[
-            "[&_tr:last-child]:border-0",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableBodyProps = React.ComponentPropsWithoutRef<"tbody">;
+const TableBody = React.forwardRef<HTMLTableSectionElement, TableBodyProps>(
+    function TableBody({ className, ...props }, ref) {
+        return (
+            <tbody
+                {...props}
+                ref={ref}
+                data-slot="table-body"
+                className={[styles.body, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableBody.displayName = "TableBody";
 
-const TableFooter = React.forwardRef<
-    HTMLTableSectionElement,
-    React.ComponentPropsWithoutRef<"tfoot">
->(({ className, ...props }, ref) => (
-    <tfoot
-        ref={ref}
-        data-slot="table-footer"
-        className={[
-            "border-t border-[var(--md-sys-color-outline-variant)]",
-            "bg-[var(--md-sys-color-surface-container-low)]",
-            "font-medium",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableFooterProps = React.ComponentPropsWithoutRef<"tfoot">;
+const TableFooter = React.forwardRef<HTMLTableSectionElement, TableFooterProps>(
+    function TableFooter({ className, ...props }, ref) {
+        return (
+            <tfoot
+                {...props}
+                ref={ref}
+                data-slot="table-footer"
+                className={[styles.footer, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableFooter.displayName = "TableFooter";
 
-const TableRow = React.forwardRef<
-    HTMLTableRowElement,
-    React.ComponentPropsWithoutRef<"tr">
->(({ className, ...props }, ref) => (
-    <tr
-        ref={ref}
-        data-slot="table-row"
-        className={[
-            "border-b border-[var(--md-sys-color-outline-variant)]",
-            "transition-colors",
-            "hover:bg-[var(--md-sys-color-surface-container-low)]",
-            "data-[state=selected]:bg-[var(--md-sys-color-secondary-container)]",
-            "data-[state=selected]:text-[var(--md-sys-color-on-secondary-container)]",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableRowProps = React.ComponentPropsWithoutRef<"tr">;
+const TableRow = React.forwardRef<HTMLTableRowElement, TableRowProps>(
+    function TableRow({ className, ...props }, ref) {
+        return (
+            <tr
+                {...props}
+                ref={ref}
+                data-slot="table-row"
+                className={[styles.row, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableRow.displayName = "TableRow";
 
-const TableHead = React.forwardRef<
-    HTMLTableCellElement,
-    React.ComponentPropsWithoutRef<"th">
->(({ className, ...props }, ref) => (
-    <th
-        ref={ref}
-        data-slot="table-head"
-        className={[
-            "text-left",
-            "align-middle",
-            "font-medium",
-            "text-[var(--md-sys-color-on-surface-variant)]",
-            "[&:has([role=checkbox])]:pr-0",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableHeadProps = React.ComponentPropsWithoutRef<"th">;
+const TableHead = React.forwardRef<HTMLTableCellElement, TableHeadProps>(
+    function TableHead({ className, scope = "col", ...props }, ref) {
+        return (
+            <th
+                {...props}
+                ref={ref}
+                scope={scope}
+                data-slot="table-head"
+                className={[styles.head, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableHead.displayName = "TableHead";
 
-const TableCell = React.forwardRef<
-    HTMLTableCellElement,
-    React.ComponentPropsWithoutRef<"td">
->(({ className, ...props }, ref) => (
-    <td
-        ref={ref}
-        data-slot="table-cell"
-        className={[
-            "align-middle",
-            "[&:has([role=checkbox])]:pr-0",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableCellProps = React.ComponentPropsWithoutRef<"td">;
+const TableCell = React.forwardRef<HTMLTableCellElement, TableCellProps>(
+    function TableCell({ className, ...props }, ref) {
+        return (
+            <td
+                {...props}
+                ref={ref}
+                data-slot="table-cell"
+                className={[styles.cell, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableCell.displayName = "TableCell";
 
-const TableCaption = React.forwardRef<
-    HTMLTableCaptionElement,
-    React.ComponentPropsWithoutRef<"caption">
->(({ className, ...props }, ref) => (
-    <caption
-        ref={ref}
-        data-slot="table-caption"
-        className={[
-            "mt-4",
-            "text-sm",
-            "text-[var(--md-sys-color-on-surface-variant)]",
-            className ?? "",
-        ].join(" ")}
-        {...props}
-    />
-));
-
+export type TableCaptionProps = React.ComponentPropsWithoutRef<"caption">;
+const TableCaption = React.forwardRef<HTMLTableCaptionElement, TableCaptionProps>(
+    function TableCaption({ className, ...props }, ref) {
+        return (
+            <caption
+                {...props}
+                ref={ref}
+                data-slot="table-caption"
+                className={[styles.caption, className].filter(Boolean).join(" ")}
+            />
+        );
+    },
+);
 TableCaption.displayName = "TableCaption";
 
 export {
@@ -182,8 +186,4 @@ export {
     TableCell,
     TableCaption,
     tableVariants,
-};
-
-export type {
-    TableProps,
 };

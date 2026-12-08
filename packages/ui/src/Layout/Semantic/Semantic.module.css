@@ -1,0 +1,59 @@
+.root {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-inline: var(--yakad-semantic-padding-inline-compact, var(--yakad-semantic-padding-inline, 0));
+    padding-block: var(--yakad-semantic-padding-block-compact, var(--yakad-semantic-padding-block, 0));
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--yakad-semantic-gap-compact, var(--yakad-semantic-gap, var(--yakad-spacing-large, 1rem)));
+}
+
+.article,
+.header,
+.aside,
+.nav {
+    display: block;
+}
+
+@media (min-width: 600px) {
+    .root {
+        padding-inline: var(--yakad-semantic-padding-inline-medium, var(--yakad-semantic-padding-inline-compact, var(--yakad-semantic-padding-inline, 0)));
+        padding-block: var(--yakad-semantic-padding-block-medium, var(--yakad-semantic-padding-block-compact, var(--yakad-semantic-padding-block, 0)));
+    }
+    .section {
+        gap: var(--yakad-semantic-gap-medium, var(--yakad-semantic-gap-compact, var(--yakad-semantic-gap, var(--yakad-spacing-large, 1rem))));
+    }
+}
+
+@media (min-width: 840px) {
+    .root {
+        padding-inline: var(--yakad-semantic-padding-inline-expanded, var(--yakad-semantic-padding-inline-medium, var(--yakad-semantic-padding-inline, 0)));
+        padding-block: var(--yakad-semantic-padding-block-expanded, var(--yakad-semantic-padding-block-medium, var(--yakad-semantic-padding-block, 0)));
+    }
+    .section {
+        gap: var(--yakad-semantic-gap-expanded, var(--yakad-semantic-gap-medium, var(--yakad-semantic-gap, var(--yakad-spacing-large, 1rem))));
+    }
+}
+
+@media (min-width: 1200px) {
+    .root {
+        padding-inline: var(--yakad-semantic-padding-inline-large, var(--yakad-semantic-padding-inline-expanded, var(--yakad-semantic-padding-inline, 0)));
+        padding-block: var(--yakad-semantic-padding-block-large, var(--yakad-semantic-padding-block-expanded, var(--yakad-semantic-padding-block, 0)));
+    }
+    .section {
+        gap: var(--yakad-semantic-gap-large, var(--yakad-semantic-gap-expanded, var(--yakad-semantic-gap, var(--yakad-spacing-large, 1rem))));
+    }
+}
+
+@media (min-width: 1600px) {
+    .root {
+        padding-inline: var(--yakad-semantic-padding-inline-extra-large, var(--yakad-semantic-padding-inline-large, var(--yakad-semantic-padding-inline, 0)));
+        padding-block: var(--yakad-semantic-padding-block-extra-large, var(--yakad-semantic-padding-block-large, var(--yakad-semantic-padding-block, 0)));
+    }
+    .section {
+        gap: var(--yakad-semantic-gap-extra-large, var(--yakad-semantic-gap-large, var(--yakad-semantic-gap, var(--yakad-spacing-large, 1rem))));
+    }
+}

@@ -22,6 +22,8 @@ export {
     typographyTokens,
     emphasizedTypographyTokens,
     typefaceTokens,
+    typographyAxisTokens,
+    createFontVariationSettings,
 } from "./typography";
 
 export type {
@@ -31,15 +33,22 @@ export type {
     TypefaceToken,
     TypographyStyle,
     TypographyScale,
+    TypographyFontAxes,
 } from "./typography";
 
 export {
     shapeTokens,
+    shapeMorphTokens,
+    getShapeMorphToken,
+    resolveShapeMorph,
+    createShapeMorphVariables,
 } from "./shape";
 
 export type {
     ShapeTokens,
     ShapeToken,
+    ShapeMorphPreset,
+    ShapeMorphState,
 } from "./shape";
 
 export {
@@ -54,10 +63,15 @@ export type {
 
 export {
     motionScheme,
+    motionSchemeTokens,
     motionTokens,
+    getMotionTokens,
     motionSystemTokens,
     motionDurationTokens,
     motionEasingTokens,
+    motionSpringTokens,
+    resolveSpringConfig,
+    simulateSpring,
 } from "./motion";
 
 
@@ -69,6 +83,10 @@ export type {
     MotionProperty,
     MotionDurationToken,
     MotionEasingToken,
+    SpringConfig,
+    SpringConfigOverrides,
+    SpringFrame,
+    SpringSimulationOptions,
 } from "./motion";
 
 export {
@@ -128,6 +146,7 @@ export {
     navigationBarTokens,
     radioTokens,
     dividerTokens,
+    overlayTokens,
 } from "./component";
 
 export type {
@@ -145,8 +164,13 @@ export type {
     NavigationBarTokens,
     RadioTokens,
     DividerTokens,
+    OverlayTokens,
 } from "./component";
 
+
+
+export { densityTokens, resolveDensityScale, getDensityAdjustment } from "./density";
+export type { DensityPreset, DensityScale, DensityValue } from "./density";
 
 export { getThemeInitScript } from "./init-script";
 export type { ThemeInitScriptOptions } from "./init-script";
@@ -160,3 +184,12 @@ export type { ColorSchemeName, ColorThemeOptions, ColorPaletteName, ColorPalette
 
 export { ThemeScript } from "./ThemeScript";
 export type { ThemeScriptProps } from "./ThemeScript";
+
+export { formTokens } from "./component/Form";
+export type { FormTokens } from "./component/Form";
+
+export { actionsTokens } from "./component/Actions";
+export type { ActionsTokens } from "./component/Actions";
+
+export { feedbackTokens, dataDisplayTokens } from "./component";
+export type { FeedbackTokens, DataDisplayTokens } from "./component";

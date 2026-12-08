@@ -27,3 +27,22 @@
     padding-block: var(--yakad-spacing-medium);
     padding-inline: var(--yakad-spacing-small);
 }
+
+
+.rail[data-size="compact"] {
+    flex-basis: var(--md-comp-actions-navigation-rail-compact-width, 72px);
+    inline-size: var(--md-comp-actions-navigation-rail-compact-width, 72px);
+    min-inline-size: var(--md-comp-actions-navigation-rail-compact-width, 72px);
+}
+
+.rail[data-size="standard"] {
+    flex-basis: var(--md-comp-actions-navigation-rail-standard-width, 80px);
+    inline-size: var(--md-comp-actions-navigation-rail-standard-width, 80px);
+    min-inline-size: var(--md-comp-actions-navigation-rail-standard-width, 80px);
+}
+
+.rail[data-size="wide"] {
+    flex-basis: var(--md-comp-actions-navigation-rail-wide-width, 96px);
+    inline-size: var(--md-comp-actions-navigation-rail-wide-width, 96px);
+    min-inline-size: var(--md-comp-actions-navigation-rail-wide-width, 96px);
+}

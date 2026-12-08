@@ -11,17 +11,23 @@ export interface NavigationRailProps extends Omit<ComponentPropsWithoutRef<"asid
     footer?: ReactNode;
     /** NavigationBarItem elements. */
     children: ReactNode;
+    /** Adaptive rail width preset. */
+    size?: "compact" | "standard" | "wide";
+    /** Keep labels visible, only show the active label, or visually hide all labels. */
+    labelVisibility?: "always" | "selected" | "never";
 }
 
 const NavigationRail = forwardRef<HTMLElement, NavigationRailProps>(
-    ({ label, header, footer, children, className, ...props }, ref) => (
+    ({ label, header, footer, children, size = "standard", labelVisibility = "always", className, ...props }, ref) => (
         <aside
             {...props}
             ref={ref}
+            data-size={size}
             className={[styles.rail, className].filter(Boolean).join(" ")}
         >
             <NavigationBar
                 orientation="vertical"
+                labelVisibility={labelVisibility}
                 aria-label={label}
                 className={styles.navigation}
             >

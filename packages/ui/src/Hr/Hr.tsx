@@ -1,35 +1,35 @@
-import classNames from "classnames";
-import styles from "./Hr.module.css";
+import React from "react";
+import { dividerVariants, type DividerVariant } from "../Divider/Divider";
 
 export interface HrProps extends React.HTMLAttributes<HTMLHRElement> {
-    variant?: "dotted" | "dashed" | "shortLine";
+    /** @deprecated Prefer `Divider` with `variant`. */
+    variant?: DividerVariant;
+    /** @deprecated Prefer the theme's divider thickness token. Value is in rem. */
     height?: number;
+    /** @deprecated Prefer layout gap or margin tokens. Value is in rem. */
     marginx?: number;
-    ref?: React.Ref<HTMLHRElement>;
 }
 
-export function Hr({
-    variant,
-    height,
-    marginx,
-    className,
-    style,
-    ...restProps
-}: HrProps) {
-    const joinedClassNames = classNames(
-        styles.hr,
-        variant && styles[variant],
-        className
-    );
+const Hr = React.forwardRef<HTMLHRElement, HrProps>(
+    function Hr({ variant = "solid", height, marginx, className, style, ...props }, ref) {
+        const dividerStyle = {
+            ...style,
+            ...(height !== undefined ? { "--yakad-divider-thickness": `${height}rem` } : {}),
+            ...(marginx !== undefined ? { marginBlock: `${marginx}rem` } : {}),
+        } as React.CSSProperties;
 
-    const joinedStyles = {
-        ...style,
-        borderTopWidth: height ? `${height}rem` : style?.borderTopWidth,
-        marginTop: marginx ? `${marginx}rem` : style?.marginTop,
-        marginBottom: marginx ? `${marginx}rem` : style?.marginBottom,
-    };
+        return (
+            <hr
+                {...props}
+                ref={ref}
+                data-slot="hr"
+                className={dividerVariants({ orientation: "horizontal", variant, className })}
+                style={dividerStyle}
+            />
+        );
+    },
+);
 
-    return (
-        <hr {...restProps} className={joinedClassNames} style={joinedStyles} />
-    );
-}
+Hr.displayName = "Hr";
+
+export { Hr };

@@ -1,0 +1,105 @@
+.root {
+    box-sizing: border-box;
+    display: block;
+    position: static;
+    overflow: visible;
+    min-width: 0;
+    padding: var(--yakad-box-padding-compact, var(--yakad-box-padding, 0));
+    padding-inline: var(--yakad-box-padding-inline-compact, var(--yakad-box-padding-inline, var(--yakad-box-padding-compact, var(--yakad-box-padding, 0))));
+    padding-block: var(--yakad-box-padding-block-compact, var(--yakad-box-padding-block, var(--yakad-box-padding-compact, var(--yakad-box-padding, 0))));
+    margin: var(--yakad-box-margin-compact, var(--yakad-box-margin, 0));
+    margin-inline: var(--yakad-box-margin-inline-compact, var(--yakad-box-margin-inline, var(--yakad-box-margin-compact, var(--yakad-box-margin, 0))));
+    margin-block: var(--yakad-box-margin-block-compact, var(--yakad-box-margin-block, var(--yakad-box-margin-compact, var(--yakad-box-margin, 0))));
+    width: var(--yakad-box-width-compact, var(--yakad-box-width, auto));
+    height: var(--yakad-box-height-compact, var(--yakad-box-height, auto));
+    min-width: var(--yakad-box-min-width-compact, var(--yakad-box-min-width, 0));
+    max-width: var(--yakad-box-max-width-compact, var(--yakad-box-max-width, 100%));
+    min-height: var(--yakad-box-min-height-compact, var(--yakad-box-min-height, 0));
+    max-height: var(--yakad-box-max-height-compact, var(--yakad-box-max-height, none));
+}
+
+.root[data-display="block"] { display: block; }
+.root[data-display="inline"] { display: inline; }
+.root[data-display="flex"] { display: flex; }
+.root[data-display="inline-flex"] { display: inline-flex; }
+.root[data-display="grid"] { display: grid; }
+.root[data-display="inline-grid"] { display: inline-grid; }
+.root[data-display="none"] { display: none; }
+.root[data-position="static"] { position: static; }
+.root[data-position="relative"] { position: relative; }
+.root[data-position="absolute"] { position: absolute; }
+.root[data-position="sticky"] { position: sticky; }
+.root[data-position="fixed"] { position: fixed; }
+.root[data-overflow="visible"] { overflow: visible; }
+.root[data-overflow="hidden"] { overflow: hidden; }
+.root[data-overflow="clip"] { overflow: clip; }
+.root[data-overflow="auto"] { overflow: auto; }
+.root[data-overflow="scroll"] { overflow: scroll; }
+
+@media (min-width: 600px) {
+    .root {
+        padding: var(--yakad-box-padding-medium, var(--yakad-box-padding-compact, var(--yakad-box-padding, 0)));
+        padding-inline: var(--yakad-box-padding-inline-medium, var(--yakad-box-padding-inline-compact, var(--yakad-box-padding-inline, var(--yakad-box-padding-medium, var(--yakad-box-padding, 0)))));
+        padding-block: var(--yakad-box-padding-block-medium, var(--yakad-box-padding-block-compact, var(--yakad-box-padding-block, var(--yakad-box-padding-medium, var(--yakad-box-padding, 0)))));
+        margin: var(--yakad-box-margin-medium, var(--yakad-box-margin-compact, var(--yakad-box-margin, 0)));
+        margin-inline: var(--yakad-box-margin-inline-medium, var(--yakad-box-margin-inline-compact, var(--yakad-box-margin-inline, var(--yakad-box-margin-medium, var(--yakad-box-margin, 0)))));
+        margin-block: var(--yakad-box-margin-block-medium, var(--yakad-box-margin-block-compact, var(--yakad-box-margin-block, var(--yakad-box-margin-medium, var(--yakad-box-margin, 0)))));
+        width: var(--yakad-box-width-medium, var(--yakad-box-width-compact, var(--yakad-box-width, auto)));
+        height: var(--yakad-box-height-medium, var(--yakad-box-height-compact, var(--yakad-box-height, auto)));
+        min-width: var(--yakad-box-min-width-medium, var(--yakad-box-min-width-compact, var(--yakad-box-min-width, 0)));
+        max-width: var(--yakad-box-max-width-medium, var(--yakad-box-max-width-compact, var(--yakad-box-max-width, 100%)));
+        min-height: var(--yakad-box-min-height-medium, var(--yakad-box-min-height-compact, var(--yakad-box-min-height, 0)));
+        max-height: var(--yakad-box-max-height-medium, var(--yakad-box-max-height-compact, var(--yakad-box-max-height, none)));
+    }
+}
+
+@media (min-width: 840px) {
+    .root {
+        padding: var(--yakad-box-padding-expanded, var(--yakad-box-padding-medium, var(--yakad-box-padding, 0)));
+        padding-inline: var(--yakad-box-padding-inline-expanded, var(--yakad-box-padding-inline-medium, var(--yakad-box-padding-inline, var(--yakad-box-padding-expanded, var(--yakad-box-padding, 0)))));
+        padding-block: var(--yakad-box-padding-block-expanded, var(--yakad-box-padding-block-medium, var(--yakad-box-padding-block, var(--yakad-box-padding-expanded, var(--yakad-box-padding, 0)))));
+        margin: var(--yakad-box-margin-expanded, var(--yakad-box-margin-medium, var(--yakad-box-margin, 0)));
+        margin-inline: var(--yakad-box-margin-inline-expanded, var(--yakad-box-margin-inline-medium, var(--yakad-box-margin-inline, var(--yakad-box-margin-expanded, var(--yakad-box-margin, 0)))));
+        margin-block: var(--yakad-box-margin-block-expanded, var(--yakad-box-margin-block-medium, var(--yakad-box-margin-block, var(--yakad-box-margin-expanded, var(--yakad-box-margin, 0)))));
+        width: var(--yakad-box-width-expanded, var(--yakad-box-width-medium, var(--yakad-box-width, auto)));
+        height: var(--yakad-box-height-expanded, var(--yakad-box-height-medium, var(--yakad-box-height, auto)));
+        min-width: var(--yakad-box-min-width-expanded, var(--yakad-box-min-width-medium, var(--yakad-box-min-width, 0)));
+        max-width: var(--yakad-box-max-width-expanded, var(--yakad-box-max-width-medium, var(--yakad-box-max-width, 100%)));
+        min-height: var(--yakad-box-min-height-expanded, var(--yakad-box-min-height-medium, var(--yakad-box-min-height, 0)));
+        max-height: var(--yakad-box-max-height-expanded, var(--yakad-box-max-height-medium, var(--yakad-box-max-height, none)));
+    }
+}
+
+@media (min-width: 1200px) {
+    .root {
+        padding: var(--yakad-box-padding-large, var(--yakad-box-padding-expanded, var(--yakad-box-padding, 0)));
+        padding-inline: var(--yakad-box-padding-inline-large, var(--yakad-box-padding-inline-expanded, var(--yakad-box-padding-inline, var(--yakad-box-padding-large, var(--yakad-box-padding, 0)))));
+        padding-block: var(--yakad-box-padding-block-large, var(--yakad-box-padding-block-expanded, var(--yakad-box-padding-block, var(--yakad-box-padding-large, var(--yakad-box-padding, 0)))));
+        margin: var(--yakad-box-margin-large, var(--yakad-box-margin-expanded, var(--yakad-box-margin, 0)));
+        margin-inline: var(--yakad-box-margin-inline-large, var(--yakad-box-margin-inline-expanded, var(--yakad-box-margin-inline, var(--yakad-box-margin-large, var(--yakad-box-margin, 0)))));
+        margin-block: var(--yakad-box-margin-block-large, var(--yakad-box-margin-block-expanded, var(--yakad-box-margin-block, var(--yakad-box-margin-large, var(--yakad-box-margin, 0)))));
+        width: var(--yakad-box-width-large, var(--yakad-box-width-expanded, var(--yakad-box-width, auto)));
+        height: var(--yakad-box-height-large, var(--yakad-box-height-expanded, var(--yakad-box-height, auto)));
+        min-width: var(--yakad-box-min-width-large, var(--yakad-box-min-width-expanded, var(--yakad-box-min-width, 0)));
+        max-width: var(--yakad-box-max-width-large, var(--yakad-box-max-width-expanded, var(--yakad-box-max-width, 100%)));
+        min-height: var(--yakad-box-min-height-large, var(--yakad-box-min-height-expanded, var(--yakad-box-min-height, 0)));
+        max-height: var(--yakad-box-max-height-large, var(--yakad-box-max-height-expanded, var(--yakad-box-max-height, none)));
+    }
+}
+
+@media (min-width: 1600px) {
+    .root {
+        padding: var(--yakad-box-padding-extra-large, var(--yakad-box-padding-large, var(--yakad-box-padding, 0)));
+        padding-inline: var(--yakad-box-padding-inline-extra-large, var(--yakad-box-padding-inline-large, var(--yakad-box-padding-inline, var(--yakad-box-padding-extra-large, var(--yakad-box-padding, 0)))));
+        padding-block: var(--yakad-box-padding-block-extra-large, var(--yakad-box-padding-block-large, var(--yakad-box-padding-block, var(--yakad-box-padding-extra-large, var(--yakad-box-padding, 0)))));
+        margin: var(--yakad-box-margin-extra-large, var(--yakad-box-margin-large, var(--yakad-box-margin, 0)));
+        margin-inline: var(--yakad-box-margin-inline-extra-large, var(--yakad-box-margin-inline-large, var(--yakad-box-margin-inline, var(--yakad-box-margin-extra-large, var(--yakad-box-margin, 0)))));
+        margin-block: var(--yakad-box-margin-block-extra-large, var(--yakad-box-margin-block-large, var(--yakad-box-margin-block, var(--yakad-box-margin-extra-large, var(--yakad-box-margin, 0)))));
+        width: var(--yakad-box-width-extra-large, var(--yakad-box-width-large, var(--yakad-box-width, auto)));
+        height: var(--yakad-box-height-extra-large, var(--yakad-box-height-large, var(--yakad-box-height, auto)));
+        min-width: var(--yakad-box-min-width-extra-large, var(--yakad-box-min-width-large, var(--yakad-box-min-width, 0)));
+        max-width: var(--yakad-box-max-width-extra-large, var(--yakad-box-max-width-large, var(--yakad-box-max-width, 100%)));
+        min-height: var(--yakad-box-min-height-extra-large, var(--yakad-box-min-height-large, var(--yakad-box-min-height, 0)));
+        max-height: var(--yakad-box-max-height-extra-large, var(--yakad-box-max-height-large, var(--yakad-box-max-height, none)));
+    }
+}
