@@ -1,0 +1,217 @@
+/* Toggle buttons */
+.toggleGroup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--yakad-spacing-extra-small, 4px);
+    max-inline-size: 100%;
+}
+
+.toggleGroup[data-orientation="vertical"] {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.toggleButton {
+    position: relative;
+    display: inline-flex;
+    min-inline-size: 40px;
+    min-block-size: var(--md-comp-actions-toggle-button-min-height, 40px);
+    align-items: center;
+    justify-content: center;
+    gap: var(--yakad-spacing-small, 8px);
+    padding-inline: var(--md-comp-actions-toggle-button-horizontal-padding, 16px);
+    border: 1px solid var(--md-comp-actions-toggle-button-outline-color, var(--md-sys-color-outline, #79747e));
+    border-radius: var(--md-comp-actions-toggle-button-shape, 999px);
+    background: var(--md-comp-actions-toggle-button-container-color, var(--md-sys-color-surface-container-low, #f7f2fa));
+    color: var(--md-comp-actions-toggle-button-content-color, var(--md-sys-color-on-surface, #1d1b20));
+    font: var(--md-sys-typescale-label-large-font, 500 14px/20px system-ui);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--md-sys-motion-duration-short3, 150ms) var(--md-sys-motion-easing-standard, ease), border-radius var(--md-sys-motion-duration-medium1, 250ms) var(--md-sys-motion-easing-emphasized, ease);
+}
+
+.toggleButton:hover:not(:disabled) {
+    border-radius: var(--yakad-shape-morph-expressive-control-hover, var(--md-sys-shape-corner-large, 1rem));
+    background-image: linear-gradient(color-mix(in srgb, currentColor 8%, transparent), color-mix(in srgb, currentColor 8%, transparent));
+}
+
+.toggleButton:active:not(:disabled) {
+    border-radius: var(--yakad-shape-morph-expressive-control-pressed, var(--md-sys-shape-corner-medium, 12px));
+}
+
+.toggleButton[data-selected="true"] {
+    border-color: transparent;
+    border-radius: var(--yakad-shape-morph-expressive-control-selected, var(--md-sys-shape-corner-large, 1rem));
+    background: var(--md-comp-actions-toggle-button-selected-container-color, var(--md-sys-color-secondary-container, #e8def8));
+    color: var(--md-comp-actions-toggle-button-selected-content-color, var(--md-sys-color-on-secondary-container, #1d192b));
+}
+
+.toggleButton[data-variant="filled"] {
+    border-color: transparent;
+}
+
+.toggleButton[data-size="small"] { min-block-size: 32px; padding-inline: 12px; font-size: var(--md-sys-typescale-label-medium-size, 12px); }
+.toggleButton[data-size="large"] { min-block-size: 48px; padding-inline: 20px; }
+.toggleButton:focus-visible { outline: 2px solid var(--md-sys-color-secondary, #625b71); outline-offset: 2px; z-index: 1; }
+.toggleButton:disabled { opacity: .38; cursor: not-allowed; }
+
+/* Floating action buttons */
+.fab,
+.extendedFab {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--yakad-spacing-small, 8px);
+    border: 0;
+    border-radius: var(--md-comp-actions-fab-shape, var(--md-sys-shape-corner-large, 1rem));
+    background: var(--fab-container-color, var(--md-comp-actions-fab-primary-container-color, var(--md-sys-color-primary-container, #eaddff)));
+    color: var(--fab-content-color, var(--md-comp-actions-fab-primary-content-color, var(--md-sys-color-on-primary-container, #21005d)));
+    box-shadow: var(--md-comp-actions-fab-elevation, var(--md-sys-elevation-level3, 0 6px 12px rgb(0 0 0 / 16%)));
+    font: var(--md-sys-typescale-label-large-font, 500 14px/20px system-ui);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow var(--md-sys-motion-duration-short3, 150ms) var(--md-sys-motion-easing-standard, ease), border-radius var(--md-sys-motion-duration-medium1, 250ms) var(--md-sys-motion-easing-emphasized, ease), transform var(--md-sys-motion-duration-short3, 150ms) var(--md-sys-motion-easing-standard, ease);
+}
+
+.fab::before,
+.extendedFab::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-short3, 150ms) ease;
+}
+
+.fab:hover:not(:disabled),
+.extendedFab:hover:not(:disabled) { border-radius: var(--yakad-shape-morph-expressive-control-hover, var(--md-sys-shape-corner-large, 1rem)); }
+.fab:hover:not(:disabled)::before,
+.extendedFab:hover:not(:disabled)::before { opacity: var(--md-sys-state-hover-state-layer-opacity, .08); }
+.fab:focus-visible,
+.extendedFab:focus-visible { outline: 3px solid var(--md-sys-color-secondary, #625b71); outline-offset: 3px; }
+.fab:active:not(:disabled),
+.extendedFab:active:not(:disabled) { border-radius: var(--yakad-shape-morph-expressive-control-pressed, var(--md-sys-shape-corner-medium, 12px)); box-shadow: var(--md-sys-elevation-level1, 0 1px 3px rgb(0 0 0 / 18%)); }
+.fab:disabled,
+.extendedFab:disabled { opacity: .38; cursor: not-allowed; box-shadow: none; }
+
+.fab[data-variant="primary"],
+.extendedFab[data-variant="primary"] {
+    --fab-container-color: var(--md-comp-actions-fab-primary-container-color, var(--md-sys-color-primary-container, #eaddff));
+    --fab-content-color: var(--md-comp-actions-fab-primary-content-color, var(--md-sys-color-on-primary-container, #21005d));
+}
+.fab[data-variant="surface"],
+.extendedFab[data-variant="surface"] {
+    --fab-container-color: var(--md-comp-actions-fab-surface-container-color, var(--md-sys-color-surface-container-high, #ece6f0));
+    --fab-content-color: var(--md-comp-actions-fab-surface-content-color, var(--md-sys-color-primary, #6750a4));
+}
+.fab[data-variant="secondary"],
+.extendedFab[data-variant="secondary"] {
+    --fab-container-color: var(--md-comp-actions-fab-secondary-container-color, var(--md-sys-color-secondary-container, #e8def8));
+    --fab-content-color: var(--md-comp-actions-fab-secondary-content-color, var(--md-sys-color-on-secondary-container, #1d192b));
+}
+.fab[data-variant="tertiary"],
+.extendedFab[data-variant="tertiary"] {
+    --fab-container-color: var(--md-comp-actions-fab-tertiary-container-color, var(--md-sys-color-tertiary-container, #ffd8e4));
+    --fab-content-color: var(--md-comp-actions-fab-tertiary-content-color, var(--md-sys-color-on-tertiary-container, #31111d));
+}
+
+.fab { inline-size: var(--fab-size, var(--md-comp-actions-fab-medium-size, 56px)); block-size: var(--fab-size, var(--md-comp-actions-fab-medium-size, 56px)); padding: 0; }
+.fab[data-size="small"] { --fab-size: var(--md-comp-actions-fab-small-size, 40px); }
+.fab[data-size="medium"] { --fab-size: var(--md-comp-actions-fab-medium-size, 56px); }
+.fab[data-size="large"] { --fab-size: var(--md-comp-actions-fab-large-size, 96px); }
+.fabIcon { display: inline-flex; inline-size: var(--md-comp-actions-fab-icon-size, 24px); block-size: var(--md-comp-actions-fab-icon-size, 24px); align-items: center; justify-content: center; }
+.fabIcon :global(svg) { inline-size: 100%; block-size: 100%; }
+.fab[data-size="large"] .fabIcon { inline-size: 36px; block-size: 36px; }
+
+.extendedFab { min-block-size: var(--md-comp-actions-fab-extended-height, 56px); padding-inline: var(--md-comp-actions-fab-extended-padding-inline, 20px); }
+.extendedFab[data-size="large"] { min-block-size: 64px; padding-inline: 24px; }
+.extendedFab .fabIcon { inline-size: 24px; block-size: 24px; }
+
+/* Split button */
+.splitButton {
+    display: inline-flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-radius: var(--md-comp-actions-split-button-shape, var(--md-sys-shape-corner-full, 999px));
+}
+
+.splitActionButton { border-start-end-radius: 0 !important; border-end-end-radius: 0 !important; }
+.splitMenuTrigger {
+    display: inline-flex;
+    min-inline-size: var(--md-comp-actions-split-button-trigger-width, 48px);
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+    background: var(--md-sys-color-primary, #6750a4);
+    color: var(--md-sys-color-on-primary, #fff);
+    font: inherit;
+    cursor: pointer;
+}
+.splitMenuTrigger:hover { filter: brightness(1.06); }
+.splitMenuTrigger:focus-visible { outline: 3px solid var(--md-sys-color-secondary, #625b71); outline-offset: -3px; }
+.splitMenuTrigger:disabled { opacity: .38; cursor: not-allowed; }
+
+/* Toolbars */
+.toolbar {
+    display: inline-flex;
+    max-inline-size: 100%;
+    align-items: center;
+    gap: var(--md-comp-actions-toolbar-gap, 8px);
+    padding: var(--md-comp-actions-toolbar-padding, 8px);
+    border-radius: var(--md-comp-actions-toolbar-shape, var(--md-sys-shape-corner-large, 1rem));
+    background: var(--md-comp-actions-toolbar-container-color, var(--md-sys-color-surface-container, #f3edf7));
+    color: var(--md-comp-actions-toolbar-content-color, var(--md-sys-color-on-surface, #1d1b20));
+}
+.toolbar[aria-orientation="vertical"] { flex-direction: column; }
+.toolbar[data-variant="floating"] { box-shadow: var(--md-comp-actions-toolbar-elevation, var(--md-sys-elevation-level2)); }
+.toolbar[data-variant="docked"] { inline-size: 100%; justify-content: space-between; border-radius: 0; border-block-start: 1px solid var(--md-sys-color-outline-variant, #cac4d0); }
+.toolbarGroup { display: inline-flex; align-items: center; gap: var(--yakad-spacing-extra-small, 4px); }
+.toolbar[aria-orientation="vertical"] .toolbarGroup { flex-direction: column; }
+.toolbarButton {
+    display: inline-flex;
+    min-inline-size: var(--md-comp-actions-toolbar-item-size, 40px);
+    min-block-size: var(--md-comp-actions-toolbar-item-size, 40px);
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full, 999px);
+    background: transparent;
+    color: inherit;
+    font: var(--md-sys-typescale-label-large-font, 500 14px/20px system-ui);
+    cursor: pointer;
+}
+.toolbarButton:hover:not(:disabled) { background: color-mix(in srgb, currentColor 8%, transparent); }
+.toolbarButton:focus-visible { outline: 2px solid var(--md-sys-color-secondary, #625b71); outline-offset: 2px; }
+.toolbarButton:disabled { opacity: .38; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+    .toggleButton,
+    .fab,
+    .extendedFab,
+    .fab::before,
+    .extendedFab::before { transition: none; }
+}
+
+@media (forced-colors: active) {
+    .toggleButton,
+    .fab,
+    .extendedFab,
+    .splitMenuTrigger,
+    .toolbarButton { border: 1px solid ButtonText; }
+}
+
+
+.splitButton[data-variant="tonal"] .splitMenuTrigger { background: var(--md-sys-color-secondary-container, #e8def8); color: var(--md-sys-color-on-secondary-container, #1d192b); }
+.splitButton[data-variant="elevated"] .splitMenuTrigger { background: var(--md-sys-color-surface-container-low, #f7f2fa); color: var(--md-sys-color-primary, #6750a4); box-shadow: var(--md-sys-elevation-level1); }
+.splitButton[data-variant="outlined"] .splitMenuTrigger,
+.splitButton[data-variant="text"] .splitMenuTrigger { border: 1px solid var(--md-sys-color-outline, #79747e); background: var(--md-sys-color-surface, #fff); color: var(--md-sys-color-primary, #6750a4); }

@@ -187,3 +187,9 @@ export type { ThemeScriptProps } from "./ThemeScript";
 
 export { formTokens } from "./component/Form";
 export type { FormTokens } from "./component/Form";
+
+export { actionsTokens } from "./component/Actions";
+export type { ActionsTokens } from "./component/Actions";
+
+export { feedbackTokens, dataDisplayTokens } from "./component";
+export type { FeedbackTokens, DataDisplayTokens } from "./component";

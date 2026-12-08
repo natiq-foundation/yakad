@@ -2,7 +2,6 @@
 // Layout & Structure
 export * from "./Document";
 export * from "./Typography";
-export * from "./Layout/AppBar/AppBar";
 export * from "./Layout/Main/Main";
 export * from "./Layout/Footer/Footer";
 export * from "./Navigation/Navigation";
@@ -33,6 +32,13 @@ export * from "./TimePicker";
 export * from "./Input/Input";
 export * from "./CheckBox/CheckBox";
 export * from "./Radio/Radio";
+// Expressive actions and adaptive navigation
+export * from "./ToggleButton";
+export * from "./FloatingActionButton";
+export * from "./SplitButton";
+export * from "./Toolbar";
+export * from "./Carousel";
+
 // Overlays
 export * from "./Dialog";
 export * from "./AlertDialog";
@@ -44,3 +50,11 @@ export * from "./Avatar/Avatar";
 
 // Foundational primitives
 export * from "./Primitives";
+
+// Feedback and data display
+export * from "./Snackbar";
+export * from "./Badge";
+export * from "./ProgressIndicator";
+export * from "./LoadingIndicator";
+export * from "./List";
+export * from "./DataTable";

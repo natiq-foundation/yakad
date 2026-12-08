@@ -128,6 +128,18 @@ export function createThemeVariables(): CssVariables {
             themeTokens.component.form,
             "--md-comp-form"
         ),
+        ...flattenTokens(
+            themeTokens.component.actions,
+            "--md-comp-actions"
+        ),
+        ...flattenTokens(
+            themeTokens.component.feedback,
+            "--md-comp-feedback"
+        ),
+        ...flattenTokens(
+            themeTokens.component.dataDisplay,
+            "--md-comp-data-display"
+        ),
     };
 
     return variables;

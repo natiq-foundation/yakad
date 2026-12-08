@@ -13,3 +13,4 @@ export type { ResponsiveValue, LayoutCssValue, LayoutSpacingValue } from "./resp
 export * from "./NavigationRail";
 export * from "./NavigationDrawer";
 export * from "./PageShell";
+export * from "../NavigationSuite";

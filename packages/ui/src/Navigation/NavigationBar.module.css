@@ -203,3 +203,19 @@
         transition: none;
     }
 }
+
+/* Label visibility is visual only: hidden labels remain in the accessibility tree. */
+.root[data-label-visibility="selected"] .item[data-active="false"] .label,
+.root[data-label-visibility="never"] .label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.horizontal[data-size="short"] { height: 56px; }

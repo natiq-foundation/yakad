@@ -1,0 +1,53 @@
+.viewport {
+    position: fixed;
+    z-index: 1200;
+    inset-inline: 1rem;
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.snackbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    inline-size: min(100%, var(--md-comp-feedback-snackbar-max-width, 35rem));
+    min-block-size: var(--md-comp-feedback-snackbar-min-height, 3rem);
+    padding-block: var(--md-comp-feedback-snackbar-padding-block, 0.875rem);
+    padding-inline: var(--md-comp-feedback-snackbar-padding-inline, 1rem);
+    border-radius: var(--md-comp-feedback-snackbar-shape, var(--md-sys-shape-corner-extra-small, 0.25rem));
+    color: var(--md-comp-feedback-snackbar-content-color, var(--md-sys-color-inverse-on-surface));
+    background: var(--md-comp-feedback-snackbar-container-color, var(--md-sys-color-inverse-surface));
+    box-shadow: var(--md-comp-feedback-snackbar-elevation, var(--md-sys-elevation-level3));
+    pointer-events: auto;
+    animation: snackbar-enter var(--md-sys-motion-duration-medium2, 250ms) var(--md-sys-motion-easing-emphasized-decelerate, ease-out);
+}
+
+.snackbar[data-variant="success"] { border-inline-start: 4px solid var(--md-sys-color-primary); }
+.snackbar[data-variant="warning"] { border-inline-start: 4px solid var(--md-sys-color-tertiary); }
+.snackbar[data-variant="error"] { border-inline-start: 4px solid var(--md-sys-color-error); }
+.message { flex: 1; min-inline-size: 0; }
+.action, .dismiss {
+    border: 0;
+    background: transparent;
+    color: var(--md-comp-feedback-snackbar-action-color, var(--md-sys-color-inverse-primary));
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dismiss { color: inherit; font-size: 1.25rem; line-height: 1; }
+.action:focus-visible, .dismiss:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+@keyframes snackbar-enter {
+    from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .snackbar { animation: none; }
+}
+@media (min-width: 40rem) {
+    .viewport { inset-inline: auto 1.5rem; inline-size: min(35rem, calc(100vw - 3rem)); align-items: stretch; }
+}
