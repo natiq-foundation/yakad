@@ -157,6 +157,13 @@ export function writeThemeCss(): string {
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, css);
 
+    // Keep the package-level stylesheet stable and delegate the generated
+    // theme imports to the canonical stylesheet copied into dist.
+    const publicStylesheet = resolve(process.cwd(), "styles.css");
+    const publicStylesheetContent = '@import "./dist/Theme/css/index.css";\n';
+
+    writeFileSync(publicStylesheet, publicStylesheetContent, "utf8");
+
     return output;
 }
 
