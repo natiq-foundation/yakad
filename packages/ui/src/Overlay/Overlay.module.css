@@ -351,7 +351,7 @@
 @keyframes yakad-sheet-in { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
 @keyframes yakad-sheet-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(100%); } }
 
-@media (max-width: 40rem) {
+@container yakad-window style(--yakad-window-compact: 1) {
     .dialogContent {
         inline-size: calc(100vw - 2rem);
         max-block-size: calc(100dvh - 2rem);

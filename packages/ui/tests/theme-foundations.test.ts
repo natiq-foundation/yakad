@@ -39,9 +39,13 @@ test("baseline and emphasized typography expose all 30 styles", () => {
 });
 
 test("typefaces are the shipped Roboto Flex variable stacks", () => {
-    assert.equal(variables["--md-ref-typeface-brand"], '"Roboto Flex", sans-serif');
-    assert.equal(variables["--md-ref-typeface-plain"], '"Roboto Flex Text", sans-serif');
+    assert.equal(variables["--md-ref-typeface-brand"], '"Roboto Flex", "Noto Sans Arabic", sans-serif');
+    assert.equal(variables["--md-ref-typeface-plain"], '"Roboto Flex Text", "Noto Sans Arabic", sans-serif');
     assert.notEqual(variables["--md-ref-typeface-brand"], variables["--md-ref-typeface-plain"]);
+    const fonts = readFileSync("src/Theme/css/fonts.css", "utf8");
+    assert.match(fonts, /font-family:\s*"Noto Sans Arabic"/);
+    assert.match(fonts, /noto-sans-arabic\.woff2/);
+    assert.match(fonts, /U\+0600-06FF/);
 });
 
 test("emphasized styles publish the Material variable width and grade", () => {

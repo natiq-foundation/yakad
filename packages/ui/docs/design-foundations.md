@@ -24,7 +24,9 @@ noted below.
 - The 15 baseline Material type styles and 15 emphasized companion styles remain available.
 - `@yakad/ui` ships Roboto Flex and preloads the Latin file from `YakadDocument` and `YakadThemeHead`.
   `--md-ref-typeface-brand` is `Roboto Flex` and `--md-ref-typeface-plain` is `Roboto Flex Text`.
-  Both stacks use that variable font, so `wdth`, `GRAD`, and `opsz` can render.
+  Both stacks add `Noto Sans Arabic` for Arabic and Persian, because Roboto Flex has no glyphs
+  in that script. `wdth`, `GRAD`, and `opsz` render on Roboto Flex. Noto Sans Arabic renders
+  weight and width for Arabic and Persian.
 - Emphasized styles set the Material variable axes `wdth` 100 and `GRAD` 0, in addition to weight.
 - `Typography` can opt into variable-font width (`wdth`), grade (`GRAD`), and optical-size
   (`opsz`) axes through its `fontAxes` prop.

@@ -80,4 +80,8 @@ test("TextField label origin and select item padding follow writing direction", 
     assert.match(forms, /\.selectItem \{[^}]*padding-inline:\s*12px 36px;/);
     assert.doesNotMatch(forms, /padding:\s*0 36px 0 12px/);
     assert.match(forms, /:dir\(rtl\) \.switchRoot\[data-state="checked"\] \.switchThumb \{[^}]*translateX\(-18px\)/);
+    const badge = readFileSync("src/Badge/Badge.module.css", "utf8");
+    assert.match(badge, /\.badge \{[^}]*transform:\s*translate\(35%, -35%\);/);
+    assert.match(badge, /:dir\(rtl\) \.badge \{[^}]*transform:\s*translate\(-35%, -35%\);/);
+    assert.match(badge, /:dir\(rtl\) \.badge\.noOverlap \{[^}]*transform:\s*none;/);
 });

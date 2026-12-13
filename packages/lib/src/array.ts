@@ -1,3 +1,9 @@
+import { isSmartTextMatch, normalizeForSearch } from "./string";
+
+function handleSearchError(error: unknown): void {
+    const detail = error instanceof Error ? error.message : String(error);
+    console.error(`Search Error: ${detail}`);
+}
 
 // Recursively search strings, numbers, arrays, and objects
 const normalizeAndCheck = (
@@ -91,7 +97,7 @@ const filterArrayBySearch = <T,>(
     try {
         // Validate the input data
         if (!Array.isArray(data)) {
-            console.error("Search Error: Data must be an array.");
+            handleSearchError(new TypeError("Data must be an array."));
             return [];
         }
 

@@ -69,6 +69,8 @@ test("overlay styling uses semantic Material roles, motion tokens, and reduced-m
     ]) {
         assert.ok(overlayCss.includes(token), `overlay styles must reference ${token}`);
     }
+    assert.match(overlayCss, /@container yakad-window style\(--yakad-window-compact: 1\)/);
+    assert.doesNotMatch(overlayCss, /@media\s*\(\s*max-width:\s*40rem\s*\)/);
     assert.match(overlayCss, /prefers-reduced-motion/);
     assert.match(overlayCss, /forced-colors/);
     assert.match(overlayCss, /env\(safe-area-inset-bottom/);
