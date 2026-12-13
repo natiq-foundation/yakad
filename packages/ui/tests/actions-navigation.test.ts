@@ -166,6 +166,10 @@ test("navigation components expose label visibility, rail sizes, and FlexibleApp
     const flexible = read("src/Layout/AppBar/FlexibleAppBar.tsx");
     assert.match(navigation, /labelVisibility\?: "always" \| "selected" \| "never"/);
     assert.match(navigation, /data-label-visibility=\{labelVisibility\}/);
+    const navigationCss = read("src/Navigation/NavigationBar.module.css");
+    assert.match(navigationCss, /calc\(var\(--md-comp-navigation-bar-common-container-height\) \* 1px\)/);
+    assert.match(navigationCss, /calc\(var\(--md-comp-navigation-bar-common-item-icon-size\) \* 1px\)/);
+    assert.match(navigationCss, /calc\(var\(--md-comp-navigation-bar-vertical-container-between-space\) \* 1px\)/);
     assert.match(navigation, /ShortNavigationBar/);
     assert.match(rail, /size\?: "compact" \| "standard" \| "wide"/);
     assert.match(rail, /labelVisibility/);

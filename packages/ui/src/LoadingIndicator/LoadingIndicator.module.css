@@ -2,6 +2,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     inline-size: var(--md-comp-feedback-loading-indicator-size, 48px);
     block-size: var(--md-comp-feedback-loading-indicator-size, 48px);
     color: var(--md-comp-feedback-loading-indicator-color, var(--md-sys-color-primary));
@@ -38,60 +39,56 @@
 }
 
 .shape {
-    inline-size: 100%;
-    block-size: 100%;
+    /* 70% keeps the spinning square inside the box (70% × √2 < 100%). */
+    inline-size: 70%;
+    block-size: 70%;
     background: currentColor;
-    animation: yakad-loading-morph calc(var(--yakad-motion-spring-spatial-duration, 400ms) * 4) linear infinite;
+    transform-origin: center;
+    animation:
+        yakad-loading-morph 2.8s linear infinite,
+        yakad-loading-spin 2.8s linear infinite;
 }
 
 .root.contained .shape {
-    inline-size: 50%;
-    block-size: 50%;
+    inline-size: 46%;
+    block-size: 46%;
 }
 
+@keyframes yakad-loading-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* Every stop uses the same 8-value form so the radii interpolate instead of snapping. */
 @keyframes yakad-loading-morph {
-    0% {
-        border-radius: var(--md-sys-shape-corner-full);
-        transform: rotate(0deg);
-    }
-
-    25% {
-        border-radius:
-            var(--md-sys-shape-corner-extra-large)
-            var(--md-sys-shape-corner-small)
-            var(--md-sys-shape-corner-large)
-            var(--md-sys-shape-corner-medium);
-        transform: rotate(90deg);
-    }
-
-    50% {
-        border-radius:
-            var(--md-sys-shape-corner-medium)
-            var(--md-sys-shape-corner-extra-large)
-            var(--md-sys-shape-corner-small)
-            var(--md-sys-shape-corner-large);
-        transform: rotate(180deg);
-    }
-
-    75% {
-        border-radius:
-            var(--md-sys-shape-corner-small)
-            var(--md-sys-shape-corner-large)
-            var(--md-sys-shape-corner-extra-large)
-            var(--md-sys-shape-corner-medium);
-        transform: rotate(270deg);
-    }
-
+    0%,
     100% {
-        border-radius: var(--md-sys-shape-corner-full);
-        transform: rotate(360deg);
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+
+    20% {
+        border-radius: 38% 62% 70% 30% / 42% 58% 46% 54%;
+    }
+
+    40% {
+        border-radius: 72% 28% 36% 64% / 28% 28% 72% 72%;
+    }
+
+    60% {
+        border-radius: 30% 70% 64% 36% / 68% 36% 64% 32%;
+    }
+
+    80% {
+        border-radius: 58% 42% 28% 72% / 36% 70% 30% 64%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .shape {
         animation: none;
-        border-radius: var(--md-sys-shape-corner-extra-large);
+        border-radius: 50%;
+        transform: none;
     }
 }
 
