@@ -32,6 +32,9 @@ test("feedback components expose package entry points and root exports", () => {
 
 test("Snackbar provider is client-bound and exposes queue, dismiss, and action behavior", () => {
     assert.match(snackbar, /^"use client";/);
+    assert.match(snackbar, /useId\(/);
+    assert.match(snackbar, /useRef\(0\)/);
+    assert.doesNotMatch(snackbar, /snackbarSequence/);
     assert.match(snackbar, /enqueueSnackbar/);
     assert.match(snackbar, /dismissSnackbar/);
     assert.match(snackbar, /clearSnackbars/);

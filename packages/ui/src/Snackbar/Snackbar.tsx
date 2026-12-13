@@ -5,7 +5,9 @@ import {
     useCallback,
     useContext,
     useEffect,
+    useId,
     useMemo,
+    useRef,
     useState,
     type ReactNode,
 } from "react";
@@ -56,7 +58,6 @@ interface SnackbarContextValue {
 }
 
 const SnackbarContext = createContext<SnackbarContextValue | null>(null);
-let snackbarSequence = 0;
 
 function SnackbarGlyph({ variant }: { variant: SnackbarVariant }) {
     if (variant === "standard") return null;
@@ -152,13 +153,15 @@ export function SnackbarProvider({
     defaultDuration = 5000,
 }: SnackbarProviderProps) {
     const [entries, setEntries] = useState<SnackbarEntry[]>([]);
+    const idPrefix = useId();
+    const sequence = useRef(0);
 
     const dismissSnackbar = useCallback((id: string) => {
         setEntries((current) => current.filter((entry) => entry.id !== id));
     }, []);
 
     const enqueueSnackbar = useCallback((options: SnackbarOptions) => {
-        const id = `yakad-snackbar-${++snackbarSequence}`;
+        const id = `yakad-snackbar-${idPrefix}-${++sequence.current}`;
         setEntries((current) => [
             ...current,
             {
@@ -168,7 +171,7 @@ export function SnackbarProvider({
             },
         ]);
         return id;
-    }, [defaultDuration]);
+    }, [defaultDuration, idPrefix]);
 
     const clearSnackbars = useCallback(() => setEntries([]), []);
 

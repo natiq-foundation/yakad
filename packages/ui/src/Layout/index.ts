@@ -9,4 +9,5 @@ export * from "./Semantic";
 export * from "./Spacer";
 export type { ResponsiveValue, LayoutCssValue, LayoutSpacingValue } from "./responsive";
 export * from "./PageShell";
-export * from "../NavigationSuite";
+export { Footer } from "./Footer/Footer";
+export type { FooterPosition, FooterProps, FooterScrollBehavior } from "./Footer/Footer";

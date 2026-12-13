@@ -1,11 +1,30 @@
 "use client";
 
 export * from "./Layout/AppBar";
-export * from "./Layout/Footer/Footer";
+export * from "./Layout/Footer/FooterScroll";
+export * from "./NavigationSuite";
 export * from "./Layout/NavigationRail";
 export * from "./Layout/NavigationDrawer";
 export * from "./Navigation/Navigation";
-export * from "./Card/Card";
+export {
+    CardIcon,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+    CardActions,
+    cardVariants,
+} from "./Card/Card";
+export type {
+    CardProps,
+    CardIconProps,
+    CardHeaderProps,
+    CardTitleProps,
+    CardDescriptionProps,
+    CardContentProps,
+    CardActionsProps,
+} from "./Card/Card";
+export { Card } from "./Card/CardInteractive";
 export {
     ThemeProvider,
     useTheme,

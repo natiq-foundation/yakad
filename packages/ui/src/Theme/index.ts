@@ -166,11 +166,11 @@ export { getThemeInitScript } from "./init-script";
 export type { ThemeInitScriptOptions } from "./init-script";
 
 export {
-    colorSchemeNames, createColorScheme, resolveColorOptions,
+    colorSchemeNames, colorPlatforms, createColorScheme, resolveColorOptions,
     createColorVariables, createColorTheme, createColorThemeCss,
     createTonalPalettes, colorPaletteTones,
 } from "./color";
-export type { ColorSchemeName, ColorThemeOptions, ColorPaletteName, ColorPaletteTone } from "./color";
+export type { ColorSchemeName, ColorPlatform, ColorThemeOptions, ColorPaletteName, ColorPaletteTone } from "./color";
 
 export { ThemeScript } from "./ThemeScript";
 export type { ThemeScriptProps } from "./ThemeScript";

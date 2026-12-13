@@ -11,11 +11,13 @@ noted below.
 - Light and dark schemes are generated from the same seed color and expose the same semantic
   role names.
 - `ThemeProvider`, `ThemeScript`, and `getThemeInitScript` support the same seed color, scheme,
-  and contrast options so the first paint and hydrated theme stay aligned.
+  contrast, and platform options so the first paint and hydrated theme stay aligned.
 - Components should consume semantic roles such as `primary`, `onPrimary`, `surfaceContainer`,
-  `onSurface`, `outline`, and `error`; they should not sample tonal palettes directly.
-- The available `tonal-spot`, `vibrant`, and `neutral` variants are optional theme choices. The
-  default remains `expressive`.
+  `onSurface`, `outline`, and `error`. Surface color comes from the surface-container roles.
+  `surfaceTint` remains a generated role.
+- Scheme choices are `expressive`, `tonal-spot`, `vibrant`, `neutral`, `content`, `fidelity`,
+  `monochrome`, `rainbow`, and `fruit-salad`. Contrast is -1–1. Platform is `phone` or `watch`.
+  The default remains expressive, standard contrast, and phone.
 
 ## Typography
 

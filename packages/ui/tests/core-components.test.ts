@@ -8,6 +8,7 @@ const read = (path: string) => readFileSync(path, "utf8");
 const buttonSource = read("src/Button/Button.tsx");
 const buttonCss = read("src/Button/Button.module.css");
 const cardSource = read("src/Card/Card.tsx");
+const cardInteractive = read("src/Card/CardInteractive.tsx");
 const cardCss = read("src/Card/Card.module.css");
 const buttonGroupSource = read("src/ButtonGroup/ButtonGroup.tsx");
 const buttonGroupCss = read("src/ButtonGroup/ButtonGroup.module.css");
@@ -57,7 +58,9 @@ test("Button styles include hover, focus, pressed, disabled, and reduced-motion 
 test("Card supports responsive content padding and keyboard interaction", () => {
     assert.match(cardSource, /padding\?: ResponsiveValue<LayoutSpacingValue>/);
     assert.match(cardSource, /createResponsiveStyleVariables/);
-    assert.match(cardSource, /event\.currentTarget\.click\(\)/);
+    assert.doesNotMatch(cardSource, /^\s*["']use client["']/);
+    assert.match(cardInteractive, /^"use client";/);
+    assert.match(cardInteractive, /event\.currentTarget\.click\(\)/);
     assert.match(cardSource, /role=\{role \?\? \(interactive \? "button"/);
     assert.match(cardCss, /--yakad-card-content-padding-compact/);
     assert.match(cardCss, /@container yakad-window style\(--yakad-window-extra-large: 1\)/);
@@ -66,7 +69,8 @@ test("Card supports responsive content padding and keyboard interaction", () => 
 test("Card exposes composable header, title, description, content, and actions", () => {
     for (const component of ["CardHeader", "CardTitle", "CardDescription", "CardContent", "CardActions"]) {
         assert.match(cardSource, new RegExp(`const ${component} = forwardRef`));
-        assert.ok(packageIndex.includes('export * from "./Card/Card";'));
+        assert.ok(packageIndex.includes('export { Card } from "./Card/CardInteractive";'));
+        assert.ok(packageIndex.includes(component));
     }
     assert.match(cardCss, /\.header\s*\{/);
     assert.match(cardCss, /\.title\s*\{/);

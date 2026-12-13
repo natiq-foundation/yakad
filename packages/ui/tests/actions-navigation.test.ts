@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { join } from "node:path";
 import test from "node:test";
+import { selectNavigationSlot } from "../src/NavigationSuite/navigation-slot";
 import { createWindowClassCss } from "../src/Theme/layout/window-media";
 import { layoutTokens } from "../src/Theme/layout/tokens";
 import { actionsTokens } from "../src/Theme/component/Actions/tokens";
@@ -23,7 +26,7 @@ const components = [
     { name: "SplitButton", file: "src/SplitButton/SplitButton.tsx", entry: "src/SplitButton/index.ts", client: true },
     { name: "Toolbar", file: "src/Toolbar/Toolbar.tsx", entry: "src/Toolbar/index.ts", client: true },
     { name: "Carousel", file: "src/Carousel/Carousel.tsx", entry: "src/Carousel/index.ts", client: true },
-    { name: "NavigationSuite", file: "src/NavigationSuite/NavigationSuite.tsx", entry: "src/NavigationSuite/index.ts", client: false },
+    { name: "NavigationSuite", file: "src/NavigationSuite/NavigationSuite.tsx", entry: "src/NavigationSuite/index.ts", client: true },
 ];
 
 test("Phase 6 action and navigation components have public entry points", () => {
@@ -41,7 +44,9 @@ test("Phase 6 action and navigation components have public entry points", () => 
     }
     assert.ok(rootExports.includes('export * from "./FloatingActionButton";'));
     assert.ok(rootExports.includes('export * from "./Layout/AppBar";'));
-    assert.ok(layoutExports.includes('export * from "../NavigationSuite";'));
+    assert.ok(rootExports.includes('export * from "./NavigationSuite";'));
+    assert.doesNotMatch(layoutExports, /NavigationSuite/);
+    assert.match(layoutExports, /export \{ Footer \}/);
     assert.doesNotMatch(layoutExports, /export \* from "\.\/AppBar"/);
 });
 
@@ -82,21 +87,77 @@ test("carousel provides scroll snapping, reduced-motion behavior, and accessible
     assert.match(carouselCss, /prefers-reduced-motion/);
 });
 
-test("NavigationSuite uses CSS adaptive breakpoints without client-side viewport reads", () => {
+test("NavigationSuite mounts only the slot that fits the window", () => {
     const source = read("src/NavigationSuite/NavigationSuite.tsx");
-    assert.doesNotMatch(source, /useEffect|window\.|matchMedia/);
-    assert.match(source, /bar\?: ReactNode/);
-    assert.match(source, /rail\?: ReactNode/);
-    assert.match(source, /drawer\?: ReactNode/);
-    assert.match(source, /compact\?: ReactNode/);
-    assert.match(source, /data-has-extra-large/);
+    const slot = read("src/NavigationSuite/navigation-slot.ts");
+    assert.match(source, /useSyncExternalStore/);
+    assert.match(source, /getServerWindowWidthSizeClass/);
+    assert.match(source, /selectNavigationSlot/);
+    assert.match(slot, /return "compact"/);
+    assert.match(slot, /matchMedia/);
+    assert.doesNotMatch(source, /data-has-extra-large/);
+    assert.doesNotMatch(navigationSuiteCss, /display:\s*none/);
+    assert.equal(selectNavigationSlot("compact", { compact: "bar", medium: "rail", expanded: "drawer" }), "compact");
+    assert.equal(selectNavigationSlot("medium", { compact: "bar", medium: "rail", expanded: "drawer" }), "medium");
+    assert.equal(selectNavigationSlot("large", { compact: "bar", expanded: "drawer" }), "expanded");
+    assert.equal(selectNavigationSlot("extraLarge", { large: "wide" }), "large");
+    assert.equal(selectNavigationSlot("medium", { expanded: "drawer" }), undefined);
     const windowCss = createWindowClassCss();
     for (const width of Object.values(layoutTokens.breakpoint)) {
         assert.ok(windowCss.includes(`min-width: ${width}`), `window sheet misses ${width}`);
     }
-    assert.match(navigationSuiteCss, /@container yakad-window style\(--yakad-window-medium: 1\)/);
-    assert.match(navigationSuiteCss, /@container yakad-window style\(--yakad-window-extra-large: 1\)/);
-    assert.doesNotMatch(navigationSuiteCss, /min-width: 600px/);
+    assert.match(slot, new RegExp(`min-width: \\$\\{width\\}px`));
+});
+
+test("NavigationSuite server markup includes one slot", async () => {
+    const nodeRequire = createRequire(import.meta.url);
+    const esbuild = nodeRequire("esbuild") as typeof import("esbuild");
+    const outfile = join(process.cwd(), "tests/.navigation-suite-render.cjs");
+
+    await esbuild.build({
+        stdin: {
+            contents: `
+                import { renderToString } from "react-dom/server";
+                import { NavigationSuite } from "./src/NavigationSuite/NavigationSuite.tsx";
+                export const html = renderToString(
+                    <NavigationSuite
+                        bar={<nav id="bar-slot">Bar</nav>}
+                        rail={<nav id="rail-slot">Rail</nav>}
+                        drawer={<nav id="drawer-slot">Drawer</nav>}
+                    />,
+                );
+            `,
+            resolveDir: process.cwd(),
+            loader: "tsx",
+        },
+        bundle: true,
+        format: "cjs",
+        platform: "node",
+        outfile,
+        jsx: "automatic",
+        plugins: [
+            {
+                name: "css-modules",
+                setup(build) {
+                    build.onLoad({ filter: /\.css$/ }, () => ({
+                        contents: "const classes = new Proxy({}, { get(_target, key) { return typeof key === 'string' ? key : undefined; } }); export default classes;",
+                        loader: "js",
+                    }));
+                },
+            },
+        ],
+    });
+
+    let html = "";
+    try {
+        html = (nodeRequire(outfile) as { html: string }).html;
+    } finally {
+        rmSync(outfile, { force: true });
+    }
+
+    assert.match(html, /id="bar-slot"/);
+    assert.doesNotMatch(html, /id="rail-slot"/);
+    assert.doesNotMatch(html, /id="drawer-slot"/);
 });
 
 test("navigation components expose label visibility, rail sizes, and FlexibleAppBar", () => {

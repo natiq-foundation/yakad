@@ -147,7 +147,6 @@
     --card-disabled-content-opacity: var(--md-comp-elevated-card-disabled-content-opacity);
 
     --card-shadow-color: var(--md-comp-elevated-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-elevated-card-container-surface-tint-layer-color);
 }
 
 .filled {
@@ -185,7 +184,6 @@
     --card-icon-size: var(--md-comp-filled-card-icon-size);
 
     --card-shadow-color: var(--md-comp-filled-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-filled-card-container-surface-tint-layer-color);
 }
 
 .outlined {
@@ -227,7 +225,6 @@
     --card-dragged-outline-color: var(--md-comp-outlined-card-dragged-outline-color);
 
     --card-shadow-color: var(--md-comp-outlined-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-outlined-card-container-surface-tint-layer-color);
 
     border: calc(var(--card-outline-width) * 1px) solid var(--card-outline-color);
 }

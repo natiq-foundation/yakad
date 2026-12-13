@@ -1,10 +1,20 @@
-import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
+"use client";
+
+import { forwardRef, useSyncExternalStore, type HTMLAttributes, type ReactNode } from "react";
+import {
+    getServerWindowWidthSizeClass,
+    readWindowWidthSizeClass,
+    selectNavigationSlot,
+    subscribeWindowWidthSizeClass,
+    type NavigationSlotSize,
+} from "./navigation-slot";
 import styles from "./NavigationSuite.module.css";
 
 /**
- * Adaptive navigation. `bar`, `rail`, and `drawer` are the destination slots.
- * `compact`, `medium`, and `expanded` remain as aliases for one major version.
- * `NavigationBar`, `NavigationRail`, and `NavigationDrawer` are the slot contents.
+ * Adaptive navigation. Only the active window slot is mounted.
+ * The server render mounts the compact slot; hydration then keeps the slot
+ * for the current window class. `compact`, `medium`, and `expanded` remain
+ * as aliases of `bar`, `rail`, and `drawer` for one major version.
  */
 export interface NavigationSuiteProps extends Omit<HTMLAttributes<HTMLDivElement>, "children"> {
     /** Navigation bar, shown for the compact window class. */
@@ -23,6 +33,14 @@ export interface NavigationSuiteProps extends Omit<HTMLAttributes<HTMLDivElement
     extraLarge?: ReactNode;
 }
 
+const slotLabel: Record<NavigationSlotSize, string> = {
+    compact: "bar",
+    medium: "rail",
+    expanded: "drawer",
+    large: "large",
+    extraLarge: "extra-large",
+};
+
 const NavigationSuite = forwardRef<HTMLDivElement, NavigationSuiteProps>(
     function NavigationSuite(
         {
@@ -39,38 +57,37 @@ const NavigationSuite = forwardRef<HTMLDivElement, NavigationSuiteProps>(
         },
         ref,
     ) {
-        const compactSlot = bar ?? compact;
-        const mediumSlot = rail ?? medium;
-        const expandedSlot = drawer ?? expanded;
+        const windowSize = useSyncExternalStore(
+            subscribeWindowWidthSizeClass,
+            readWindowWidthSizeClass,
+            getServerWindowWidthSizeClass,
+        );
+        const slots = {
+            compact: bar ?? compact,
+            medium: rail ?? medium,
+            expanded: drawer ?? expanded,
+            large,
+            extraLarge,
+        };
+        const active = selectNavigationSlot(windowSize, slots);
 
         return (
             <div
                 {...props}
                 ref={ref}
                 data-slot="navigation-suite"
-                data-has-medium={mediumSlot !== undefined ? "true" : "false"}
-                data-has-expanded={expandedSlot !== undefined ? "true" : "false"}
-                data-has-large={large !== undefined ? "true" : "false"}
-                data-has-extra-large={extraLarge !== undefined ? "true" : "false"}
+                data-window-size={windowSize}
                 className={[styles.root, className].filter(Boolean).join(" ")}
             >
-                {compactSlot !== undefined && (
-                    <div className={styles.compact} data-window-size="compact" data-navigation-slot="bar">
-                        {compactSlot}
+                {active !== undefined && (
+                    <div
+                        className={styles.slot}
+                        data-window-size={active}
+                        data-navigation-slot={slotLabel[active]}
+                    >
+                        {slots[active]}
                     </div>
                 )}
-                {mediumSlot !== undefined && (
-                    <div className={styles.medium} data-window-size="medium" data-navigation-slot="rail">
-                        {mediumSlot}
-                    </div>
-                )}
-                {expandedSlot !== undefined && (
-                    <div className={styles.expanded} data-window-size="expanded" data-navigation-slot="drawer">
-                        {expandedSlot}
-                    </div>
-                )}
-                {large !== undefined && <div className={styles.large} data-window-size="large">{large}</div>}
-                {extraLarge !== undefined && <div className={styles.extraLarge} data-window-size="extra-large">{extraLarge}</div>}
             </div>
         );
     },

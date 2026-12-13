@@ -38,10 +38,10 @@ Server-compatible components must not read browser globals during render and mus
 
 Current boundary contract:
 
-- Server-compatible: `Typography`, `Link`, `Image`, `Form`, `Box`, `Container`, `Row`, `Column`, `Stack`, `Inline`, `Flex`, `Grid`, `GridItem`, `Center`, `Spacer`, `AspectRatio`, semantic layout components, `Main`, `PageShell`, and `YakadDocument`.
+- Server-compatible: `Typography`, `Link`, `Image`, `Form`, `Box`, `Container`, `Row`, `Column`, `Stack`, `Inline`, `Flex`, `Grid`, `GridItem`, `Center`, `Spacer`, `AspectRatio`, semantic layout components, `Main`, `PageShell`, static `Card`, static `Footer`, and `YakadDocument`.
 - `TextField` is the text-entry component. `Input` remains exported and deprecated. `DataTable` is the table component. The low-level `Table` parts remain exported and deprecated. `Hr` is not part of the public entry; use `Divider`.
-- `NavigationSuite` is the adaptive navigation API. Its slots are `bar`, `rail`, and `drawer`.
-- Client components: `Button`, `ButtonGroup`, `Card`, `Input`, `TextField`, `Checkbox`, `RadioGroup`, `Label`, `Avatar`, `Divider`, `NavigationBar`, `AppBar`, `Footer`, and `NavigationDrawer`. These components either expose browser event props, compose client-only Radix primitives, or use React state/effects.
+- `NavigationSuite` is the adaptive navigation API. Import it from `@yakad/ui/client`. Its slots are `bar`, `rail`, and `drawer`, and only the active window slot is mounted.
+- Client components: `Button`, `ButtonGroup`, interactive `Card`, `Input`, `TextField`, `Checkbox`, `RadioGroup`, `Label`, `Avatar`, `Divider`, `NavigationBar`, `NavigationSuite`, `AppBar`, hide-on-scroll `Footer`, and `NavigationDrawer`. These components either expose browser event props, compose client-only Radix primitives, or use React state/effects. Static `Card` and `Footer` import from `@yakad/ui`.
 - Import server-compatible modules from `@yakad/ui`. Import interactive components and `ThemeProvider` from `@yakad/ui/client`.
 - `ThemeProvider` is client-only. `ThemeScript`, `YakadThemeHead`, and `YakadDocument` are server-compatible.
 - `useTheme().resolvedTheme` is `"light"` for the default `system` theme until `ready` is true. Do not branch markup on it before `ready`.

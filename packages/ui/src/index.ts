@@ -17,3 +17,22 @@ export * from "./Badge";
 export * from "./ProgressIndicator";
 export * from "./LoadingIndicator";
 export * from "./List";
+export {
+    Card,
+    CardIcon,
+    CardHeader,
+    CardTitle,
+    CardDescription,
+    CardContent,
+    CardActions,
+    cardVariants,
+} from "./Card/Card";
+export type {
+    CardProps,
+    CardIconProps,
+    CardHeaderProps,
+    CardTitleProps,
+    CardDescriptionProps,
+    CardContentProps,
+    CardActionsProps,
+} from "./Card/Card";

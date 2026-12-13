@@ -117,4 +117,4 @@ No consumer-authored class or inline style is needed for this composition. `clas
 
 ## Server rendering
 
-Core layout primitives and `PageShell` are Server Component compatible and export from `@yakad/ui`. `AppBar`, `Footer`, and the navigation shells export from `@yakad/ui/client`. See [Zero-HTML Architecture](./zero-html-architecture.md) for the boundary contract and the App Router layout pattern.
+Core layout primitives, static `Footer`, and `PageShell` are Server Component compatible and export from `@yakad/ui`. `AppBar`, hide-on-scroll `Footer`, `NavigationSuite`, and the navigation shells export from `@yakad/ui/client`. See [Zero-HTML Architecture](./zero-html-architecture.md) for the boundary contract and the App Router layout pattern.

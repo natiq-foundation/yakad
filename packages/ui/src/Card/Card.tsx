@@ -1,11 +1,7 @@
-"use client";
-
 import {
     forwardRef,
     type ComponentPropsWithoutRef,
     type CSSProperties,
-    type KeyboardEvent,
-    type MouseEvent,
     type ReactNode,
 } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -54,6 +50,10 @@ export type CardProps = Omit<
         padding?: ResponsiveValue<LayoutSpacingValue>;
     };
 
+/**
+ * Static card. `interactive` keyboard activation is provided by the client
+ * Card from `@yakad/ui/client`.
+ */
 const Card = forwardRef<HTMLDivElement, CardProps>(
     (
         {
@@ -67,58 +67,10 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
             style,
             role,
             tabIndex,
-            onClick,
-            onKeyDown,
-            onKeyUp,
             ...props
         },
         ref
     ) => {
-        const handleClick = (event: MouseEvent<HTMLDivElement>) => {
-            if (interactive && disabled) {
-                event.preventDefault();
-                event.stopPropagation();
-                return;
-            }
-            onClick?.(event);
-        };
-
-        const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-            onKeyDown?.(event);
-            if (
-                event.defaultPrevented ||
-                !interactive ||
-                disabled ||
-                event.target !== event.currentTarget
-            ) {
-                return;
-            }
-
-            if (event.key === "Enter") {
-                event.preventDefault();
-                event.currentTarget.click();
-            } else if (event.key === " ") {
-                event.preventDefault();
-            }
-        };
-
-        const handleKeyUp = (event: KeyboardEvent<HTMLDivElement>) => {
-            onKeyUp?.(event);
-            if (
-                event.defaultPrevented ||
-                !interactive ||
-                disabled ||
-                event.target !== event.currentTarget
-            ) {
-                return;
-            }
-
-            if (event.key === " ") {
-                event.preventDefault();
-                event.currentTarget.click();
-            }
-        };
-
         const paddingVariables = createResponsiveStyleVariables(
             padding,
             "--yakad-card-content-padding"
@@ -130,9 +82,6 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
                 ref={ref}
                 role={role ?? (interactive ? "button" : undefined)}
                 tabIndex={disabled && interactive ? -1 : (tabIndex ?? (interactive ? 0 : undefined))}
-                onClick={handleClick}
-                onKeyDown={handleKeyDown}
-                onKeyUp={handleKeyUp}
                 className={cardVariants({
                     variant,
                     interactive,
