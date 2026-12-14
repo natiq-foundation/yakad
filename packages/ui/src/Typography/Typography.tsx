@@ -61,12 +61,22 @@ export type TypographyAlign = "start" | "center" | "end" | "justify";
 
 type TypographyScaleSize = "large" | "medium" | "small";
 
+type DisplayHeadlineVariant =
+    | "display-large"
+    | "display-medium"
+    | "display-small"
+    | "headline-large"
+    | "headline-medium"
+    | "headline-small";
+
 interface TypographyVariantConfig {
     role: TypographyRole;
     size: TypographyScaleSize;
     element: TypographyElement;
 }
 
+// Display and headline entries keep an element so the map stays uniform.
+// Render refuses those variants unless the caller passes `as`.
 const typographyVariantMap: Record<TypographyVariant, TypographyVariantConfig> = {
     "display-large": { role: "display", size: "large", element: "p" },
     "display-medium": { role: "display", size: "medium", element: "p" },
@@ -91,15 +101,16 @@ const typographyVariantMap: Record<TypographyVariant, TypographyVariantConfig> =
     h6: { role: "title", size: "small", element: "h6" },
 };
 
-export interface TypographyProps extends Omit<
+/**
+ * Presentational text. DOM event handlers (`onClick`, `onFocus`, and the rest of
+ * `React.DOMAttributes`) are omitted: Typography does not own interaction.
+ * `display-*` and `headline-*` require `as` so the document outline stays explicit.
+ */
+interface TypographySharedProps extends Omit<
     React.HTMLAttributes<HTMLElement>,
     "color" | keyof React.DOMAttributes<HTMLElement>
 > {
     children?: React.ReactNode;
-    /** Material 3 type role or semantic heading level. Defaults to body-medium. */
-    variant?: TypographyVariant;
-    /** Changes the semantic element without changing the selected type role. */
-    as?: TypographyElement;
     /** Uses the matching Material 3 Expressive emphasized type token. */
     emphasized?: boolean;
     color?: TypographyColor;
@@ -111,6 +122,32 @@ export interface TypographyProps extends Omit<
     /** Optional variable-font axes; ignored by fonts that do not expose them. */
     fontAxes?: TypographyFontAxes;
     htmlFor?: string;
+}
+
+export type TypographyProps = TypographySharedProps & (
+    | {
+        /** Material 3 type role or semantic heading level. Defaults to body-medium. */
+        variant?: Exclude<TypographyVariant, DisplayHeadlineVariant>;
+        /** Changes the semantic element without changing the selected type role. */
+        as?: TypographyElement;
+    }
+    | {
+        /** Display and headline roles. `as` chooses the heading or other text element. */
+        variant: DisplayHeadlineVariant;
+        /** Required so display and headline roles do not silently render a paragraph. */
+        as: TypographyElement;
+    }
+);
+
+function assertExplicitHeadingElement(
+    variant: TypographyVariant,
+    as: TypographyElement | undefined,
+) {
+    if ((variant.startsWith("display-") || variant.startsWith("headline-")) && as === undefined) {
+        throw new Error(
+            `Typography variant "${variant}" requires an "as" element. Display and headline roles do not choose a heading for you.`,
+        );
+    }
 }
 
 function createTypographyTokenStyle(
@@ -126,18 +163,19 @@ function createTypographyTokenStyle(
     const fallbackTypeface = typefaceTokens[token.fontFamily];
 
     return {
-        fontFamily: `var(${prefix}-font, ${fallbackTypeface})`,
+        fontFamily: `var(${prefix}-family, ${fallbackTypeface})`,
         fontSize: `var(${prefix}-size, ${token.fontSize})`,
         fontWeight: `var(${prefix}-weight, ${token.fontWeight})`,
         lineHeight: `var(${prefix}-line-height, ${token.lineHeight})`,
         letterSpacing: `var(${prefix}-tracking, ${token.letterSpacing})`,
+        fontVariationSettings: `var(${prefix}-variation)`,
     };
 }
 
 /**
  * The single public text component for YAKAD. It maps Material 3 typography
- * tokens to semantic HTML internally, so consumers do not need raw headings
- * or paragraph elements.
+ * tokens onto an explicit text element. `h1`–`h6` choose a heading. Display and
+ * headline roles require `as` so a visual role is not silently a paragraph.
  */
 export const Typography = React.forwardRef<HTMLElement, TypographyProps>(
     function Typography(
@@ -157,6 +195,7 @@ export const Typography = React.forwardRef<HTMLElement, TypographyProps>(
         },
         ref,
     ) {
+        assertExplicitHeadingElement(variant, as);
         const config = typographyVariantMap[variant];
         const Element = as ?? config.element;
         const lineClamp = typeof maxLines === "number" && Number.isFinite(maxLines)

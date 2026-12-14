@@ -14,7 +14,22 @@ import {
     type ReactNode,
     type RefObject,
 } from "react";
+import { cva } from "class-variance-authority";
 import styles from "./Carousel.module.css";
+
+const carouselItemVariants = cva(styles.item, {
+    variants: {
+        size: {
+            small: styles.small,
+            medium: styles.medium,
+            large: styles.large,
+            full: styles.full,
+        },
+    },
+    defaultVariants: {
+        size: "medium",
+    },
+});
 
 export type CarouselOrientation = "horizontal" | "vertical";
 export type CarouselItemSize = "small" | "medium" | "large" | "full";
@@ -220,8 +235,7 @@ const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(
                 aria-roledescription="slide"
                 aria-label={slide ? `${slide.index + 1} of ${slide.count}` : undefined}
                 data-slot="carousel-item"
-                data-size={size}
-                className={[styles.item, className].filter(Boolean).join(" ")}
+                className={carouselItemVariants({ size, className })}
             />
         );
     },

@@ -6,8 +6,9 @@ import {
     normalizeGridCount,
     resolveLayoutCssValue,
 } from "../src/Layout/responsive";
-import { getWindowWidthSizeClass, windowSizeClassBreakpoints } from "../src/Theme/layout/window-size-class";
+import { getWindowWidthSizeClass } from "../src/Theme/layout/window-size-class";
 import { createThemeVariables } from "../src/Theme/generator";
+import { createWindowClassCss } from "../src/Theme/layout/window-media";
 import { layoutTokens } from "../src/Theme/layout/tokens";
 
 const source = (path: string) => readFileSync(path, "utf8");
@@ -45,8 +46,8 @@ test("container supports logical and responsive sizing at all window classes", (
     const css = source("src/Layout/Container/Container.module.css");
     assert.match(css, /padding-inline/);
     assert.match(css, /padding-block/);
-    for (const breakpoint of [600, 840, 1200, 1600]) {
-        assert.ok(css.includes(`min-width: ${breakpoint}px`));
+    for (const flag of ["medium", "expanded", "large", "extra-large"]) {
+        assert.ok(css.includes(`--yakad-window-${flag}`), `container misses ${flag}`);
     }
     assert.match(css, /container-max-width-extra-large/);
 });
@@ -89,18 +90,23 @@ test("layout CSS breakpoints match the window-size class contract", () => {
         "src/Layout/Main/Main.module.css",
         "src/Layout/Footer/Footer.module.css",
     ];
+    const windowCss = createWindowClassCss();
     const expected = [
-        windowSizeClassBreakpoints.width.medium,
-        windowSizeClassBreakpoints.width.expanded,
-        windowSizeClassBreakpoints.width.large,
-        windowSizeClassBreakpoints.width.extraLarge,
-    ];
+        [layoutTokens.breakpoint.compact, "medium"],
+        [layoutTokens.breakpoint.medium, "expanded"],
+        [layoutTokens.breakpoint.expanded, "large"],
+        [layoutTokens.breakpoint.large, "extra-large"],
+    ] as const;
+
+    for (const [width, flag] of expected) {
+        assert.ok(windowCss.includes(`min-width: ${width}`), `window sheet misses ${width}`);
+        assert.ok(windowCss.includes(`--yakad-window-${flag}`), `window sheet misses ${flag}`);
+    }
 
     for (const file of cssFiles) {
         const css = source(file);
-        for (const breakpoint of expected) {
-            assert.ok(css.includes(`min-width: ${breakpoint}px`), `${file} misses ${breakpoint}px`);
-        }
+        assert.ok(css.includes("@container yakad-window"), `${file} must use the generated window sheet`);
+        assert.equal(css.includes("min-width: 600px"), false, `${file} hardcodes a window width`);
     }
 
     assert.equal(getWindowWidthSizeClass(1600), "extraLarge");
@@ -135,8 +141,8 @@ test("Box exposes token-backed responsive spacing and sizing", () => {
     for (const prop of ["padding", "paddingInline", "paddingBlock", "margin", "marginInline", "marginBlock", "width", "height", "minWidth", "maxWidth"]) {
         assert.ok(tsx.includes(`${prop}?:`), `Box misses ${prop}`);
     }
-    for (const breakpoint of [600, 840, 1200, 1600]) {
-        assert.ok(css.includes(`min-width: ${breakpoint}px`), `Box misses ${breakpoint}px`);
+    for (const flag of ["medium", "expanded", "large", "extra-large"]) {
+        assert.ok(css.includes(`--yakad-window-${flag}`), `Box misses ${flag}`);
     }
     assert.match(css, /padding-inline/);
     assert.match(css, /margin-block/);

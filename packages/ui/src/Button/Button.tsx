@@ -10,6 +10,7 @@ const buttonVariants = cva(styles.root, {
     variants: {
         variant: {
             filled: styles.filled,
+            filledTonal: styles.tonal,
             tonal: styles.tonal,
             elevated: styles.elevated,
             outlined: styles.outlined,

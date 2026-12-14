@@ -22,15 +22,25 @@ test("package metadata exposes the supported entry points", () => {
         types: "./dist/index.d.ts",
         default: "./dist/index.js",
     });
+    assert.deepEqual(manifest.exports?.["./client"], {
+        types: "./dist/client.d.ts",
+        default: "./dist/client.js",
+    });
     assert.equal(manifest.exports?.["./styles.css"], "./styles.css");
 
     const entry = read("src/index.ts");
+    const client = read("src/client.ts");
     for (const family of [
-        "./Snackbar", "./Badge", "./ProgressIndicator", "./LoadingIndicator",
-        "./List", "./DataTable", "./Dialog", "./FormField", "./ToggleButton",
-        "./Carousel", "./Typography", "./Layout",
+        "./Badge", "./ProgressIndicator", "./LoadingIndicator",
+        "./List", "./Typography", "./Layout", "./Document",
     ]) {
-        assert.ok(entry.includes(`from "${family}"`), `missing public export ${family}`);
+        assert.ok(entry.includes(`from "${family}"`), `missing server export ${family}`);
+    }
+    for (const family of [
+        "./Snackbar", "./DataTable", "./Dialog", "./FormField", "./ToggleButton",
+        "./Carousel", "./Theme/ThemeProvider",
+    ]) {
+        assert.ok(client.includes(`from "${family}"`), `missing client export ${family}`);
     }
 });
 
@@ -49,17 +59,26 @@ test("quality and release scripts execute the release checks", () => {
     assert.match(manifest.scripts?.["prepublishOnly"] ?? "", /check/);
     assert.match(manifest.scripts?.["test:tokens"] ?? "", /tests\/package-release\.test\.ts/);
     assert.match(manifest.scripts?.["test:tokens"] ?? "", /tests\/package-ssr\.test\.tsx/);
+    assert.match(manifest.scripts?.["test:tokens"] ?? "", /tests\/package-boundaries\.test\.ts/);
+    assert.match(manifest.scripts?.["test:tokens"] ?? "", /tests\/rtl-controls\.test\.tsx/);
 });
 
 test("build generates the public stylesheet referenced by package exports", () => {
     const generator = read("src/Theme/generator.ts");
-    assert.match(generator, /styles\.css/);
-    assert.ok(generator.includes('@import "./dist/Theme/css/index.css";'));
+    const colorGenerator = read("src/Theme/color/generator.ts");
+    const paths = read("src/Theme/css/paths.ts");
+
+    assert.match(paths, /src\/Theme\/css/);
+    assert.match(generator, /generatedThemePath\("theme\.css"\)/);
+    assert.match(colorGenerator, /generatedThemePath\("colors\.css"\)/);
+    assert.doesNotMatch(generator, /dist\/theme\//);
+    assert.doesNotMatch(colorGenerator, /dist\/theme\//);
+    assert.doesNotMatch(generator, /styles\.css/);
 
     const stylesheetIndex = read("src/Theme/css/index.css");
     for (const importedFile of [
-        "../../theme/color/colors.css",
-        "../../theme/theme.css",
+        "./colors.css",
+        "./theme.css",
         "./light.css",
         "./dark.css",
         "./base.css",
@@ -69,6 +88,7 @@ test("build generates the public stylesheet referenced by package exports", () =
             `missing stylesheet import ${importedFile}`,
         );
     }
+    assert.equal(read("styles.css"), '@import "./dist/Theme/css/index.css";\n');
     assert.ok(existsSync("src/Theme/css/index.css"));
     assert.ok(existsSync("src/Theme/css/base.css"));
     assert.ok(existsSync("src/Theme/css/light.css"));

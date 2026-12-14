@@ -3,7 +3,7 @@ import type { ColorRole } from "../color/roles";
 
 export type ElevationLevel = "level0" | "level1" | "level2" | "level3" | "level4" | "level5";
 
-const shadowColor = "var(--md-sys-color-shadow, #000000)";
+const shadowColor = "var(--md-sys-color-shadow)";
 const ambientShadow = `color-mix(in srgb, ${shadowColor} 15%, transparent)`;
 const keyShadow = `color-mix(in srgb, ${shadowColor} 30%, transparent)`;
 

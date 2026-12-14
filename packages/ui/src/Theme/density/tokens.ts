@@ -3,8 +3,8 @@
  *
  * Material 3 defines component density as an implementation concern rather
  * than one universal global spacing scale. These presets provide a shared
- * starting point for YAKAD components; individual components may opt into
- * the scale in their component tokens.
+ * starting point for YAKAD components. List item height and padding read
+ * the preset and the 4px unit; other components opt in through their own tokens.
  */
 export const densityTokens = {
     unit: 4,

@@ -7,7 +7,21 @@ import {
     type KeyboardEvent,
     type ReactNode,
 } from "react";
+import { cva } from "class-variance-authority";
 import styles from "../ActionControls.module.css";
+
+const toolbarVariants = cva(styles.toolbar, {
+    variants: {
+        variant: {
+            standard: null,
+            floating: styles.floating,
+            docked: styles.docked,
+        },
+    },
+    defaultVariants: {
+        variant: "standard",
+    },
+});
 
 export type ToolbarOrientation = "horizontal" | "vertical";
 export type ToolbarVariant = "standard" | "floating" | "docked";
@@ -73,9 +87,8 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
                 aria-orientation={orientation}
                 data-slot="toolbar"
                 data-orientation={orientation}
-                data-variant={variant}
                 onKeyDown={handleKeyDown}
-                className={[styles.toolbar, className].filter(Boolean).join(" ")}
+                className={toolbarVariants({ variant, className })}
             >
                 {children}
             </div>
@@ -97,6 +110,7 @@ const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(
                 ref={ref}
                 type={type}
                 data-toolbar-item=""
+                data-yakad-state=""
                 data-icon-only={iconOnly ? "true" : "false"}
                 className={[styles.toolbarButton, className].filter(Boolean).join(" ")}
             />

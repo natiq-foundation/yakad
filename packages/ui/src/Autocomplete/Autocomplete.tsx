@@ -165,6 +165,7 @@ const Autocomplete = ({
             <input
                 id={controlId}
                 ref={inputRef}
+                data-yakad-state=""
                 className={styles.autocompleteInput}
                 role="combobox"
                 aria-autocomplete="list"
@@ -200,6 +201,7 @@ const Autocomplete = ({
                                 aria-selected={option.value === selectedValue}
                                 disabled={option.disabled}
                                 data-active={index === activeIndex ? "true" : "false"}
+                                data-yakad-state=""
                                 className={styles.autocompleteOption}
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => chooseOption(option)}

@@ -1,0 +1,12 @@
+.root {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+    background: var(--md-sys-color-surface-container, transparent);
+}
+
+.rounded { border-radius: var(--md-sys-shape-corner-medium, 12px); }
+.circular { border-radius: var(--md-sys-shape-corner-full, 999px); }
+.square { border-radius: 0; }
+.contain { object-fit: contain; }

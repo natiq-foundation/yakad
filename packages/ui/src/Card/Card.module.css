@@ -11,7 +11,8 @@
     transition:
         box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
         background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
-        border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+        border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+        border-radius var(--yakad-motion-spring-spatial-duration) var(--yakad-motion-spring-spatial-easing);
 }
 
 .root::before,
@@ -60,7 +61,7 @@
     min-width: 0;
     margin: 0;
     color: inherit;
-    font-family: var(--md-sys-typescale-title-medium-font);
+    font-family: var(--md-sys-typescale-title-medium-family);
     font-size: var(--md-sys-typescale-title-medium-size);
     font-weight: var(--md-sys-typescale-title-medium-weight);
     line-height: var(--md-sys-typescale-title-medium-line-height);
@@ -70,7 +71,7 @@
 .description {
     margin: 0;
     color: var(--md-sys-color-on-surface-variant);
-    font-family: var(--md-sys-typescale-body-medium-font);
+    font-family: var(--md-sys-typescale-body-medium-family);
     font-size: var(--md-sys-typescale-body-medium-size);
     font-weight: var(--md-sys-typescale-body-medium-weight);
     line-height: var(--md-sys-typescale-body-medium-line-height);
@@ -90,25 +91,25 @@
     margin-block-start: var(--yakad-spacing-medium, 0.75rem);
 }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .content {
         padding: var(--yakad-card-content-padding-medium, var(--yakad-card-content-padding-compact, var(--yakad-card-content-padding, var(--yakad-spacing-large, 1rem))));
     }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .content {
         padding: var(--yakad-card-content-padding-expanded, var(--yakad-card-content-padding-medium, var(--yakad-card-content-padding, var(--yakad-spacing-large, 1rem))));
     }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .content {
         padding: var(--yakad-card-content-padding-large, var(--yakad-card-content-padding-expanded, var(--yakad-card-content-padding, var(--yakad-spacing-large, 1rem))));
     }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .content {
         padding: var(--yakad-card-content-padding-extra-large, var(--yakad-card-content-padding-large, var(--yakad-card-content-padding, var(--yakad-spacing-large, 1rem))));
     }
@@ -146,7 +147,6 @@
     --card-disabled-content-opacity: var(--md-comp-elevated-card-disabled-content-opacity);
 
     --card-shadow-color: var(--md-comp-elevated-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-elevated-card-container-surface-tint-layer-color);
 }
 
 .filled {
@@ -184,7 +184,6 @@
     --card-icon-size: var(--md-comp-filled-card-icon-size);
 
     --card-shadow-color: var(--md-comp-filled-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-filled-card-container-surface-tint-layer-color);
 }
 
 .outlined {
@@ -226,7 +225,6 @@
     --card-dragged-outline-color: var(--md-comp-outlined-card-dragged-outline-color);
 
     --card-shadow-color: var(--md-comp-outlined-card-container-shadow-color);
-    --card-surface-tint-color: var(--md-comp-outlined-card-container-surface-tint-layer-color);
 
     border: calc(var(--card-outline-width) * 1px) solid var(--card-outline-color);
 }
@@ -234,6 +232,11 @@
 .interactive {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    border-radius: var(--yakad-shape-morph-expressive-container-rest);
+}
+
+.root[data-expanded="true"] {
+    border-radius: var(--yakad-shape-morph-expressive-container-expanded);
 }
 
 .interactive.disabled {
@@ -242,6 +245,7 @@
 
 .interactive:hover:not(.disabled):not(.dragged) {
     box-shadow: var(--card-hover-container-elevation);
+    border-radius: var(--yakad-shape-morph-expressive-container-hover);
 }
 
 .interactive:hover:not(.disabled):not(.dragged)::after {
@@ -251,6 +255,7 @@
 
 .interactive:active:not(.disabled):not(.dragged) {
     box-shadow: var(--card-pressed-container-elevation);
+    border-radius: var(--yakad-shape-morph-expressive-container-selected);
 }
 
 .interactive:active:not(.disabled):not(.dragged)::after {

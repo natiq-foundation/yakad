@@ -141,6 +141,46 @@ test("elevation shadows use the semantic Material shadow role", () => {
     }
 });
 
+test("spring samples drive emphasized easing and shape morph", () => {
+    assert.match(String(variables["--md-sys-motion-easing-emphasized"]), /^linear\(/);
+    assert.notEqual(variables["--md-sys-motion-easing-emphasized"], "cubic-bezier(0.2, 0, 0, 1)");
+    assert.match(String(variables["--yakad-motion-spring-spatial-easing"]), /^linear\(/);
+    assert.match(String(variables["--yakad-motion-spring-spatial-duration"]), /^\d+ms$/);
+    assert.ok(Number.parseInt(String(variables["--yakad-motion-spring-spatial-duration"]), 10) >= 50);
+
+    const card = readFileSync("src/Card/Card.module.css", "utf8");
+    const navigation = readFileSync("src/Navigation/NavigationBar.module.css", "utf8");
+    const actions = readFileSync("src/ActionControls.module.css", "utf8");
+    const button = readFileSync("src/Button/Button.module.css", "utf8");
+    for (const token of [
+        "--yakad-shape-morph-expressive-container-rest",
+        "--yakad-shape-morph-expressive-container-hover",
+        "--yakad-shape-morph-expressive-container-expanded",
+        "--yakad-shape-morph-expressive-container-selected",
+    ]) {
+        assert.ok(card.includes(token), token);
+    }
+    for (const token of [
+        "--yakad-shape-morph-expressive-navigation-rest",
+        "--yakad-shape-morph-expressive-navigation-hover",
+        "--yakad-shape-morph-expressive-navigation-active",
+        "--yakad-shape-morph-expressive-navigation-selected",
+    ]) {
+        assert.ok(navigation.includes(token), token);
+    }
+    for (const token of [
+        "--yakad-shape-morph-expressive-control-rest",
+        "--yakad-shape-morph-expressive-control-hover",
+        "--yakad-shape-morph-expressive-control-pressed",
+        "--yakad-shape-morph-expressive-control-selected",
+        "--yakad-shape-morph-expressive-control-disabled",
+    ]) {
+        assert.ok(actions.includes(token), token);
+    }
+    assert.match(button, /--yakad-motion-spring-spatial-easing/);
+    assert.doesNotMatch(readFileSync("src/FormControls.module.css", "utf8"), /\) ease[,;]/);
+});
+
 test("global and typography styles enable optical sizing for variable fonts", () => {
     const baseCss = readFileSync("src/Theme/css/base.css", "utf8");
     const typographyCss = readFileSync("src/Typography/Typography.module.css", "utf8");

@@ -17,6 +17,7 @@ export interface NavigationRailProps extends Omit<ComponentPropsWithoutRef<"asid
     labelVisibility?: "always" | "selected" | "never";
 }
 
+/** Medium-window destinations. Render this in `NavigationSuite`'s `rail` slot. */
 const NavigationRail = forwardRef<HTMLElement, NavigationRailProps>(
     ({ label, header, footer, children, size = "standard", labelVisibility = "always", className, ...props }, ref) => (
         <aside

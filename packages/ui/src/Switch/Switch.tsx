@@ -22,6 +22,7 @@ const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, SwitchProps>(
                 {...props}
                 ref={ref}
                 data-slot="switch"
+                data-yakad-state=""
                 data-invalid={error ? "true" : undefined}
                 aria-invalid={error || undefined}
                 className={[styles.switchRoot, className].filter(Boolean).join(" ")}

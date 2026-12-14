@@ -76,13 +76,13 @@ The carousel uses native scrolling and CSS scroll snapping. It respects reduced-
 
 ## Adaptive navigation
 
-`NavigationSuite` requires a compact slot and accepts optional medium, expanded, large, and extra-large slots. CSS selects compact below 600px, medium from 600px, expanded from 840px, large from 1200px, and extra-large from 1600px. If a larger slot is omitted, the last supplied layout remains visible. It does not read the viewport during render, so server markup is deterministic.
+`NavigationSuite` is the adaptive navigation API. Import it from `@yakad/ui/client`. `bar`, `rail`, and `drawer` are its slots. The server render mounts the compact slot. After hydration, only the slot for the current window class stays mounted: the bar in the compact window, the rail from the medium window, and the drawer from the expanded window. Optional `large` and `extraLarge` slots override the drawer on those windows. If a larger slot is omitted, the last supplied layout remains mounted. A window smaller than every supplied slot mounts nothing. `compact`, `medium`, and `expanded` remain as aliases of `bar`, `rail`, and `drawer`.
 
 ```tsx
 <NavigationSuite
-  compact={<NavigationBar aria-label="Primary">...</NavigationBar>}
-  medium={<NavigationRail label="Primary" size="compact">...</NavigationRail>}
-  expanded={<NavigationRail label="Primary" size="wide">...</NavigationRail>}
+  bar={<NavigationBar aria-label="Primary">...</NavigationBar>}
+  rail={<NavigationRail label="Primary" size="compact">...</NavigationRail>}
+  drawer={<NavigationRail label="Primary" size="wide">...</NavigationRail>}
 />
 ```
 

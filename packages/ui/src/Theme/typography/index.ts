@@ -4,6 +4,8 @@ export {
     typefaceTokens,
 } from "./tokens";
 
+export { robotoFlexLatinPreloadHref, robotoFlexBrandFamily, robotoFlexPlainFamily } from "./font";
+
 export type {
     TypographyTokens,
     TypographyRole,

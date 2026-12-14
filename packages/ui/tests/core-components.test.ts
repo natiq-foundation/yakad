@@ -1,19 +1,21 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { buttonVariantTokens } from "../src/Theme/component/Button/tokens";
 
 const read = (path: string) => readFileSync(path, "utf8");
 
 const buttonSource = read("src/Button/Button.tsx");
 const buttonCss = read("src/Button/Button.module.css");
 const cardSource = read("src/Card/Card.tsx");
+const cardInteractive = read("src/Card/CardInteractive.tsx");
 const cardCss = read("src/Card/Card.module.css");
 const buttonGroupSource = read("src/ButtonGroup/ButtonGroup.tsx");
 const buttonGroupCss = read("src/ButtonGroup/ButtonGroup.module.css");
-const packageIndex = read("src/index.ts");
+const packageIndex = read("src/client.ts");
 
  test("Button exposes the five Material variants, five sizes, and icon-only composition", () => {
-    for (const value of ["filled", "tonal", "elevated", "outlined", "text"]) {
+    for (const value of ["filled", "filledTonal", "tonal", "elevated", "outlined", "text"]) {
         assert.ok(buttonSource.includes(`${value}: styles.`));
     }
     for (const value of ["extraSmall", "small", "medium", "large", "extraLarge"]) {
@@ -22,6 +24,24 @@ const packageIndex = read("src/index.ts");
     assert.match(buttonSource, /const IconButton = forwardRef/);
     assert.match(buttonSource, /"aria-label": string/);
     assert.match(buttonCss, /\.iconOnly\s*\{/);
+});
+
+test("Button color roles, disabled opacity, and elevation follow the Material spec", () => {
+    for (const variant of ["filled", "filledTonal", "elevated"] as const) {
+        assert.equal(buttonVariantTokens[variant].disabledContainerOpacity, 0.12);
+        assert.equal(buttonVariantTokens[variant].disabledContentColor, "var(--md-sys-color-on-surface)");
+    }
+    assert.equal(buttonVariantTokens.filled.elevation.hover, "level0");
+    assert.equal(buttonVariantTokens.filledTonal.elevation.hover, "level0");
+    assert.equal(buttonVariantTokens.elevated.elevation.hover, "level2");
+    assert.equal(buttonVariantTokens.outlined.contentColor, "var(--md-sys-color-primary)");
+    assert.equal(buttonVariantTokens.outlined.outlineColor, "var(--md-sys-color-outline)");
+    assert.equal(buttonVariantTokens.outlined.disabledOutlineColor, "var(--md-sys-color-on-surface)");
+    assert.equal(buttonVariantTokens.outlined.disabledOutlineOpacity, 0.12);
+    assert.equal(buttonVariantTokens.text.contentColor, "var(--md-sys-color-primary)");
+    assert.equal(buttonVariantTokens.text.disabledContentColor, "var(--md-sys-color-on-surface)");
+    assert.match(buttonCss, /--yakad-motion-spring-spatial-duration/);
+    assert.match(buttonCss, /--yakad-motion-spring-spatial-easing/);
 });
 
 test("Button styles include hover, focus, pressed, disabled, and reduced-motion states", () => {
@@ -38,16 +58,19 @@ test("Button styles include hover, focus, pressed, disabled, and reduced-motion 
 test("Card supports responsive content padding and keyboard interaction", () => {
     assert.match(cardSource, /padding\?: ResponsiveValue<LayoutSpacingValue>/);
     assert.match(cardSource, /createResponsiveStyleVariables/);
-    assert.match(cardSource, /event\.currentTarget\.click\(\)/);
+    assert.doesNotMatch(cardSource, /^\s*["']use client["']/);
+    assert.match(cardInteractive, /^"use client";/);
+    assert.match(cardInteractive, /event\.currentTarget\.click\(\)/);
     assert.match(cardSource, /role=\{role \?\? \(interactive \? "button"/);
     assert.match(cardCss, /--yakad-card-content-padding-compact/);
-    assert.match(cardCss, /@media \(min-width: 1600px\)/);
+    assert.match(cardCss, /@container yakad-window style\(--yakad-window-extra-large: 1\)/);
 });
 
 test("Card exposes composable header, title, description, content, and actions", () => {
     for (const component of ["CardHeader", "CardTitle", "CardDescription", "CardContent", "CardActions"]) {
         assert.match(cardSource, new RegExp(`const ${component} = forwardRef`));
-        assert.ok(packageIndex.includes('export * from "./Card/Card";'));
+        assert.ok(packageIndex.includes('export { Card } from "./Card/CardInteractive";'));
+        assert.ok(packageIndex.includes(component));
     }
     assert.match(cardCss, /\.header\s*\{/);
     assert.match(cardCss, /\.title\s*\{/);

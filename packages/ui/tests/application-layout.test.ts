@@ -75,8 +75,9 @@ test("PageShell supports navigation at logical start and end", () => {
 test("application layout exports are available from the package root", () => {
     const layout = source("src/Layout/index.ts");
     const root = source("src/index.ts");
-    for (const component of ["NavigationRail", "NavigationDrawer", "PageShell"]) {
-        assert.ok(layout.includes(`./${component}`), `missing ${component} export`);
-    }
+    const client = source("src/client.ts");
+    assert.ok(layout.includes("./PageShell"), "missing PageShell export");
+    assert.ok(client.includes("./Layout/NavigationRail"), "missing NavigationRail client export");
+    assert.ok(client.includes("./Layout/NavigationDrawer"), "missing NavigationDrawer client export");
     assert.match(root, /export \* from "\.\/Layout"/);
 });

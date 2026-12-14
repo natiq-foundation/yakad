@@ -42,7 +42,7 @@ Cards support `elevated`, `filled`, and `outlined` variants. Content padding def
 </Card>
 ```
 
-Set `interactive` only when the card itself represents one action. Interactive cards receive button semantics and keyboard activation; avoid placing other interactive controls inside them. Use a regular non-interactive Card when its content contains links, buttons, inputs, or other controls.
+Set `interactive` only when the card itself represents one action. Import that card from `@yakad/ui/client` so it receives button semantics and keyboard activation. The static card from `@yakad/ui` does not install keyboard handlers. Avoid placing other interactive controls inside an interactive card. Use a regular non-interactive Card when its content contains links, buttons, inputs, or other controls.
 
 ## ButtonGroup
 

@@ -23,6 +23,7 @@ const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
                 {...props}
                 ref={ref}
                 data-slot="textarea"
+                data-yakad-state=""
                 data-invalid={invalid ? "true" : undefined}
                 aria-invalid={invalid || undefined}
                 className={[

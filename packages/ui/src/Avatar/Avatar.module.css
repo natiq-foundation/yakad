@@ -37,7 +37,7 @@
     height: 100%;
     padding: 0.125rem;
     color: inherit;
-    font-family: var(--md-sys-typescale-label-large-font);
+    font-family: var(--md-sys-typescale-label-large-family);
     font-size: var(--md-sys-typescale-label-large-size);
     font-weight: var(--md-sys-typescale-label-large-weight);
     line-height: var(--md-sys-typescale-label-large-line-height);

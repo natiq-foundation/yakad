@@ -6,7 +6,25 @@ import {
     type InputHTMLAttributes,
     type ReactNode,
 } from "react";
+import { cva } from "class-variance-authority";
 import styles from "../FormControls.module.css";
+
+const searchBarVariants = cva(styles.searchBar, {
+    variants: {
+        size: {
+            small: styles.small,
+            medium: null,
+        },
+        variant: {
+            docked: null,
+            fullScreen: styles.fullScreen,
+        },
+    },
+    defaultVariants: {
+        size: "medium",
+        variant: "docked",
+    },
+});
 
 export type SearchBarSize = "small" | "medium";
 export type SearchBarVariant = "docked" | "fullScreen";
@@ -67,10 +85,9 @@ const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
 
         return (
             <div
-                className={[styles.searchBar, className].filter(Boolean).join(" ")}
+                className={searchBarVariants({ size, variant, className })}
                 data-slot="search-bar"
-                data-size={size}
-                data-variant={variant}
+                data-yakad-state="group"
                 data-invalid={isInvalid ? "true" : undefined}
             >
                 <span className={styles.searchIcon} aria-hidden="true">
@@ -94,7 +111,7 @@ const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
                     className={styles.searchInput}
                 />
                 {clearable && hasValue && !disabled && (
-                    <button type="button" className={styles.searchAction} aria-label={clearLabel} onClick={handleClear}>
+                    <button type="button" data-yakad-state="" className={styles.searchAction} aria-label={clearLabel} onClick={handleClear}>
                         <span aria-hidden="true">×</span>
                     </button>
                 )}

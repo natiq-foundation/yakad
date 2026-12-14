@@ -55,7 +55,6 @@ const Divider = forwardRef<HTMLDivElement, DividerProps>(
                 ref={ref}
                 data-slot={dataSlot}
                 data-orientation={orientation}
-                data-variant={variant}
                 role={decorative ? "presentation" : "separator"}
                 aria-orientation={decorative ? undefined : orientation}
                 aria-hidden={decorative ? true : undefined}

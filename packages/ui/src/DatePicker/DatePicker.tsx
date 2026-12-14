@@ -208,6 +208,7 @@ const DatePicker = ({
                         aria-labelledby={ariaLabelledBy}
                         data-invalid={invalid ? "true" : undefined}
                         data-slot="date-picker-trigger"
+                        data-yakad-state=""
                         className={styles.dateTrigger}
                     >
                         <span>{currentDate ? formatDate(currentDate) : placeholder}</span>
@@ -226,8 +227,8 @@ const DatePicker = ({
                         <div className={styles.dateHeader}>
                             <span className={styles.dateMonth} aria-live="polite">{monthTitle}</span>
                             <span>
-                                <button type="button" className={styles.dateNav} aria-label={previousMonthLabel} onClick={() => setVisibleMonth((month) => shiftCalendarMonth(month, -1))}>‹</button>
-                                <button type="button" className={styles.dateNav} aria-label={nextMonthLabel} onClick={() => setVisibleMonth((month) => shiftCalendarMonth(month, 1))}>›</button>
+                                <button type="button" data-yakad-state="" className={styles.dateNav} aria-label={previousMonthLabel} onClick={() => setVisibleMonth((month) => shiftCalendarMonth(month, -1))}>‹</button>
+                                <button type="button" data-yakad-state="" className={styles.dateNav} aria-label={nextMonthLabel} onClick={() => setVisibleMonth((month) => shiftCalendarMonth(month, 1))}>›</button>
                             </span>
                         </div>
                         <div ref={calendarRef} className={styles.dateGrid} role="grid" aria-label={monthTitle}>
@@ -246,6 +247,7 @@ const DatePicker = ({
                                             <div key={iso} role="gridcell" aria-selected={isSelected} className={styles.dateCell}>
                                                 <button
                                                     type="button"
+                                                    data-yakad-state=""
                                                     className={styles.dateDay}
                                                     data-selected={isSelected ? "true" : "false"}
                                                     data-date={iso}
@@ -267,8 +269,8 @@ const DatePicker = ({
                             ))}
                         </div>
                         <div className={styles.dateFooter}>
-                            <button type="button" className={styles.dateTextButton} onClick={() => commitDate(todayDate)} disabled={isDateDisabled(todayDate)}>{todayLabel}</button>
-                            <button type="button" className={styles.dateTextButton} onClick={() => commitDate(undefined)} disabled={!currentValue}>{clearLabel}</button>
+                            <button type="button" data-yakad-state="" className={styles.dateTextButton} onClick={() => commitDate(todayDate)} disabled={isDateDisabled(todayDate)}>{todayLabel}</button>
+                            <button type="button" data-yakad-state="" className={styles.dateTextButton} onClick={() => commitDate(undefined)} disabled={!currentValue}>{clearLabel}</button>
                         </div>
                     </PopoverPrimitive.Content>
                 </PopoverPrimitive.Portal>

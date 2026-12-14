@@ -1,7 +1,4 @@
-"use client";
-
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import type { FlexAlign, FlexJustify } from "../Flex/Flex";
 import styles from "./Footer.module.css";
@@ -22,13 +19,21 @@ export interface FooterProps extends React.ComponentPropsWithoutRef<"footer"> {
     paddingBlock?: ResponsiveValue<LayoutSpacingValue>;
     wrap?: boolean;
     position?: FooterPosition;
+    /**
+     * `hide-on-scroll` is applied by the client Footer from `@yakad/ui/client`.
+     * The server Footer stays visible.
+     */
     scrollBehavior?: FooterScrollBehavior;
     blur?: boolean;
     contentMaxWidth?: ResponsiveValue<NonNullable<React.CSSProperties["maxWidth"]>>;
 }
 
-export const Footer = React.forwardRef<HTMLElement, FooterProps>(
-    function Footer(
+interface FooterContentProps extends FooterProps {
+    hidden: boolean;
+}
+
+export const FooterContent = React.forwardRef<HTMLElement, FooterContentProps>(
+    function FooterContent(
         {
             align = "center",
             justify = "between",
@@ -40,6 +45,7 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
             scrollBehavior = "none",
             blur = false,
             contentMaxWidth,
+            hidden,
             className,
             style,
             children,
@@ -47,35 +53,6 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
         },
         ref,
     ) {
-        const [hidden, setHidden] = useState(false);
-        const lastScrollY = useRef(0);
-
-        useEffect(() => {
-            if (scrollBehavior === "none") {
-                setHidden(false);
-                return;
-            }
-
-            const handleScroll = () => {
-                const currentScrollY = Math.max(0, window.scrollY);
-                const previousScrollY = lastScrollY.current;
-
-                if (currentScrollY > previousScrollY && currentScrollY > 64) {
-                    setHidden(true);
-                } else if (currentScrollY < previousScrollY || currentScrollY <= 64) {
-                    setHidden(false);
-                }
-
-                lastScrollY.current = currentScrollY;
-            };
-
-            lastScrollY.current = Math.max(0, window.scrollY);
-            handleScroll();
-            window.addEventListener("scroll", handleScroll, { passive: true });
-
-            return () => window.removeEventListener("scroll", handleScroll);
-        }, [scrollBehavior]);
-
         const {
             paddingInline: stylePaddingInline,
             paddingBlock: stylePaddingBlock,
@@ -105,6 +82,7 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
                 ref={ref}
                 className={classNames(styles.footer, className)}
                 data-position={position}
+                data-scroll-behavior={scrollBehavior}
                 data-blur={blur}
                 data-hidden={hidden}
                 data-align={align}
@@ -117,6 +95,15 @@ export const Footer = React.forwardRef<HTMLElement, FooterProps>(
                 </div>
             </footer>
         );
+    },
+);
+
+FooterContent.displayName = "FooterContent";
+
+/** Static footer. Import the client Footer to hide it while scrolling down. */
+export const Footer = React.forwardRef<HTMLElement, FooterProps>(
+    function Footer(props, ref) {
+        return <FooterContent {...props} hidden={false} ref={ref} />;
     },
 );
 

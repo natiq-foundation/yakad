@@ -11,7 +11,8 @@ const packageJson = JSON.parse(read("package.json")) as {
     dependencies: Record<string, string>;
     scripts: Record<string, string>;
 };
-const rootExports = read("src/index.ts");
+const serverExports = read("src/index.ts");
+const clientExports = read("src/client.ts");
 const formCss = read("src/FormControls.module.css");
 const componentTokens = read("src/Theme/component/css-tokens.ts");
 const themeGenerator = read("src/Theme/generator.ts");
@@ -33,7 +34,8 @@ test("all Phase 5 form components have public entry points and root exports", ()
     for (const component of components) {
         const source = read(component.file);
         assert.ok(existsSync(component.entry), `${component.name} must have an entry point`);
-        assert.ok(rootExports.includes(`export * from "./${component.name}";`), `${component.name} must be exported`);
+        const surface = component.client ? clientExports : serverExports;
+        assert.ok(surface.includes(`export * from "./${component.name}";`), `${component.name} must be exported`);
         assert.match(source, /FormControls\.module\.css/, `${component.name} must use YAKAD styles`);
         if (component.client) {
             assert.match(source, /^"use client";/, `${component.name} must declare a client boundary`);
@@ -125,7 +127,7 @@ test("TimePicker utilities validate 24-hour values and serialize zero-padded tim
 });
 
 test("form component tokens are connected to the public theme generator", () => {
-    assert.match(componentTokens, /form: formTokens/);
+    assert.match(componentTokens, /form: publishComponentTokens\(formTokens\)/);
     assert.match(themeGenerator, /themeTokens\.component\.form/);
     assert.match(themeGenerator, /"--md-comp-form"/);
     for (const group of ["switch", "slider", "chip", "select", "searchBar", "textArea", "datePicker", "timePicker"]) {

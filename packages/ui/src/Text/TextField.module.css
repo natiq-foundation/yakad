@@ -77,10 +77,15 @@
     pointer-events: none;
     transform: translateY(-50%);
     transform-origin: top left;
+    transform-origin: top inset-inline-start;
     transition:
         top var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
         transform var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
         color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+}
+
+:dir(rtl) .label {
+    transform-origin: top right;
 }
 
 .input:focus+.label,

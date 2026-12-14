@@ -12,7 +12,7 @@
     background: transparent;
     color: var(--md-sys-color-on-surface);
     caret-color: var(--md-sys-color-primary);
-    font-family: var(--md-sys-typescale-body-large-font);
+    font-family: var(--md-sys-typescale-body-large-family);
     font-size: var(--md-sys-typescale-body-large-size);
     font-weight: var(--md-sys-typescale-body-large-weight);
     line-height: var(--md-sys-typescale-body-large-line-height);
@@ -43,9 +43,11 @@
 .filled:hover:not(:disabled) { border-block-end-color: var(--md-sys-color-on-surface); }
 .filled:focus-visible { border-block-end: 2px solid var(--md-sys-color-primary); }
 
+.extraSmall { --yakad-input-height: 2rem; padding-block: 0.375rem; padding-inline: 0.625rem; }
 .small { --yakad-input-height: 2.5rem; padding-block: 0.5rem; padding-inline: 0.75rem; }
-.normal { --yakad-input-height: 3.5rem; }
+.medium { --yakad-input-height: 3.5rem; }
 .large { --yakad-input-height: 4rem; padding-inline: 1.25rem; }
+.extraLarge { --yakad-input-height: 4.5rem; padding-inline: 1.5rem; }
 
 .root[data-invalid="true"] { border-color: var(--md-sys-color-error); caret-color: var(--md-sys-color-error); }
 .root:disabled {

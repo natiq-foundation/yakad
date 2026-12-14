@@ -20,7 +20,7 @@
     flex: 0 0 auto;
 }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .root[data-axis="horizontal"] {
         inline-size: var(--yakad-spacer-size-medium, var(--yakad-spacer-size-compact, var(--yakad-spacer-size, auto)));
     }
@@ -29,7 +29,7 @@
     }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .root[data-axis="horizontal"] {
         inline-size: var(--yakad-spacer-size-expanded, var(--yakad-spacer-size-medium, var(--yakad-spacer-size, auto)));
     }
@@ -38,7 +38,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .root[data-axis="horizontal"] {
         inline-size: var(--yakad-spacer-size-large, var(--yakad-spacer-size-expanded, var(--yakad-spacer-size, auto)));
     }
@@ -47,7 +47,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .root[data-axis="horizontal"] {
         inline-size: var(--yakad-spacer-size-extra-large, var(--yakad-spacer-size-large, var(--yakad-spacer-size, auto)));
     }

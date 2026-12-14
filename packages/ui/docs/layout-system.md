@@ -76,9 +76,6 @@ Spacing aliases resolve through YAKAD spacing tokens. CSS lengths such as `1.5re
 
 ```tsx
 import {
-    AppBar,
-    Button,
-    Card,
     Container,
     PageShell,
     Row,
@@ -86,6 +83,7 @@ import {
     Stack,
     Typography,
 } from "@yakad/ui";
+import { AppBar, Button, Card } from "@yakad/ui/client";
 
 export function Dashboard() {
     return (
@@ -119,4 +117,4 @@ No consumer-authored class or inline style is needed for this composition. `clas
 
 ## Server rendering
 
-Core layout primitives and `PageShell` are Server Component compatible. Components that currently use browser effects or state declare their own client boundary. See [Zero-HTML Architecture](./zero-html-architecture.md) for the boundary contract and the `YakadDocument` Next.js root layout pattern.
+Core layout primitives, static `Footer`, and `PageShell` are Server Component compatible and export from `@yakad/ui`. `AppBar`, hide-on-scroll `Footer`, `NavigationSuite`, and the navigation shells export from `@yakad/ui/client`. See [Zero-HTML Architecture](./zero-html-architecture.md) for the boundary contract and the App Router layout pattern.

@@ -3,10 +3,10 @@ import {
     type Theme,
 } from "./preferences";
 
-import { sourceColor } from "./color/source";
 import { bootstrapColorStateAttribute } from "./color/document";
 import {
     createColorScheme,
+    isBaselineColorTheme,
     resolveColorOptions,
     type ColorThemeOptions,
 } from "./color/scheme";
@@ -30,17 +30,16 @@ export function getThemeInitScript({
     seedColor,
     colorScheme,
     contrastLevel,
+    platform,
 }: ThemeInitScriptOptions = {}): string {
     const resolvedColors = resolveColorOptions({
         seedColor,
         colorScheme,
         contrastLevel,
+        platform,
     });
 
-    const hasCustomColors =
-        resolvedColors.seedColor !== sourceColor.toLowerCase() ||
-        resolvedColors.colorScheme !== "expressive" ||
-        resolvedColors.contrastLevel !== 0;
+    const hasCustomColors = !isBaselineColorTheme(resolvedColors);
 
     const colors = hasCustomColors
         ? {

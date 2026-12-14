@@ -1,6 +1,6 @@
 {
   "name": "@yakad/ui",
-  "version": "2.0.19",
+  "version": "2.1.2",
   "private": false,
   "author": "Natiq",
   "description": "UI components for NextJS/React",
@@ -35,11 +35,12 @@
     "generate:theme": "tsx src/Theme/generator.ts",
     "copy-files:css": "copyfiles -u 1 \"src/**/*.css\" \"src/*.css\" dist/",
     "copy-files:svg": "copyfiles -u 1 src/*.svg src/**/*.svg dist/",
-    "build": "npm run clean && tsc && npm run generate:color && npm run generate:theme && npm run copy-files:css && npm run copy-files:svg",
+    "copy-files:font": "copyfiles -u 1 \"src/Theme/fonts/**/*\" dist/",
+    "build": "npm run clean && tsc && npm run generate:color && npm run generate:theme && npm run copy-files:css && npm run copy-files:svg && npm run copy-files:font",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src/**/*.{ts,tsx}",
     "test": "npm run test:tokens",
-    "test:tokens": "tsx --test tests/theme-tokens.test.ts tests/theme-preferences.test.ts tests/theme-color-contract.test.ts tests/theme-ssr.test.tsx tests/theme-foundations.test.ts tests/theme-expressive-foundations.test.ts tests/base-styles.test.ts tests/layout-system.test.ts tests/application-layout.test.ts tests/core-components.test.ts tests/theme-bootstrap.test.ts tests/typography.test.ts tests/zero-html-api.test.ts tests/component-refactoring.test.ts tests/overlay-system.test.ts tests/form-system.test.ts tests/actions-navigation.test.ts tests/feedback-system.test.ts tests/data-display.test.ts tests/package-release.test.ts tests/package-ssr.test.tsx",
+    "test:tokens": "tsx --test tests/theme-tokens.test.ts tests/theme-preferences.test.ts tests/theme-color-contract.test.ts tests/theme-ssr.test.tsx tests/theme-foundations.test.ts tests/theme-expressive-foundations.test.ts tests/base-styles.test.ts tests/layout-system.test.ts tests/application-layout.test.ts tests/core-components.test.ts tests/theme-bootstrap.test.ts tests/typography.test.ts tests/zero-html-api.test.ts tests/component-refactoring.test.ts tests/overlay-system.test.ts tests/form-system.test.ts tests/actions-navigation.test.ts tests/feedback-system.test.ts tests/data-display.test.ts tests/package-release.test.ts tests/package-ssr.test.tsx tests/package-boundaries.test.ts tests/rtl-controls.test.tsx tests/public-surface.test.ts",
     "prepublishOnly": "npm run check && npm run pack:check",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "test:release": "tsx --test tests/package-release.test.ts tests/package-ssr.test.tsx",
@@ -82,6 +83,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
     },
     "./styles.css": "./styles.css",
     "./package.json": "./package.json",

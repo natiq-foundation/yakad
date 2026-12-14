@@ -23,18 +23,18 @@
     border: 0;
 }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .root { aspect-ratio: var(--yakad-aspect-ratio-medium, var(--yakad-aspect-ratio-compact, var(--yakad-aspect-ratio, 16 / 9))); }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .root { aspect-ratio: var(--yakad-aspect-ratio-expanded, var(--yakad-aspect-ratio-medium, var(--yakad-aspect-ratio, 16 / 9))); }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .root { aspect-ratio: var(--yakad-aspect-ratio-large, var(--yakad-aspect-ratio-expanded, var(--yakad-aspect-ratio, 16 / 9))); }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .root { aspect-ratio: var(--yakad-aspect-ratio-extra-large, var(--yakad-aspect-ratio-large, var(--yakad-aspect-ratio, 16 / 9))); }
 }

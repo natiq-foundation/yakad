@@ -2,36 +2,103 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--md-comp-feedback-loading-indicator-size, 3rem);
-    block-size: var(--md-comp-feedback-loading-indicator-size, 3rem);
+    overflow: hidden;
+    inline-size: var(--md-comp-feedback-loading-indicator-size, 48px);
+    block-size: var(--md-comp-feedback-loading-indicator-size, 48px);
     color: var(--md-comp-feedback-loading-indicator-color, var(--md-sys-color-primary));
 }
-.root[data-size="small"] { inline-size: 1.5rem; block-size: 1.5rem; }
-.root[data-size="large"] { inline-size: 4rem; block-size: 4rem; }
-.spinner { inline-size: 100%; block-size: 100%; animation: yakad-spinner 1.4s linear infinite; }
-.spinner circle {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: var(--md-comp-feedback-loading-indicator-stroke, 4px);
-    stroke-linecap: round;
-    stroke-dasharray: 76 100;
-    transform-origin: center;
-    animation: yakad-spinner-dash 1.4s ease-in-out infinite;
+
+.root.extraSmall {
+    inline-size: 16px;
+    block-size: 16px;
 }
-.dots { display: flex; align-items: center; gap: 0.25rem; }
-.dots span {
-    inline-size: 0.35em;
-    block-size: 0.35em;
-    border-radius: 50%;
+
+.root.small {
+    inline-size: 24px;
+    block-size: 24px;
+}
+
+.root.medium {
+    inline-size: var(--md-comp-feedback-loading-indicator-size, 48px);
+    block-size: var(--md-comp-feedback-loading-indicator-size, 48px);
+}
+
+.root.large {
+    inline-size: 64px;
+    block-size: 64px;
+}
+
+.root.extraLarge {
+    inline-size: 96px;
+    block-size: 96px;
+}
+
+.root.contained {
+    border-radius: var(--md-sys-shape-corner-full);
+    background: var(--md-comp-feedback-loading-indicator-container-color, var(--md-sys-color-primary-container));
+}
+
+.shape {
+    /* 70% keeps the spinning square inside the box (70% × √2 < 100%). */
+    inline-size: 70%;
+    block-size: 70%;
     background: currentColor;
-    animation: yakad-dot 900ms ease-in-out infinite alternate;
+    transform-origin: center;
+    animation:
+        yakad-loading-morph 2.8s linear infinite,
+        yakad-loading-spin 2.8s linear infinite;
 }
-.dots span:nth-child(2) { animation-delay: 150ms; }
-.dots span:nth-child(3) { animation-delay: 300ms; }
-@keyframes yakad-spinner { to { transform: rotate(360deg); } }
-@keyframes yakad-spinner-dash { 0% { stroke-dasharray: 1 100; stroke-dashoffset: 0; } 50% { stroke-dasharray: 76 100; stroke-dashoffset: -20; } 100% { stroke-dasharray: 1 100; stroke-dashoffset: -100; } }
-@keyframes yakad-dot { to { transform: translateY(-0.3em); opacity: 0.45; } }
+
+.root.contained .shape {
+    inline-size: 46%;
+    block-size: 46%;
+}
+
+@keyframes yakad-loading-spin {
+    to {
+        transform: rotate(1turn);
+    }
+}
+
+/* Every stop uses the same 8-value form so the radii interpolate instead of snapping. */
+@keyframes yakad-loading-morph {
+    0%,
+    100% {
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+
+    20% {
+        border-radius: 38% 62% 70% 30% / 42% 58% 46% 54%;
+    }
+
+    40% {
+        border-radius: 72% 28% 36% 64% / 28% 28% 72% 72%;
+    }
+
+    60% {
+        border-radius: 30% 70% 64% 36% / 68% 36% 64% 32%;
+    }
+
+    80% {
+        border-radius: 58% 42% 28% 72% / 36% 70% 30% 64%;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .spinner, .spinner circle, .dots span { animation-duration: 3s; }
+    .shape {
+        animation: none;
+        border-radius: 50%;
+        transform: none;
+    }
 }
-@media (forced-colors: active) { .root { color: Highlight; } }
+
+@media (forced-colors: active) {
+    .root {
+        color: Highlight;
+    }
+
+    .root.contained {
+        background: Canvas;
+        border: 1px solid Highlight;
+    }
+}

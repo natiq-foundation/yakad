@@ -1,0 +1,9 @@
+.root {
+    display: grid;
+    gap: var(--yakad-spacing-medium, 1rem);
+    margin: 0;
+    min-inline-size: 0;
+}
+
+.small { gap: var(--yakad-spacing-small, 0.5rem); }
+.large { gap: var(--yakad-spacing-large, 1.5rem); }

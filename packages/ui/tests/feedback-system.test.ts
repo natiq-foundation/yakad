@@ -5,7 +5,8 @@ import { feedbackTokens } from "../src/Theme/component/Feedback/tokens";
 import { flattenTokens } from "../src/Theme/utils/css";
 
 const read = (path: string) => readFileSync(path, "utf8");
-const rootExports = read("src/index.ts");
+const serverExports = read("src/index.ts");
+const clientExports = read("src/client.ts");
 const packageJson = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
 const snackbar = read("src/Snackbar/Snackbar.tsx");
 const snackbarCss = read("src/Snackbar/Snackbar.module.css");
@@ -24,16 +25,24 @@ test("feedback components expose package entry points and root exports", () => {
         ["LoadingIndicator", "src/LoadingIndicator/index.ts"],
     ]) {
         assert.ok(existsSync(entry), `${name} entry point must exist`);
-        assert.ok(rootExports.includes(`export * from "./${name}";`), `${name} must be exported`);
+        const surface = name === "Snackbar" ? clientExports : serverExports;
+        assert.ok(surface.includes(`export * from "./${name}";`), `${name} must be exported`);
     }
 });
 
 test("Snackbar provider is client-bound and exposes queue, dismiss, and action behavior", () => {
     assert.match(snackbar, /^"use client";/);
+    assert.match(snackbar, /useId\(/);
+    assert.match(snackbar, /useRef\(0\)/);
+    assert.doesNotMatch(snackbar, /snackbarSequence/);
     assert.match(snackbar, /enqueueSnackbar/);
     assert.match(snackbar, /dismissSnackbar/);
     assert.match(snackbar, /clearSnackbars/);
-    assert.match(snackbar, /maxVisible/);
+    assert.match(snackbar, /maxVisible = 1/);
+    assert.match(snackbar, /SnackbarGlyph/);
+    assert.doesNotMatch(snackbarCss, /data-variant="success"/);
+    assert.doesNotMatch(snackbarCss, /font-weight:\s*600/);
+    assert.match(snackbarCss, /--md-sys-typescale-label-large-font/);
     assert.match(snackbar, /onAction/);
     assert.match(snackbar, /onMouseEnter/);
     assert.match(snackbarCss, /prefers-reduced-motion/);
@@ -44,8 +53,9 @@ test("Badge supports dot, numeric, max, zero, tone, and overlap states", () => {
     for (const prop of ["max", "dot", "invisible", "showZero", "overlap", "tone"]) {
         assert.match(source, new RegExp(`${prop}`));
     }
-    assert.match(badgeCss, /data-tone/);
-    assert.match(badgeCss, /data-variant="small"/);
+    assert.match(source, /cva\(/);
+    assert.match(badgeCss, /\.small/);
+    assert.match(badgeCss, /\.primary/);
 });
 
 test("progress indicators expose determinate and indeterminate accessible states", () => {
@@ -63,11 +73,15 @@ test("loading indicator has status semantics and reduced-motion support", () => 
     const source = read("src/LoadingIndicator/LoadingIndicator.tsx");
     assert.match(source, /role="status"/);
     assert.match(source, /aria-label/);
+    assert.match(source, /contained/);
+    assert.match(source, /uncontained/);
+    assert.match(loadingCss, /yakad-loading-morph/);
+    assert.doesNotMatch(loadingCss, /yakad-spinner/);
     assert.match(loadingCss, /prefers-reduced-motion/);
 });
 
 test("feedback component tokens are connected to generated theme variables", () => {
-    assert.match(themeCssTokens, /feedback: feedbackCssTokens/);
+    assert.match(themeCssTokens, /feedback: publishComponentTokens\(feedbackCssTokens\)/);
     assert.match(themeGenerator, /themeTokens\.component\.feedback/);
     const variables = flattenTokens(feedbackTokens, "--md-comp-feedback");
     assert.ok(Object.keys(variables).length >= 20);

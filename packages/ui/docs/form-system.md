@@ -20,13 +20,13 @@ consumers do not need to add HTML wrappers, utility classes, or inline styles.
 ## Examples
 
 ```tsx
+import { Input, TextArea } from "@yakad/ui";
 import {
     FormField,
     FormLabel,
     FormControl,
     FormDescription,
     FormMessage,
-    Input,
     Switch,
     Slider,
     Chip,
@@ -38,10 +38,9 @@ import {
     SelectItem,
     SearchBar,
     Autocomplete,
-    TextArea,
     DatePicker,
     TimePicker,
-} from "@yakad/ui";
+} from "@yakad/ui/client";
 
 export function PreferencesForm() {
     return (

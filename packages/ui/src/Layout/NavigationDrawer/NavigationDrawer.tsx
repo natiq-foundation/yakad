@@ -29,6 +29,7 @@ export interface NavigationDrawerProps extends Omit<
     closeOnScrimClick?: boolean;
 }
 
+/** Expanded-window destinations. Render this in `NavigationSuite`'s `drawer` slot. */
 const NavigationDrawer = forwardRef<HTMLDialogElement, NavigationDrawerProps>(
     (
         {

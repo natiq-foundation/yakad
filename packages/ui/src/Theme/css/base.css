@@ -20,8 +20,8 @@
 :where(body) {
     min-block-size: 100vh;
     margin: 0;
-    background-color: var(--md-sys-color-surface, #fff);
-    color: var(--md-sys-color-on-surface, #1d1b20);
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
     font-family: var(--md-ref-typeface-plain, system-ui, sans-serif);
     font-optical-sizing: auto;
     font-kerning: normal;
@@ -63,15 +63,50 @@
     text-underline-offset: 0.15em;
 }
 
-:where(:focus-visible) {
-    outline: 2px solid var(--md-sys-color-primary, currentColor);
-    outline-offset: 2px;
+/* One focus indicator: 3px secondary ring, offset by the focus-indicator token. */
+:where(:focus-visible),
+[data-yakad-state]:focus-visible,
+[data-yakad-state="group"]:focus-within,
+.yakad-focus-ring:focus-within {
+    outline: calc(var(--md-sys-state-focus-indicator-thickness, 3) * 1px) solid var(--md-sys-color-secondary, currentColor);
+    outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset, 2) * 1px);
 }
 
-/* Reusable focus treatment for composite controls and custom primitives. */
-.yakad-focus-ring:focus-within {
-    outline: 2px solid var(--md-sys-color-primary, currentColor);
-    outline-offset: 2px;
+/* One state layer for interactive controls. Sits above the container fill and below the content. */
+[data-yakad-state] {
+    isolation: isolate;
+}
+
+[data-yakad-state]::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--yakad-state-layer-color, currentColor);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-short3, 150ms) var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+[data-yakad-state]:hover:not(:disabled):not([aria-disabled="true"])::before,
+[data-yakad-state][data-highlighted]::before,
+[data-yakad-state][data-active="true"]::before {
+    opacity: var(--md-sys-state-hover-state-layer-opacity, 0.08);
+}
+
+[data-yakad-state]:focus-visible::before {
+    opacity: var(--md-sys-state-focus-state-layer-opacity, 0.1);
+}
+
+[data-yakad-state]:active:not(:disabled):not([aria-disabled="true"])::before {
+    opacity: var(--md-sys-state-pressed-state-layer-opacity, 0.1);
+}
+
+[data-yakad-state]:disabled::before,
+[data-yakad-state][aria-disabled="true"]::before,
+[data-yakad-state][data-disabled]::before {
+    opacity: 0;
 }
 
 .yakad-focus-ring:focus:not(:focus-visible) {
@@ -108,8 +143,8 @@
 }
 
 .yakad-surface {
-    color: var(--md-sys-color-on-surface, #1d1b20);
-    background: var(--md-sys-color-surface, #fff);
+    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface);
     border-radius: var(--md-sys-shape-corner-medium, 0.75rem);
 }
 
@@ -124,8 +159,10 @@
 
 @media (forced-colors: active) {
     .yakad-focus-ring:focus-within,
-    :where(:focus-visible) {
-        outline: 2px solid Highlight;
-        outline-offset: 2px;
+    :where(:focus-visible),
+    [data-yakad-state]:focus-visible,
+    [data-yakad-state="group"]:focus-within {
+        outline: calc(var(--md-sys-state-focus-indicator-thickness, 3) * 1px) solid Highlight;
+        outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset, 2) * 1px);
     }
 }

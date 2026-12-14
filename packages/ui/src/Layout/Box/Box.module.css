@@ -36,7 +36,7 @@
 .root[data-overflow="auto"] { overflow: auto; }
 .root[data-overflow="scroll"] { overflow: scroll; }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .root {
         padding: var(--yakad-box-padding-medium, var(--yakad-box-padding-compact, var(--yakad-box-padding, 0)));
         padding-inline: var(--yakad-box-padding-inline-medium, var(--yakad-box-padding-inline-compact, var(--yakad-box-padding-inline, var(--yakad-box-padding-medium, var(--yakad-box-padding, 0)))));
@@ -53,7 +53,7 @@
     }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .root {
         padding: var(--yakad-box-padding-expanded, var(--yakad-box-padding-medium, var(--yakad-box-padding, 0)));
         padding-inline: var(--yakad-box-padding-inline-expanded, var(--yakad-box-padding-inline-medium, var(--yakad-box-padding-inline, var(--yakad-box-padding-expanded, var(--yakad-box-padding, 0)))));
@@ -70,7 +70,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .root {
         padding: var(--yakad-box-padding-large, var(--yakad-box-padding-expanded, var(--yakad-box-padding, 0)));
         padding-inline: var(--yakad-box-padding-inline-large, var(--yakad-box-padding-inline-expanded, var(--yakad-box-padding-inline, var(--yakad-box-padding-large, var(--yakad-box-padding, 0)))));
@@ -87,7 +87,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .root {
         padding: var(--yakad-box-padding-extra-large, var(--yakad-box-padding-large, var(--yakad-box-padding, 0)));
         padding-inline: var(--yakad-box-padding-inline-extra-large, var(--yakad-box-padding-inline-large, var(--yakad-box-padding-inline, var(--yakad-box-padding-extra-large, var(--yakad-box-padding, 0)))));

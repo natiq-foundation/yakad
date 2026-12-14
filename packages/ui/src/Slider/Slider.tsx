@@ -92,6 +92,7 @@ const Slider = forwardRef<ElementRef<typeof SliderPrimitive.Root>, SliderProps>(
                     {currentValue.map((_, index) => (
                         <SliderPrimitive.Thumb
                             key={index}
+                            data-yakad-state=""
                             className={styles.sliderThumb}
                             aria-label={accessibleLabel ? (currentValue.length > 1 ? `${accessibleLabel} ${index + 1}` : accessibleLabel) : undefined}
                             aria-labelledby={accessibleLabelledBy}

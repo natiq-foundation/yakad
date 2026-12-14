@@ -1,4 +1,5 @@
 import {
+    motionEasingTokens,
     motionScheme,
     motionSchemeTokens,
     type MotionProperty,
@@ -85,6 +86,11 @@ export function resolveSpringConfig(
     });
 }
 
+interface SpringRun {
+    frames: SpringFrame[];
+    durationMs: number;
+}
+
 /**
  * Simulate a one-dimensional damped spring without browser APIs.
  * The result can be consumed by Web Animations or another animation runtime.
@@ -95,6 +101,15 @@ export function simulateSpring(
     config: SpringConfig,
     options: SpringSimulationOptions = {},
 ): SpringFrame[] {
+    return integrateSpring(from, to, config, options).frames;
+}
+
+function integrateSpring(
+    from: number,
+    to: number,
+    config: SpringConfig,
+    options: SpringSimulationOptions = {},
+): SpringRun {
     if (!Number.isFinite(from) || !Number.isFinite(to)) {
         throw new TypeError("Spring endpoints must be finite numbers");
     }
@@ -112,10 +127,13 @@ export function simulateSpring(
     }
 
     if (from === to) {
-        return [
-            { offset: 0, value: from },
-            { offset: 1, value: to },
-        ];
+        return {
+            frames: [
+                { offset: 0, value: from },
+                { offset: 1, value: to },
+            ],
+            durationMs: 0,
+        };
     }
 
     const substepsPerFrame = 4;
@@ -169,8 +187,63 @@ export function simulateSpring(
     samples.push({ time: elapsed, value: to });
     const duration = elapsed || stepDuration;
 
-    return samples.map((sample, index) => ({
-        offset: index === 0 ? 0 : index === samples.length - 1 ? 1 : sample.time / duration,
-        value: index === samples.length - 1 ? to : sample.value,
-    }));
+    return {
+        frames: samples.map((sample, index) => ({
+            offset: index === 0 ? 0 : index === samples.length - 1 ? 1 : sample.time / duration,
+            value: index === samples.length - 1 ? to : sample.value,
+        })),
+        durationMs: duration * 1000,
+    };
 }
+
+function formatEasingNumber(value: number): string {
+    const rounded = Math.round(value * 10000) / 10000;
+    return Object.is(rounded, -0) ? "0" : String(rounded);
+}
+
+/** Turn normalized spring samples into a CSS `linear()` timing function. */
+export function springLinearEasing(frames: SpringFrame[]): string {
+    const stops: string[] = [];
+    let previousOffset = -1;
+
+    for (const frame of frames) {
+        const offset = Math.min(1, Math.max(0, frame.offset));
+        if (stops.length > 0 && offset <= previousOffset + 0.0001) {
+            stops.pop();
+        }
+        previousOffset = offset;
+        stops.push(`${formatEasingNumber(frame.value)} ${formatEasingNumber(offset * 100)}%`);
+    }
+
+    return `linear(${stops.join(", ")})`;
+}
+
+let springMotionVariables: Record<string, string> | undefined;
+
+/**
+ * Sample the expressive springs once and publish them as CSS timing functions.
+ * Effects drive emphasized easing. Spatial drives press, expand, and container morph.
+ */
+export function createSpringMotionVariables(): Record<string, string> {
+    if (springMotionVariables) {
+        return springMotionVariables;
+    }
+
+    const spatial = integrateSpring(0, 1, resolveSpringConfig("default", "spatial", "expressive"));
+    const effects = integrateSpring(0, 1, resolveSpringConfig("default", "effects", "expressive"));
+    const spatialEasing = springLinearEasing(spatial.frames);
+    const effectsEasing = springLinearEasing(effects.frames);
+
+    motionEasingTokens.emphasized = effectsEasing;
+    springMotionVariables = {
+        "--md-sys-motion-easing-emphasized": effectsEasing,
+        "--yakad-motion-spring-spatial-duration": `${Math.round(spatial.durationMs)}ms`,
+        "--yakad-motion-spring-spatial-easing": spatialEasing,
+        "--yakad-motion-spring-effects-duration": `${Math.round(effects.durationMs)}ms`,
+        "--yakad-motion-spring-effects-easing": effectsEasing,
+    };
+
+    return springMotionVariables;
+}
+
+createSpringMotionVariables();

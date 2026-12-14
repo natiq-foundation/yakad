@@ -16,9 +16,9 @@ All overlay content components create their own Radix portal. Consumers do not n
 ## Dialog
 
 ```tsx
+import { Typography } from "@yakad/ui";
 import {
     Button,
-    Typography,
     Dialog,
     DialogTrigger,
     DialogContent,
@@ -27,7 +27,7 @@ import {
     DialogDescription,
     DialogFooter,
     DialogClose,
-} from "@yakad/ui";
+} from "@yakad/ui/client";
 
 <Dialog>
     <DialogTrigger asChild>

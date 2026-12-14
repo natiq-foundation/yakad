@@ -7,12 +7,18 @@ Phase 7 adds feedback and data-display primitives to `@yakad/ui`.
 ### Snackbar
 
 Place one `SnackbarProvider` near the application root, then call `useSnackbar`
-from descendants. Notifications are queued in insertion order. `maxVisible`
-controls how many entries are shown at once; dismissing an entry reveals the
-next queued entry. Set `duration: 0` for a persistent notification.
+from descendants. Notifications are queued in insertion order. One snackbar is
+visible at a time, which matches the Material snackbar. `maxVisible` can raise
+that limit; dismissing an entry reveals the next queued entry. Set `duration: 0`
+for a persistent notification.
+
+The bar uses inverse surface, inverse on-surface, and inverse primary. `variant`
+does not add success, warning, or error color roles. `error` sets `role="alert"`.
+`success` and `warning` are deprecated: they only show an icon in the content
+color, and the outcome should live in the message instead.
 
 ```tsx
-import { SnackbarProvider, useSnackbar, Button } from "@yakad/ui";
+import { SnackbarProvider, useSnackbar, Button } from "@yakad/ui/client";
 
 function SaveButton() {
     const { enqueueSnackbar } = useSnackbar();
@@ -21,7 +27,6 @@ function SaveButton() {
         <Button
             onClick={() => enqueueSnackbar({
                 message: "Changes saved",
-                variant: "success",
                 action: { label: "Undo", onAction: () => {} },
             })}
         >
@@ -32,7 +37,7 @@ function SaveButton() {
 
 export function App() {
     return (
-        <SnackbarProvider maxVisible={3}>
+        <SnackbarProvider>
             <SaveButton />
         </SnackbarProvider>
     );
@@ -58,8 +63,10 @@ custom accessible name.
 
 `LinearProgress`, `CircularProgress`, and `WavyProgress` accept a `label`.
 Omit `value` for indeterminate progress; provide `value` and optional `max`
-for determinate progress. `LoadingIndicator` is a status indicator and also
-requires no consumer styling.
+for determinate progress. `LoadingIndicator` is the expressive loading
+indicator: a shape that morphs through the corner scale. `variant="uncontained"`
+is the default. `variant="contained"` draws that shape inside a
+primary-container track. It requires no consumer styling.
 
 ## Data display
 

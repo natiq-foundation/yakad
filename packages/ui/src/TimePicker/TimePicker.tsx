@@ -169,6 +169,7 @@ const TimePicker = ({
                         aria-describedby={[ariaDescribedBy, (supportingText || errorText) ? supportingTextId : undefined].filter(Boolean).join(" ") || undefined}
                         aria-labelledby={ariaLabelledBy}
                         data-slot="time-picker-trigger"
+                        data-yakad-state=""
                         className={styles.timeTrigger}
                     >
                         <span>{displayValue ?? placeholder}</span>
@@ -180,11 +181,11 @@ const TimePicker = ({
                         {mode === "dial" ? (
                             <div className={styles.timeDialPicker}>
                                 <div className={styles.timeDialHeader}>
-                                    <button type="button" className={styles.timeDialValue} data-active={view === "hours" ? "true" : "false"} onClick={() => setView("hours")} aria-label={hourLabel}>
+                                    <button type="button" data-yakad-state="" className={styles.timeDialValue} data-active={view === "hours" ? "true" : "false"} onClick={() => setView("hours")} aria-label={hourLabel}>
                                         {format === "12h" ? hours : String(hours).padStart(2, "0")}
                                     </button>
                                     <span aria-hidden="true">:</span>
-                                    <button type="button" className={styles.timeDialValue} data-active={view === "minutes" ? "true" : "false"} onClick={() => setView("minutes")} aria-label={minuteLabel}>
+                                    <button type="button" data-yakad-state="" className={styles.timeDialValue} data-active={view === "minutes" ? "true" : "false"} onClick={() => setView("minutes")} aria-label={minuteLabel}>
                                         {String(minutes).padStart(2, "0")}
                                     </button>
                                     {format === "12h" && (
@@ -211,6 +212,7 @@ const TimePicker = ({
                                             <button
                                                 key={dialValue}
                                                 type="button"
+                                                data-yakad-state=""
                                                 className={styles.timeDialItem}
                                                 data-selected={dialValue === activeDialValue ? "true" : "false"}
                                                 data-inner={inner ? "true" : "false"}

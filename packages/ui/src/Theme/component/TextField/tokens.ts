@@ -1,9 +1,9 @@
 export const textFieldCommonTokens = {
     containerHeight: "56px",
     minWidth: "280px",
-    inputTypography: "var(--md-sys-typescale-body-large-font)",
-    labelTypography: "var(--md-sys-typescale-body-large-font)",
-    supportingTypography: "var(--md-sys-typescale-body-small-font)",
+    inputTypography: "var(--md-sys-typescale-body-large-family)",
+    labelTypography: "var(--md-sys-typescale-body-large-family)",
+    supportingTypography: "var(--md-sys-typescale-body-small-family)",
     leadingIconSize: "24px",
     trailingIconSize: "24px",
 } as const;

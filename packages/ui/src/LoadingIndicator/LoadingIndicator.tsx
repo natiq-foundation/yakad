@@ -1,38 +1,51 @@
 import type { HTMLAttributes } from "react";
+import { cva } from "class-variance-authority";
+import type { ControlSize } from "../variants/scale";
 import styles from "./LoadingIndicator.module.css";
+
+const loadingIndicatorVariants = cva(styles.root, {
+    variants: {
+        size: {
+            extraSmall: styles.extraSmall,
+            small: styles.small,
+            medium: styles.medium,
+            large: styles.large,
+            extraLarge: styles.extraLarge,
+        },
+        variant: {
+            contained: styles.contained,
+            uncontained: null,
+        },
+    },
+    defaultVariants: {
+        size: "medium",
+        variant: "uncontained",
+    },
+});
 
 export interface LoadingIndicatorProps extends HTMLAttributes<HTMLSpanElement> {
     label?: string;
-    size?: "small" | "medium" | "large";
-    variant?: "circular" | "dots";
+    size?: ControlSize;
+    /** Contained draws the morphing shape inside a primary-container track. */
+    variant?: "contained" | "uncontained";
 }
 
 export function LoadingIndicator({
     label = "Loading",
     size = "medium",
-    variant = "circular",
+    variant = "uncontained",
     className,
     ...props
 }: LoadingIndicatorProps) {
     return (
         <span
             {...props}
-            className={[styles.root, className].filter(Boolean).join(" ")}
-            data-size={size}
-            data-variant={variant}
+            className={loadingIndicatorVariants({ size, variant, className })}
             role="status"
             aria-label={label}
             data-slot="loading-indicator"
         >
-            {variant === "dots" ? (
-                <span className={styles.dots} aria-hidden="true">
-                    <span /><span /><span />
-                </span>
-            ) : (
-                <svg className={styles.spinner} viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="16" />
-                </svg>
-            )}
+            <span className={styles.shape} aria-hidden="true" />
         </span>
     );
 }

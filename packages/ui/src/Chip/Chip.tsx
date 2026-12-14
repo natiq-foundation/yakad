@@ -7,7 +7,22 @@ import {
     type HTMLAttributes,
     type ReactNode,
 } from "react";
+import { cva } from "class-variance-authority";
 import styles from "../FormControls.module.css";
+
+const chipVariants = cva(styles.chip, {
+    variants: {
+        variant: {
+            assist: styles.assist,
+            filter: null,
+            input: styles.input,
+            suggestion: styles.suggestion,
+        },
+    },
+    defaultVariants: {
+        variant: "assist",
+    },
+});
 
 export type ChipVariant = "assist" | "filter" | "input" | "suggestion";
 
@@ -63,10 +78,10 @@ const Chip = forwardRef<HTMLButtonElement, ChipProps>(
                 disabled={disabled}
                 aria-pressed={isSelectable ? isSelected : undefined}
                 data-slot="chip"
-                data-variant={variant}
+                data-yakad-state=""
                 data-selected={isSelected ? "true" : "false"}
                 onClick={handleClick}
-                className={[styles.chip, className].filter(Boolean).join(" ")}
+                className={chipVariants({ variant, className })}
             >
                 {leadingIcon && <span className={styles.chipIcon} aria-hidden="true">{leadingIcon}</span>}
                 <span>{children}</span>
@@ -81,6 +96,7 @@ const Chip = forwardRef<HTMLButtonElement, ChipProps>(
                 {chipButton}
                 <button
                     type="button"
+                    data-yakad-state=""
                     className={styles.chipRemove}
                     aria-label={removeLabel}
                     disabled={disabled}

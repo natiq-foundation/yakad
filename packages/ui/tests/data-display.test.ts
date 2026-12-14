@@ -6,7 +6,8 @@ import { dataDisplayTokens } from "../src/Theme/component/DataDisplay/tokens";
 import { flattenTokens } from "../src/Theme/utils/css";
 
 const read = (path: string) => readFileSync(path, "utf8");
-const rootExports = read("src/index.ts");
+const serverExports = read("src/index.ts");
+const clientExports = read("src/client.ts");
 const packageJson = JSON.parse(read("package.json")) as { scripts: Record<string, string> };
 const tableSource = read("src/DataTable/DataTable.tsx");
 const tableCss = read("src/DataTable/DataTable.module.css");
@@ -23,7 +24,8 @@ test("List and DataTable have public entry points and root exports", () => {
         ["DataTable", "src/DataTable/index.ts"],
     ]) {
         assert.ok(existsSync(entry), `${name} entry point must exist`);
-        assert.ok(rootExports.includes(`export * from "./${name}";`), `${name} must be exported`);
+        const surface = name === "DataTable" ? clientExports : serverExports;
+        assert.ok(surface.includes(`export * from "./${name}";`), `${name} must be exported`);
     }
 });
 
@@ -33,8 +35,11 @@ test("List uses semantic list items and supports interactive, selected, and dens
     assert.match(listSource, /href/);
     assert.match(listSource, /onClick/);
     assert.match(listSource, /selected/);
-    assert.match(listCss, /data-density/);
-    assert.match(listCss, /:focus-visible/);
+    assert.match(listSource, /cva\(/);
+    assert.match(listCss, /\.compact/);
+    assert.match(listCss, /--yakad-density-unit/);
+    assert.match(listSource, /data-yakad-state/);
+    assert.match(read("src/Theme/css/base.css"), /\[data-yakad-state\]:focus-visible/);
 });
 
 test("DataTable declares a client boundary and supports controlled server-side modes", () => {
@@ -83,7 +88,7 @@ test("DataTable pagination clamps invalid ranges and returns the requested page"
 });
 
 test("data display styles consume semantic tokens and responsive states", () => {
-    assert.match(themeCssTokens, /dataDisplay: dataDisplayCssTokens/);
+    assert.match(themeCssTokens, /dataDisplay: publishComponentTokens\(dataDisplayCssTokens\)/);
     assert.match(themeGenerator, /themeTokens\.component\.dataDisplay/);
     assert.match(tableCss, /prefers-reduced-motion|data-align/);
     assert.match(tableCss, /data-table-header-color/);

@@ -2,8 +2,11 @@ import { toKebabCase } from "../utils/css";
 import type { ShapeToken } from "./tokens";
 
 /**
- * Optional YAKAD shape-morph presets for expressive interaction states.
- * These are implementation presets, not fixed Material component specs.
+ * Shape-morph presets for expressive interaction states.
+ * Control states are used by toggle buttons and floating action buttons.
+ * Container states are used by interactive cards. Navigation states are used
+ * by the navigation-bar active indicator. Press timing comes from the
+ * spatial spring, not from a one-off duration.
  */
 export const shapeMorphTokens = {
     expressiveControl: {
@@ -49,9 +52,10 @@ export function resolveShapeMorph<P extends ShapeMorphPreset>(
 export function createShapeMorphVariables(): Record<string, string> {
     const variables: Record<string, string> = {};
 
-    for (const [preset, states] of Object.entries(shapeMorphTokens)) {
-        for (const [state, token] of Object.entries(states)) {
-            variables[`--yakad-shape-morph-${toKebabCase(preset)}-${toKebabCase(state)}`] =
+    for (const preset of Object.keys(shapeMorphTokens) as ShapeMorphPreset[]) {
+        for (const state of Object.keys(shapeMorphTokens[preset]) as Array<ShapeMorphState<typeof preset>>) {
+            const token = getShapeMorphToken(preset, state);
+            variables[`--yakad-shape-morph-${toKebabCase(preset)}-${toKebabCase(String(state))}`] =
                 `var(--md-sys-shape-corner-${toKebabCase(token)})`;
         }
     }

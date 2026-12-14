@@ -46,6 +46,10 @@ test("Typography keeps its semantic element API constrained", () => {
     assert.match(component, /export type TypographyElement/);
     assert.match(component, /arbitrary DOM element names are intentionally excluded/);
     assert.match(component, /as\?: TypographyElement/);
+    assert.match(component, /as: TypographyElement/);
+    assert.match(component, /requires an "as" element/);
+    assert.match(component, /React\.DOMAttributes/);
+    assert.match(component, /DOM event handlers/);
     assert.match(component, /variant = "body-medium"/);
     assert.match(component, /fontAxes\?: TypographyFontAxes/);
     assert.match(component, /createFontVariationSettings\(fontAxes\)/);

@@ -26,7 +26,7 @@
 .flex[data-wrap="true"] { flex-wrap: wrap; }
 .flex[data-wrap="false"] { flex-wrap: nowrap; }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .flex {
         gap: var(--yakad-flex-gap-medium, var(--yakad-flex-gap-compact, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))));
         row-gap: var(--yakad-flex-row-gap-medium, var(--yakad-flex-row-gap-compact, var(--yakad-flex-row-gap, var(--yakad-flex-gap-medium, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))))));
@@ -34,7 +34,7 @@
     }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .flex {
         gap: var(--yakad-flex-gap-expanded, var(--yakad-flex-gap-medium, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))));
         row-gap: var(--yakad-flex-row-gap-expanded, var(--yakad-flex-row-gap-medium, var(--yakad-flex-row-gap, var(--yakad-flex-gap-expanded, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))))));
@@ -42,7 +42,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .flex {
         gap: var(--yakad-flex-gap-large, var(--yakad-flex-gap-expanded, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))));
         row-gap: var(--yakad-flex-row-gap-large, var(--yakad-flex-row-gap-expanded, var(--yakad-flex-row-gap, var(--yakad-flex-gap-large, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))))));
@@ -50,7 +50,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .flex {
         gap: var(--yakad-flex-gap-extra-large, var(--yakad-flex-gap-large, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))));
         row-gap: var(--yakad-flex-row-gap-extra-large, var(--yakad-flex-row-gap-large, var(--yakad-flex-row-gap, var(--yakad-flex-gap-extra-large, var(--yakad-flex-gap, var(--yakad-spacing-medium, 0.75rem))))));

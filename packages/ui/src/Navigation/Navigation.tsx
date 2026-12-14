@@ -34,6 +34,7 @@ export type NavigationBarProps = Omit<
         children: ReactNode;
     };
 
+/** Compact destinations. Render this in `NavigationSuite`'s `bar` slot. */
 const NavigationBar = forwardRef<HTMLElement, NavigationBarProps>(
     (
         {

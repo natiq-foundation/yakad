@@ -22,7 +22,7 @@
     display: inline-flex;
 }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .root {
         min-width: var(--yakad-center-min-width-medium, var(--yakad-center-min-width-compact, var(--yakad-center-min-width, 0)));
         min-height: var(--yakad-center-min-height-medium, var(--yakad-center-min-height-compact, var(--yakad-center-min-height, 0)));
@@ -30,7 +30,7 @@
     }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .root {
         min-width: var(--yakad-center-min-width-expanded, var(--yakad-center-min-width-medium, var(--yakad-center-min-width, 0)));
         min-height: var(--yakad-center-min-height-expanded, var(--yakad-center-min-height-medium, var(--yakad-center-min-height, 0)));
@@ -38,7 +38,7 @@
     }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .root {
         min-width: var(--yakad-center-min-width-large, var(--yakad-center-min-width-expanded, var(--yakad-center-min-width, 0)));
         min-height: var(--yakad-center-min-height-large, var(--yakad-center-min-height-expanded, var(--yakad-center-min-height, 0)));
@@ -46,7 +46,7 @@
     }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .root {
         min-width: var(--yakad-center-min-width-extra-large, var(--yakad-center-min-width-large, var(--yakad-center-min-width, 0)));
         min-height: var(--yakad-center-min-height-extra-large, var(--yakad-center-min-height-large, var(--yakad-center-min-height, 0)));

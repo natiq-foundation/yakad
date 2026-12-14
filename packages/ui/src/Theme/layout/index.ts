@@ -12,6 +12,8 @@ export {
     getWindowHeightSizeClass,
 } from "./window-size-class";
 
+export { createWindowClassCss } from "./window-media";
+
 export type {
     WindowWidthSizeClass,
     WindowHeightSizeClass,

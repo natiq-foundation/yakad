@@ -4,14 +4,14 @@
 
 ## Material 3 variants
 
-| Variant | Material 3 role | Default semantic element |
+| Variant | Material 3 role | Semantic element |
 | --- | --- | --- |
-| `display-large` | Display Large | paragraph |
-| `display-medium` | Display Medium | paragraph |
-| `display-small` | Display Small | paragraph |
-| `headline-large` | Headline Large | paragraph |
-| `headline-medium` | Headline Medium | paragraph |
-| `headline-small` | Headline Small | paragraph |
+| `display-large` | Display Large | `as` required |
+| `display-medium` | Display Medium | `as` required |
+| `display-small` | Display Small | `as` required |
+| `headline-large` | Headline Large | `as` required |
+| `headline-medium` | Headline Medium | `as` required |
+| `headline-small` | Headline Small | `as` required |
 | `title-large` | Title Large | paragraph |
 | `title-medium` | Title Medium | paragraph |
 | `title-small` | Title Small | paragraph |
@@ -35,7 +35,11 @@ The heading variants map to semantic heading elements and the corresponding Mate
 | `h5` | h5 | Title Medium |
 | `h6` | h6 | Title Small |
 
-The `as` prop can change the semantic element without changing the selected typography role. It is intentionally limited to supported text semantics (`h1`-`h6`, `p`, `span`, `strong`, `em`, `label`, and `blockquote`); arbitrary element names are not accepted.
+The `as` prop sets the semantic element without changing the selected typography role. It is required for `display-*` and `headline-*`, because those roles do not pick a heading on their own. Pass `as="h1"` (or another heading) when the text belongs in the document outline, or `as="p"` when it should stay out of the outline. Other variants keep a default element, and `as` can still override it.
+
+`as` is limited to supported text semantics (`h1`-`h6`, `p`, `span`, `strong`, `em`, `label`, and `blockquote`); arbitrary element names are not accepted.
+
+Typography does not accept DOM event handlers (`onClick`, `onFocus`, and the rest of `React.DOMAttributes`). It is presentational text.
 
 ## Examples
 
@@ -46,7 +50,7 @@ import { Typography } from "@yakad/ui";
 <Typography variant="h2">Overview</Typography>
 <Typography variant="body-large">A descriptive paragraph.</Typography>
 <Typography variant="label-medium" color="muted">Account name</Typography>
-<Typography variant="headline-large" emphasized>
+<Typography variant="headline-large" as="h1" emphasized>
     Expressive heading
 </Typography>
 <Typography variant="body-small" maxLines={2}>
@@ -57,20 +61,21 @@ import { Typography } from "@yakad/ui";
 ## Props
 
 - `variant`: one of the 15 Material 3 typography styles or `h1`-`h6`. Defaults to `body-medium`.
-- `as`: optional constrained semantic element override.
+- `as`: required for `display-*` and `headline-*`. Optional constrained semantic element override for every other variant.
 - `emphasized`: uses the matching YAKAD emphasized typography token.
 - `color`: `default`, `primary`, `secondary`, `tertiary`, `error`, `muted`, or `inverse`.
 - `align`: `start`, `center`, `end`, or `justify`.
 - `truncate`: single-line ellipsis.
 - `maxLines`: multi-line clamp when `truncate` is false.
 - `fontAxes`: optional variable-font `width`, `grade`, and `opticalSize` axes; only use axes supported by the configured font.
-- Standard accessible text attributes, `className`, and `style` are forwarded. Neither `className` nor `style` is required.
+- Standard accessible text attributes, `className`, and `style` are forwarded. Neither `className` nor `style` is required. DOM event handlers are omitted.
 
 Example variable-font usage:
 
 ```tsx
 <Typography
     variant="headline-large"
+    as="h1"
     emphasized
     fontAxes={{ width: 105, grade: 20, opticalSize: 32 }}
 >

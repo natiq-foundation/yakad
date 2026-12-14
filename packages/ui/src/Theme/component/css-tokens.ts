@@ -80,6 +80,19 @@ const outlinedTextFieldCssTokens = {
     },
 };
 
+/** Drop seed-color fallbacks so a missing token cannot paint the baseline palette. */
+export function stripHexFallbacks(value: string): string {
+    return value.replace(/,\s*#[0-9a-fA-F]{3,8}(?=\))/g, "");
+}
+
+function isResolvedCss(value: string): boolean {
+    return value.startsWith("var(")
+        || value.startsWith("calc(")
+        || value.includes(" ")
+        || /^(transparent|none|inherit|currentColor|auto)$/.test(value)
+        || /^-?(?:\d+|\d*\.\d+)(?:px|rem|em|%|ms|s|dvh|vw|vh|ch|fr)$/.test(value);
+}
+
 function resolveColorToken(color: string): string {
     return `var(--md-sys-color-${color.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)})`;
 }
@@ -101,7 +114,9 @@ function resolveTypographyToken(role: string) {
     const prefix = `--md-sys-typescale-${typographyRole}`;
 
     return {
-        font: `var(${prefix}-font)`,
+        // `font` on a component token is consumed as font-family.
+        // The type-scale `*-font` variable is the full `font` shorthand.
+        font: `var(${prefix}-family)`,
         size: `var(${prefix}-size)`,
         lineHeight: `var(${prefix}-line-height)`,
         weight: `var(${prefix}-weight)`,
@@ -123,6 +138,11 @@ function resolveComponentTokens(
 
             if (typeof value !== "string") {
                 return [key, value];
+            }
+
+            const cssValue = stripHexFallbacks(value);
+            if (isResolvedCss(cssValue)) {
+                return [key, cssValue];
             }
 
             if (key === "typography") {
@@ -149,7 +169,7 @@ function resolveComponentTokens(
 
                 return [
                     key,
-                    `var(--md-sys-typescale-${typographyRole}-font)`,
+                    `var(--md-sys-typescale-${typographyRole}-family)`,
                 ];
             }
 
@@ -220,18 +240,22 @@ export const dividerCssTokens = {
     thickness: dividerTokens.thickness,
 } as const;
 
+function publishComponentTokens<T extends Record<string, unknown>>(tokens: T): T {
+    return resolveComponentTokens(tokens) as T;
+}
+
 export const componentCssTokens = {
-    button: buttonCssTokens,
-    textField: textFieldCssTokens,
-    appBar: appBarCssTokens,
-    card: cardCssTokens,
-    checkbox: checkboxCssTokens,
-    navigationBar: navigationBarCssTokens,
-    radio: radioCssTokens,
-    divider: dividerCssTokens,
-    overlay: overlayTokens,
-    form: formTokens,
-    actions: actionsCssTokens,
-    feedback: feedbackCssTokens,
-    dataDisplay: dataDisplayCssTokens,
+    button: publishComponentTokens(buttonCssTokens),
+    textField: publishComponentTokens(textFieldCssTokens),
+    appBar: publishComponentTokens(appBarCssTokens),
+    card: publishComponentTokens(cardCssTokens),
+    checkbox: publishComponentTokens(checkboxCssTokens),
+    navigationBar: publishComponentTokens(navigationBarCssTokens),
+    radio: publishComponentTokens(radioCssTokens),
+    divider: publishComponentTokens(dividerCssTokens),
+    overlay: publishComponentTokens(overlayTokens),
+    form: publishComponentTokens(formTokens),
+    actions: publishComponentTokens(actionsCssTokens),
+    feedback: publishComponentTokens(feedbackCssTokens),
+    dataDisplay: publishComponentTokens(dataDisplayCssTokens),
 } as const;

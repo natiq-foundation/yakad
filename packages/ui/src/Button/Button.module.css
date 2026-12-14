@@ -51,7 +51,7 @@
     transition:
         background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
         box-shadow var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
-        border-radius var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized);
+        border-radius var(--yakad-motion-spring-spatial-duration) var(--yakad-motion-spring-spatial-easing);
 }
 
 .root::before {
@@ -210,6 +210,7 @@
 
     --button-outline-color: var(--md-comp-button-variants-outlined-outline-color);
     --button-disabled-outline-color: var(--md-comp-button-variants-outlined-disabled-outline-color);
+    --button-disabled-outline-opacity: var(--md-comp-button-variants-outlined-disabled-outline-opacity, 0.12);
     --button-outline-width: var(--button-outlined-outline-width);
 
     --button-elevation: var(--md-comp-button-variants-outlined-elevation-default);
@@ -238,8 +239,11 @@
     --button-elevation-disabled: var(--md-comp-button-variants-text-elevation-disabled);
 }
 
+.outlined:disabled,
 .outlined.disabled {
-    border-color: var(--button-disabled-outline-color);
+    border-color: color-mix(in srgb,
+            var(--button-disabled-outline-color) calc(var(--button-disabled-outline-opacity, 0.12) * 100%),
+            transparent);
 }
 
 .extraSmall {
@@ -323,5 +327,11 @@
     .root,
     .root::before {
         transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .root:focus-visible {
+        outline: calc(var(--md-sys-state-focus-indicator-thickness, 3) * 1px) solid Highlight;
     }
 }

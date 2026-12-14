@@ -7,8 +7,8 @@
     inline-size: 100%;
     block-size: var(--yakad-flexible-app-bar-expanded-height, 152px);
     overflow: clip;
-    background: var(--md-sys-color-surface, #fff);
-    color: var(--md-sys-color-on-surface, #1d1b20);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
     box-shadow: var(--md-sys-elevation-level0, none);
     transition:
         block-size var(--md-sys-motion-duration-medium4, 400ms) var(--md-sys-motion-easing-emphasized, cubic-bezier(.2, 0, 0, 1)),
@@ -61,15 +61,14 @@
 
 .headline {
     min-inline-size: 0;
-    color: var(--md-sys-color-on-surface, #1d1b20);
-    font: var(--md-sys-typescale-headline-medium-font, 500 28px/36px system-ui);
-    letter-spacing: var(--md-sys-typescale-headline-medium-tracking, 0);
-    line-height: var(--md-sys-typescale-headline-medium-line-height, 36px);
+    color: var(--md-sys-color-on-surface);
+    font: var(--md-sys-typescale-headline-medium-font);
+    letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
 }
 
 .subtitle {
-    color: var(--md-sys-color-on-surface-variant, #49454f);
-    font: var(--md-sys-typescale-body-medium-font, 400 14px/20px system-ui);
+    color: var(--md-sys-color-on-surface-variant);
+    font: var(--md-sys-typescale-body-medium-font); letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 
 .root[data-collapsed="true"] .heading {

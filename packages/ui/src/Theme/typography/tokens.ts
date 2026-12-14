@@ -1,6 +1,8 @@
+import { robotoFlexBrandFamily, robotoFlexPlainFamily } from "./font";
+
 export const typefaceTokens = {
-    brand: "Roboto, sans-serif",
-    plain: "Roboto, sans-serif",
+    brand: robotoFlexBrandFamily,
+    plain: robotoFlexPlainFamily,
 } as const;
 
 export type TypefaceToken = keyof typeof typefaceTokens;
@@ -134,6 +136,10 @@ export interface TypographyStyle {
     lineHeight: string;
     fontWeight: number;
     letterSpacing: string | number;
+    /** Roboto Flex `wdth` axis. Material's variable emphasized scale uses 100. */
+    fontWidth?: number;
+    /** Roboto Flex `GRAD` axis. Material's variable emphasized scale uses 0. */
+    fontGrade?: number;
 }
 
 export type TypographyScale = {
@@ -145,7 +151,8 @@ function emphasized(
     fontWeight: number,
     letterSpacing: string | number = style.letterSpacing,
 ): TypographyStyle {
-    return { ...style, fontWeight, letterSpacing };
+    // Variable emphasized tokens from the Material 3 type scale: wdth 100, GRAD 0.
+    return { ...style, fontWeight, letterSpacing, fontWidth: 100, fontGrade: 0 };
 }
 
 /**

@@ -1,17 +1,35 @@
 "use client";
 
 import { forwardRef, type ReactNode } from "react";
+import { cva } from "class-variance-authority";
 import { Button } from "../Button/Button";
 import { Menu, MenuContent, MenuTrigger } from "../Menu/Menu";
+import type { ControlSize } from "../variants/scale";
 import styles from "../ActionControls.module.css";
+
+const splitButtonVariants = cva(styles.splitButton, {
+    variants: {
+        variant: {
+            filled: null,
+            filledTonal: styles.tonal,
+            tonal: styles.tonal,
+            elevated: styles.elevated,
+            outlined: styles.outlined,
+            text: styles.text,
+        },
+    },
+    defaultVariants: {
+        variant: "filled",
+    },
+});
 
 export interface SplitButtonProps {
     children: ReactNode;
     menuItems: ReactNode;
     menuLabel: string;
     onAction?: () => void;
-    variant?: "filled" | "tonal" | "elevated" | "outlined" | "text";
-    size?: "small" | "medium" | "large";
+    variant?: "filled" | "filledTonal" | "tonal" | "elevated" | "outlined" | "text";
+    size?: ControlSize;
     disabled?: boolean;
     open?: boolean;
     defaultOpen?: boolean;
@@ -37,7 +55,7 @@ const SplitButton = forwardRef<HTMLElement, SplitButtonProps>(
         ref,
     ) {
         return (
-            <div className={styles.splitButton} data-slot="split-button" data-variant={variant} data-size={size}>
+            <div className={splitButtonVariants({ variant })} data-slot="split-button">
                 <Button
                     ref={ref}
                     variant={variant}
@@ -53,6 +71,7 @@ const SplitButton = forwardRef<HTMLElement, SplitButtonProps>(
                     <MenuTrigger asChild>
                         <button
                             type="button"
+                            data-yakad-state=""
                             className={styles.splitMenuTrigger}
                             aria-label={menuLabel}
                             disabled={disabled}

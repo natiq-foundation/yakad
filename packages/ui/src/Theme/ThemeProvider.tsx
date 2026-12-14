@@ -20,8 +20,7 @@ import {
     type ResolvedTheme,
 } from "./preferences";
 
-import { sourceColor } from "./color/source";
-import { createColorScheme, resolveColorOptions, type ColorThemeOptions } from "./color/scheme";
+import { createColorScheme, isBaselineColorTheme, resolveColorOptions, type ColorThemeOptions } from "./color/scheme";
 import { getColorRoles } from "./color/roles";
 import { createColorVariables } from "./color/tokens";
 import {
@@ -33,6 +32,13 @@ export type { Theme, ResolvedTheme } from "./preferences";
 
 export interface ThemeContextValue {
     theme: Theme;
+    /**
+     * Active light or dark appearance.
+     * System preference is not read during render. Until `ready` is true, a
+     * `system` theme (the default) reports `"light"`. Branching markup on
+     * `resolvedTheme` before `ready` makes the server HTML and the hydrated
+     * tree disagree.
+     */
     resolvedTheme: ResolvedTheme;
     /** True after browser preferences have been read. */
     ready: boolean;
@@ -55,6 +61,7 @@ export function ThemeProvider({
     seedColor,
     colorScheme,
     contrastLevel,
+    platform,
 }: ThemeProviderProps) {
     const [preference, setPreference] = useState({
         key: storageKey,
@@ -68,12 +75,11 @@ export function ThemeProvider({
     const resolvedTheme = resolveTheme(theme, systemTheme);
 
     // Controlled color options; preference storage remains mode-only.
-    const colorOptions = useMemo(() => resolveColorOptions({ seedColor, colorScheme, contrastLevel }),
-        [seedColor, colorScheme, contrastLevel]);
+    const colorOptions = useMemo(() => resolveColorOptions({ seedColor, colorScheme, contrastLevel, platform }),
+        [seedColor, colorScheme, contrastLevel, platform]);
     const customColors = useMemo(() => {
         // Leave the baseline stylesheet (and consumer CSS overrides) untouched.
-        if (colorOptions.seedColor === sourceColor.toLowerCase() &&
-            colorOptions.colorScheme === "expressive" && colorOptions.contrastLevel === 0) return null;
+        if (isBaselineColorTheme(colorOptions)) return null;
         return createColorVariables(getColorRoles(createColorScheme(resolvedTheme === "dark", colorOptions)));
     }, [colorOptions, resolvedTheme]);
 

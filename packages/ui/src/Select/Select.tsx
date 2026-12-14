@@ -6,7 +6,10 @@ import {
     type ElementRef,
 } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
+import { cva } from "class-variance-authority";
 import styles from "../FormControls.module.css";
+
+const selectTriggerVariants = cva(styles.selectTrigger);
 
 const Select = SelectPrimitive.Root;
 const SelectValue = SelectPrimitive.Value;
@@ -24,7 +27,8 @@ const SelectTrigger = forwardRef<
             {...props}
             ref={ref}
             data-slot="select-trigger"
-            className={[styles.selectTrigger, className].filter(Boolean).join(" ")}
+            data-yakad-state=""
+            className={selectTriggerVariants({ className })}
         >
             {children}
             <SelectPrimitive.Icon className={styles.selectIcon} aria-hidden="true">
@@ -76,6 +80,7 @@ const SelectItem = forwardRef<
             {...props}
             ref={ref}
             data-slot="select-item"
+            data-yakad-state=""
             className={[styles.selectItem, className].filter(Boolean).join(" ")}
         >
             <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

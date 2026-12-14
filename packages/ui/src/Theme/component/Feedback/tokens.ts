@@ -32,6 +32,7 @@ export const feedbackTokens = {
     },
     loadingIndicator: {
         color: "primary",
+        containerColor: "primaryContainer",
         size: "48px",
         stroke: "4px",
     },

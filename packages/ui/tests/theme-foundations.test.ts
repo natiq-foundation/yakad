@@ -38,6 +38,30 @@ test("baseline and emphasized typography expose all 30 styles", () => {
     }
 });
 
+test("typefaces are the shipped Roboto Flex variable stacks", () => {
+    assert.equal(variables["--md-ref-typeface-brand"], '"Roboto Flex", "Noto Sans Arabic", sans-serif');
+    assert.equal(variables["--md-ref-typeface-plain"], '"Roboto Flex Text", "Noto Sans Arabic", sans-serif');
+    assert.notEqual(variables["--md-ref-typeface-brand"], variables["--md-ref-typeface-plain"]);
+    const fonts = readFileSync("src/Theme/css/fonts.css", "utf8");
+    assert.match(fonts, /font-family:\s*"Noto Sans Arabic"/);
+    assert.match(fonts, /noto-sans-arabic\.woff2/);
+    assert.match(fonts, /U\+0600-06FF/);
+});
+
+test("emphasized styles publish the Material variable width and grade", () => {
+    for (const role of roles) {
+        for (const size of sizes) {
+            const emphasized = emphasizedTypographyTokens[role][size];
+            assert.equal(emphasized.fontWidth, 100);
+            assert.equal(emphasized.fontGrade, 0);
+            assert.equal(
+                variables[`--md-sys-typescale-emphasized-${role}-${size}-variation`],
+                '"wdth" 100, "GRAD" 0',
+            );
+        }
+    }
+});
+
 test("emphasized typography weights follow the expressive role hierarchy", () => {
     for (const size of sizes) {
         assert.equal(emphasizedTypographyTokens.display[size].fontWeight, 500);
@@ -58,10 +82,12 @@ test("motion CSS duration tokens are valid and emitted", () => {
 
 test("motion easing tokens are valid CSS timing functions and emitted", () => {
     for (const [name, value] of Object.entries(motionEasingTokens)) {
-        assert.ok(value === "linear" || /^cubic-bezier\([^)]+\)$/.test(value));
+        assert.match(value, /^(?:linear|linear\([^)]+\)|cubic-bezier\([^)]+\))$/);
         const kebabName = name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
         assert.equal(variables[`--md-sys-motion-easing-${kebabName}`], value);
     }
+    assert.notEqual(motionEasingTokens.emphasized, motionEasingTokens.standard);
+    assert.match(motionEasingTokens.emphasized, /^linear\(/);
 });
 
 test("spacing extension preserves existing values and exposes CSS variables", () => {

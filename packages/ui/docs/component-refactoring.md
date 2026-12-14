@@ -22,16 +22,19 @@ Supported sizes are `extraSmall`, `small`, `medium`, `large`, and `extraLarge`.
 
 ## Input and Label
 
-`Input` is a server-compatible forwarded native input. It supports `outlined`
-and `filled` variants and `small`, `normal`, and `large` box sizes. Its default
-appearance is provided by the package.
+`TextField` is the text-entry component. `Input` remains a server-compatible
+forwarded native input and is deprecated. It supports `outlined` and `filled`
+variants. `size` uses `extraSmall`, `small`, `medium`, `large`, and
+`extraLarge`. `boxSize` and the value `normal` remain as aliases of `size` and
+`medium`.
 
 `Label` uses the package typography tokens and supports `small`, `medium`, and
 `large` sizes plus a disabled presentation state.
 
 ## Table
 
-All table parts use CSS Modules. `Table` keeps `className` on the native table;
+`DataTable` is the table component. The low-level `Table` parts remain exported
+and deprecated. `Table` keeps `className` on the native table;
 `containerClassName` customizes the horizontal overflow container. The optional
 `containerLabel` makes that scroll container a named region. Set
 `containerMaxHeight` to create a vertically scrollable region; combine it with
@@ -52,10 +55,8 @@ All table parts use CSS Modules. `Table` keeps `className` on the native table;
 ## Divider and Hr
 
 `Divider` supports `solid`, `dotted`, `dashed`, and `shortLine` variants in
-horizontal and vertical orientations. `Hr` remains a native horizontal rule for
-compatibility and shares the Divider style variants. Its `variant`, `height`,
-and `marginx` props are retained but deprecated; prefer `Divider` and YAKAD
-layout spacing tokens.
+horizontal and vertical orientations. `Hr` is no longer exported from the
+package entry. Use `Divider`.
 
 ## SvgIcon
 

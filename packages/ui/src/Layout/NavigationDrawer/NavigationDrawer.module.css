@@ -15,7 +15,7 @@
 }
 
 .dialog::backdrop {
-    background: var(--md-sys-color-scrim, #000);
+    background: var(--md-sys-color-scrim);
     opacity: 0.32;
 }
 
@@ -75,7 +75,7 @@
 .title {
     margin: 0;
     color: var(--md-sys-color-on-surface);
-    font-family: var(--md-sys-typescale-title-large-font);
+    font-family: var(--md-sys-typescale-title-large-family);
     font-size: var(--md-sys-typescale-title-large-size);
     font-weight: var(--md-sys-typescale-title-large-weight);
     line-height: var(--md-sys-typescale-title-large-line-height);
@@ -85,7 +85,7 @@
 .description {
     margin: var(--yakad-spacing-extra-small) 0 0;
     color: var(--md-sys-color-on-surface-variant);
-    font-family: var(--md-sys-typescale-body-medium-font);
+    font-family: var(--md-sys-typescale-body-medium-family);
     font-size: var(--md-sys-typescale-body-medium-size);
     line-height: var(--md-sys-typescale-body-medium-line-height);
 }
@@ -127,8 +127,8 @@
 }
 
 .closeButton:focus-visible {
-    outline: 3px solid var(--md-sys-color-secondary);
-    outline-offset: 2px;
+    outline: calc(var(--md-sys-state-focus-indicator-thickness, 3) * 1px) solid var(--md-sys-color-secondary, currentColor);
+    outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset, 2) * 1px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

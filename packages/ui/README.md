@@ -47,28 +47,36 @@ No consumer-authored `className` or `style` is required. Both remain optional in
 
 ## Next.js App Router
 
-Use `YakadDocument` as the root document wrapper and keep framework metadata in Next.js `metadata` exports:
+Keep `html` and `body` in the root layout. `YakadThemeHead` renders the font preload and the pre-paint theme script. Keep framework metadata in the Next.js `metadata` export.
+
+`YakadDocument` remains for shells outside the App Router. It owns `html`, `head`, and `body`, so using it as the root layout races the Metadata API.
 
 ```tsx
-import { YakadDocument } from "@yakad/ui";
 import type { ReactNode } from "react";
+import { YakadThemeHead } from "@yakad/ui";
 import "@yakad/ui/styles.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (
-        <YakadDocument lang="en" dir="ltr">
-            {children}
-        </YakadDocument>
+        <html lang="en" dir="ltr" suppressHydrationWarning>
+            <body>
+                <YakadThemeHead />
+                {children}
+            </body>
+        </html>
     );
 }
 ```
 
 ## Server rendering and client boundaries
 
-YAKAD is designed for React 19 and Next.js App Router. Components that only
-describe structure or content can be rendered by Server Components. Interactive
-components declare their own client boundary; they can be rendered from a Server
+YAKAD is designed for React 19 and Next.js App Router. Import server-compatible
+components from `@yakad/ui`. Import interactive components and `ThemeProvider`
+from `@yakad/ui/client`. A client component can be rendered from a Server
 Component without converting the whole page into a Client Component.
+
+`useTheme().resolvedTheme` stays `"light"` for the default `system` theme until
+`ready` is true. Do not branch markup on it before `ready`.
 
 Import the stylesheet once from the application root. Do not import CSS Modules
 or internal files from the package.

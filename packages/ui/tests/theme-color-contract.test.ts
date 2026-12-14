@@ -38,10 +38,16 @@ test("color options validate opaque hex, known variants and contrast", () => {
     for (const seedColor of ["#fff", "#12345678", "#zzzzzz", "red", "#ffffff;", "##ffffff", "#ffffff\n"]) {
         assert.throws(() => resolveColorOptions({ seedColor }), TypeError);
     }
-    for (const contrastLevel of [-1, 1.01, NaN, Infinity]) {
+    for (const contrastLevel of [-1.01, 1.01, NaN, Infinity]) {
         assert.throws(() => resolveColorOptions({ contrastLevel }), RangeError);
     }
+    assert.equal(resolveColorOptions({ contrastLevel: -1 }).contrastLevel, -1);
+    assert.equal(resolveColorOptions({ platform: "watch" }).platform, "watch");
+    assert.throws(() => resolveColorOptions({ platform: "desktop" } as unknown as ColorThemeOptions), RangeError);
     assert.throws(() => resolveColorOptions({ colorScheme: "unknown" } as unknown as ColorThemeOptions), RangeError);
+    for (const colorScheme of ["content", "fidelity", "monochrome", "rainbow", "fruit-salad"] as const) {
+        assert.ok(colorSchemeNames.includes(colorScheme), colorScheme);
+    }
 });
 
 function luminance(hex: string): number {
@@ -78,6 +84,9 @@ test("seed, scheme and contrast changes affect generated colors", () => {
     assert.notDeepEqual(createColorTheme({ seedColor: "#006B5F" }), baseline);
     assert.notDeepEqual(createColorTheme({ colorScheme: "vibrant" }), baseline);
     assert.notDeepEqual(createColorTheme({ contrastLevel: 1 }), baseline);
+    assert.notDeepEqual(createColorTheme({ contrastLevel: -1 }), baseline);
+    assert.notDeepEqual(createColorTheme({ colorScheme: "content" }), baseline);
+    assert.notDeepEqual(createColorTheme({ platform: "watch" }), baseline);
     assert.notDeepEqual(baseline.light, baseline.dark);
 });
 

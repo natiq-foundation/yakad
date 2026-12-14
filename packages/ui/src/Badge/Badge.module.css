@@ -19,24 +19,30 @@
     border-radius: var(--md-comp-feedback-badge-shape, 999px);
     color: var(--md-comp-feedback-badge-content-color, var(--md-sys-color-on-error));
     background: var(--md-comp-feedback-badge-color, var(--md-sys-color-error));
-    font-family: var(--md-sys-typescale-label-small-font);
+    font-family: var(--md-sys-typescale-label-small-family);
     font-size: 0.6875rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
+    /* Outward from the inline-end corner. The percentage is the badge's own size. */
     transform: translate(35%, -35%);
 }
-.badge[data-variant="small"] {
+
+:dir(rtl) .badge {
+    transform: translate(-35%, -35%);
+}
+.badge.small {
     inline-size: var(--md-comp-feedback-badge-small-size, 0.375rem);
     min-inline-size: var(--md-comp-feedback-badge-small-size, 0.375rem);
     block-size: var(--md-comp-feedback-badge-small-size, 0.375rem);
     padding: 0;
     font-size: 0;
 }
-.badge[data-tone="primary"] {
+.badge.primary {
     color: var(--md-comp-feedback-badge-secondary-content-color, var(--md-sys-color-on-primary));
     background: var(--md-comp-feedback-badge-secondary-color, var(--md-sys-color-primary));
 }
-.badge[data-tone="secondary"] { color: var(--md-sys-color-on-secondary); background: var(--md-sys-color-secondary); }
-.badge[data-tone="tertiary"] { color: var(--md-sys-color-on-tertiary); background: var(--md-sys-color-tertiary); }
-.badge[data-overlap="false"] { position: static; transform: none; }
+.badge.secondary { color: var(--md-sys-color-on-secondary); background: var(--md-sys-color-secondary); }
+.badge.tertiary { color: var(--md-sys-color-on-tertiary); background: var(--md-sys-color-tertiary); }
+.badge.noOverlap,
+:dir(rtl) .badge.noOverlap { position: static; transform: none; }

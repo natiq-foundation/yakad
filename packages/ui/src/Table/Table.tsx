@@ -32,6 +32,7 @@ export type TableProps = Omit<
         containerLabel?: string;
     };
 
+/** @deprecated Use `DataTable` for tabular data. These parts stay exported until the next major release. */
 const Table = React.forwardRef<HTMLTableElement, TableProps>(
     function Table(
         {
@@ -59,7 +60,6 @@ const Table = React.forwardRef<HTMLTableElement, TableProps>(
                     {...props}
                     ref={ref}
                     data-slot="table"
-                    data-size={size}
                     data-sticky-header={stickyHeader ? "true" : undefined}
                     className={tableVariants({ size, className })}
                 />

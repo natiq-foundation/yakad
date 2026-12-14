@@ -1,5 +1,8 @@
-@import "../../theme/color/colors.css";
-@import "../../theme/theme.css";
+/* colors.css, theme.css, and window.css are generated beside this file. */
+@import "./colors.css";
+@import "./theme.css";
+@import "./window.css";
+@import "./fonts.css";
 @import "./light.css";
 @import "./dark.css";
 @import "./base.css";

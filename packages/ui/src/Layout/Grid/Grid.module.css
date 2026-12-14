@@ -21,7 +21,7 @@
     grid-column: span var(--yakad-grid-span-compact, 4);
 }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .grid {
         grid-template-columns: repeat(var(--yakad-grid-columns-medium, var(--yakad-grid-columns-compact, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-medium, 8)))), minmax(0, 1fr));
         gap: var(--yakad-grid-gap-medium, var(--yakad-grid-gap-compact, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))));
@@ -31,7 +31,7 @@
     .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 8)); }
 }
 
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .grid {
         grid-template-columns: repeat(var(--yakad-grid-columns-expanded, var(--yakad-grid-columns-medium, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-expanded, 12)))), minmax(0, 1fr));
         gap: var(--yakad-grid-gap-expanded, var(--yakad-grid-gap-medium, var(--yakad-grid-gap, var(--yakad-layout-grid-gap, var(--yakad-spacing-medium, 0.75rem)))));
@@ -41,14 +41,14 @@
     .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-expanded, var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 12))); }
 }
 
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .grid {
         grid-template-columns: repeat(var(--yakad-grid-columns-large, var(--yakad-grid-columns-expanded, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-large, var(--yakad-layout-grid-columns-expanded, 12))))), minmax(0, 1fr));
     }
     .gridItem[data-has-span="true"] { grid-column: span var(--yakad-grid-span-large, var(--yakad-grid-span-expanded, var(--yakad-grid-span-medium, var(--yakad-grid-span-compact, 12)))); }
 }
 
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .grid {
         grid-template-columns: repeat(var(--yakad-grid-columns-extra-large, var(--yakad-grid-columns-large, var(--yakad-grid-columns, var(--yakad-layout-grid-columns-extra-large, var(--yakad-layout-grid-columns-large, 12))))), minmax(0, 1fr));
     }

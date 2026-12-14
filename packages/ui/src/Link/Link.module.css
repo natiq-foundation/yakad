@@ -1,0 +1,23 @@
+.root {
+    color: var(--md-sys-color-primary);
+    font: inherit;
+    text-decoration-line: none;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+}
+
+.hover:hover,
+.always {
+    text-decoration-line: underline;
+}
+
+.root:focus-visible {
+    outline: calc(var(--md-sys-state-focus-indicator-thickness, 3) * 1px) solid var(--md-sys-color-secondary);
+    outline-offset: calc(var(--md-sys-state-focus-indicator-outer-offset, 2) * 1px);
+    border-radius: var(--md-sys-shape-corner-extra-small, 4px);
+}
+
+@media (forced-colors: active) {
+    .root { color: LinkText; }
+}

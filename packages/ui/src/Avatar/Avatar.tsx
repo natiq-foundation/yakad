@@ -43,8 +43,6 @@ const Avatar = React.forwardRef<
             {...props}
             ref={ref}
             data-slot="avatar"
-            data-size={size === "default" ? "medium" : size ?? "medium"}
-            data-shape={shape ?? "circular"}
             className={[avatarVariants({ size, shape }), className].filter(Boolean).join(" ")}
         />
     );

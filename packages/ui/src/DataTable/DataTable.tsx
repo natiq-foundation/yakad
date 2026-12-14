@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { cva } from "class-variance-authority";
 import { Checkbox } from "../CheckBox/CheckBox";
 import {
     Table,
@@ -15,6 +16,8 @@ import {
 import styles from "./DataTable.module.css";
 import { filterData, paginateData, sortData } from "./data-utils";
 export { filterData, paginateData, sortData } from "./data-utils";
+
+const dataTableVariants = cva(styles.root);
 
 export type DataTableSortDirection = "asc" | "desc";
 
@@ -232,7 +235,7 @@ export function DataTable<T>({
         : Math.min((currentPagination.pageIndex + 1) * currentPagination.pageSize, totalRows ?? sortedData.length);
 
     return (
-        <div className={styles.root} data-slot="data-table" aria-busy={loading || undefined}>
+        <div className={dataTableVariants()} data-slot="data-table" aria-busy={loading || undefined}>
             {enableColumnVisibility ? (
                 <details className={styles.columnChooser}>
                     <summary>Columns</summary>

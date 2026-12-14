@@ -101,18 +101,20 @@ export const motionDurationTokens = {
 } as const;
 
 /**
- * CSS easing curves used where the browser cannot run a physics spring.
- * The existing standard/expressive spring tokens remain available separately.
+ * CSS easing curves used where a transition does not sample a physics spring.
+ * `emphasized` is replaced at module init with the expressive effects spring
+ * as a CSS `linear()` timing function, so it is not a copy of `standard`.
+ * Shape morph uses the spatial spring variables instead.
  */
 export const motionEasingTokens = {
     linear: "linear",
     standard: "cubic-bezier(0.2, 0, 0, 1)",
     standardAccelerate: "cubic-bezier(0.3, 0, 1, 1)",
     standardDecelerate: "cubic-bezier(0, 0, 0, 1)",
-    emphasized: "cubic-bezier(0.2, 0, 0, 1)",
+    emphasized: "cubic-bezier(0.3, 0, 0, 1)",
     emphasizedAccelerate: "cubic-bezier(0.3, 0, 0.8, 0.15)",
     emphasizedDecelerate: "cubic-bezier(0.05, 0.7, 0.1, 1)",
-} as const;
+};
 
 export const motionSystemTokens = {
     duration: motionDurationTokens,

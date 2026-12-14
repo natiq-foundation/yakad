@@ -10,6 +10,11 @@ dist/
 build/
 *.tsbuildinfo
 
+# Generated beside src/Theme/css/index.css, then copied into dist/Theme/css
+packages/ui/src/Theme/css/colors.css
+packages/ui/src/Theme/css/theme.css
+packages/ui/src/Theme/css/window.css
+
 # Environment variables
 .env
 .env.local

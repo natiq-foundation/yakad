@@ -13,10 +13,14 @@ test("the package root exports the zero-HTML document and typography APIs", () =
 test("the complete core and semantic layout APIs are exported", () => {
     const layout = source("src/Layout/index.ts");
     for (const component of [
-        "AspectRatio", "Box", "Center", "Container", "Flex", "Grid", "Footer", "Main",
-        "Semantic", "Spacer", "NavigationRail", "NavigationDrawer", "PageShell",
+        "AspectRatio", "Box", "Center", "Container", "Flex", "Grid", "Main",
+        "Semantic", "Spacer", "PageShell",
     ]) {
         assert.ok(layout.includes(`"./${component}"`), `missing layout export ${component}`);
+    }
+    const client = source("src/client.ts");
+    for (const component of ["Footer", "NavigationRail", "NavigationDrawer", "AppBar"]) {
+        assert.ok(client.includes(component), `missing client layout export ${component}`);
     }
 
     const flex = source("src/Layout/Flex/index.ts");
@@ -33,7 +37,7 @@ test("all new public layout components have CSS Modules and entry points", () =>
         "src/Layout/Spacer/Spacer.tsx", "src/Layout/Spacer/Spacer.module.css", "src/Layout/Spacer/index.ts",
         "src/Layout/Semantic/Semantic.tsx", "src/Layout/Semantic/Semantic.module.css", "src/Layout/Semantic/index.ts",
         "src/Typography/Typography.tsx", "src/Typography/Typography.module.css", "src/Typography/index.ts",
-        "src/Document/YakadDocument.tsx", "src/Document/index.ts",
+        "src/Document/YakadDocument.tsx", "src/Document/YakadThemeHead.tsx", "src/Document/index.ts",
     ];
 
     for (const file of files) assert.ok(existsSync(file), `missing ${file}`);
@@ -52,7 +56,7 @@ test("components using effects declare client boundaries", () => {
     for (const file of [
         "src/Button/Button.tsx",
         "src/ButtonGroup/ButtonGroup.tsx",
-        "src/Card/Card.tsx",
+        "src/Card/CardInteractive.tsx",
         "src/Text/TextField.tsx",
         "src/CheckBox/CheckBox.tsx",
         "src/Radio/Radio.tsx",
@@ -60,7 +64,7 @@ test("components using effects declare client boundaries", () => {
         "src/Avatar/Avatar.tsx",
         "src/Navigation/Navigation.tsx",
         "src/Layout/AppBar/AppBar.tsx",
-        "src/Layout/Footer/Footer.tsx",
+        "src/Layout/Footer/FooterScroll.tsx",
         "src/Layout/NavigationDrawer/NavigationDrawer.tsx",
     ]) {
         assert.match(source(file), /^"use client";/, `${file} must declare a client boundary`);
@@ -83,6 +87,8 @@ test("public layout and typography do not require consumer class or style props"
 test("static primitives remain server-compatible without unnecessary client boundaries", () => {
     for (const file of [
         "src/Input/Input.tsx",
+        "src/Card/Card.tsx",
+        "src/Layout/Footer/Footer.tsx",
         "src/Table/Table.tsx",
         "src/SvgIcon/SvgIcon.tsx",
         "src/Divider/Divider.tsx",

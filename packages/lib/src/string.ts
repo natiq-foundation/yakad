@@ -155,7 +155,6 @@ export {
     arabicDigitsToEnglish,
     removeArabicDiacritics,
     normalizeForSearch,
-    normalizedText,
     levenshteinDistance,
     getMaxDistance,
     isSimilarWord,

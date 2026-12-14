@@ -21,15 +21,15 @@
 .main[data-justify="around"] { justify-content: space-around; }
 .main[data-justify="evenly"] { justify-content: space-evenly; }
 
-@media (min-width: 600px) {
+@container yakad-window style(--yakad-window-medium: 1) {
     .main { gap: var(--yakad-main-gap-medium, var(--yakad-main-gap-compact, var(--yakad-main-gap, 0))); }
 }
-@media (min-width: 840px) {
+@container yakad-window style(--yakad-window-expanded: 1) {
     .main { gap: var(--yakad-main-gap-expanded, var(--yakad-main-gap-medium, var(--yakad-main-gap, 0))); }
 }
-@media (min-width: 1200px) {
+@container yakad-window style(--yakad-window-large: 1) {
     .main { gap: var(--yakad-main-gap-large, var(--yakad-main-gap-expanded, var(--yakad-main-gap, 0))); }
 }
-@media (min-width: 1600px) {
+@container yakad-window style(--yakad-window-extra-large: 1) {
     .main { gap: var(--yakad-main-gap-extra-large, var(--yakad-main-gap-large, var(--yakad-main-gap, 0))); }
 }

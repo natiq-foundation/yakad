@@ -76,55 +76,51 @@ export const buttonSizeTokens = {
     },
 } as const;
 
+const disabledLabelTokens = {
+    disabledContentColor: "var(--md-sys-color-on-surface)",
+    disabledContentOpacity: 0.38,
+    disabledIconColor: "var(--md-sys-color-on-surface)",
+    disabledIconOpacity: 0.38,
+} as const;
+
+const disabledContainerTokens = {
+    disabledContainerColor: "var(--md-sys-color-on-surface)",
+    disabledContainerOpacity: 0.12,
+} as const;
+
+const flatElevation = {
+    default: "level0",
+    hover: "level0",
+    focus: "level0",
+    pressed: "level0",
+    disabled: "level0",
+} as const;
+
 export const buttonVariantTokens = {
     filled: {
         containerColor: "var(--md-sys-color-primary)",
         contentColor: "var(--md-sys-color-on-primary)",
         iconColor: "var(--md-sys-color-on-primary)",
-        disabledContainerColor: "var(--md-sys-color-on-surface)",
-        disabledContainerOpacity: 0.1,
-        disabledContentColor: "var(--md-sys-color-on-surface-variant)",
-        disabledContentOpacity: 0.38,
-        disabledIconColor: "var(--md-sys-color-on-surface-variant)",
-        disabledIconOpacity: 0.38,
+        ...disabledContainerTokens,
+        ...disabledLabelTokens,
         stateLayerColor: "var(--md-sys-color-on-primary)",
-        elevation: {
-            default: "level0",
-            hover: "level1",
-            focus: "level0",
-            pressed: "level0",
-            disabled: "level0",
-        },
+        elevation: flatElevation,
     },
     filledTonal: {
         containerColor: "var(--md-sys-color-secondary-container)",
         contentColor: "var(--md-sys-color-on-secondary-container)",
         iconColor: "var(--md-sys-color-on-secondary-container)",
-        disabledContainerColor: "var(--md-sys-color-on-surface)",
-        disabledContainerOpacity: 0.1,
-        disabledContentColor: "var(--md-sys-color-on-surface-variant)",
-        disabledContentOpacity: 0.38,
-        disabledIconColor: "var(--md-sys-color-on-surface-variant)",
-        disabledIconOpacity: 0.38,
+        ...disabledContainerTokens,
+        ...disabledLabelTokens,
         stateLayerColor: "var(--md-sys-color-on-secondary-container)",
-        elevation: {
-            default: "level0",
-            hover: "level1",
-            focus: "level0",
-            pressed: "level0",
-            disabled: "level0",
-        },
+        elevation: flatElevation,
     },
     elevated: {
         containerColor: "var(--md-sys-color-surface-container-low)",
         contentColor: "var(--md-sys-color-primary)",
         iconColor: "var(--md-sys-color-primary)",
-        disabledContainerColor: "var(--md-sys-color-on-surface)",
-        disabledContainerOpacity: 0.1,
-        disabledContentColor: "var(--md-sys-color-on-surface-variant)",
-        disabledContentOpacity: 0.38,
-        disabledIconColor: "var(--md-sys-color-on-surface-variant)",
-        disabledIconOpacity: 0.38,
+        ...disabledContainerTokens,
+        ...disabledLabelTokens,
         stateLayerColor: "var(--md-sys-color-primary)",
         elevation: {
             default: "level1",
@@ -136,41 +132,24 @@ export const buttonVariantTokens = {
     },
     outlined: {
         containerColor: "transparent",
-        contentColor: "var(--md-sys-color-on-surface-variant)",
-        iconColor: "var(--md-sys-color-on-surface-variant)",
+        contentColor: "var(--md-sys-color-primary)",
+        iconColor: "var(--md-sys-color-primary)",
         disabledContainerColor: "transparent",
-        disabledContentColor: "var(--md-sys-color-on-surface-variant)",
-        disabledContentOpacity: 0.38,
-        disabledIconColor: "var(--md-sys-color-on-surface-variant)",
-        disabledIconOpacity: 0.38,
-        outlineColor: "var(--md-sys-color-outline-variant)",
-        disabledOutlineColor: "var(--md-sys-color-outline-variant)",
-        stateLayerColor: "var(--md-sys-color-on-surface-variant)",
-        elevation: {
-            default: "level0",
-            hover: "level0",
-            focus: "level0",
-            pressed: "level0",
-            disabled: "level0",
-        },
+        ...disabledLabelTokens,
+        outlineColor: "var(--md-sys-color-outline)",
+        disabledOutlineColor: "var(--md-sys-color-on-surface)",
+        disabledOutlineOpacity: 0.12,
+        stateLayerColor: "var(--md-sys-color-primary)",
+        elevation: flatElevation,
     },
     text: {
         containerColor: "transparent",
-        contentColor: "var(--md-sys-color-on-surface-variant)",
-        iconColor: "var(--md-sys-color-on-surface-variant)",
+        contentColor: "var(--md-sys-color-primary)",
+        iconColor: "var(--md-sys-color-primary)",
         disabledContainerColor: "transparent",
-        disabledContentColor: "var(--md-sys-color-on-surface-variant)",
-        disabledContentOpacity: 0.38,
-        disabledIconColor: "var(--md-sys-color-on-surface-variant)",
-        disabledIconOpacity: 0.38,
-        stateLayerColor: "var(--md-sys-color-on-surface-variant)",
-        elevation: {
-            default: "level0",
-            hover: "level0",
-            focus: "level0",
-            pressed: "level0",
-            disabled: "level0",
-        },
+        ...disabledLabelTokens,
+        stateLayerColor: "var(--md-sys-color-primary)",
+        elevation: flatElevation,
     },
 } as const;
 
@@ -178,7 +157,7 @@ export const buttonTokens = {
     sizes: buttonSizeTokens,
     variants: buttonVariantTokens,
     typography: {
-        label: "var(--md-sys-typescale-label-large-font)",
+        label: "var(--md-sys-typescale-label-large-family)",
     },
     shape: {
         default: "round",
