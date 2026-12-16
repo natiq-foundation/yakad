@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createElement, useEffect, type Dispatch, type SetStateAction } from "react";
 import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
+import { createRoot, hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { createLocalStorageContext } from "../src/createLocalStorageContext";
+import { validateStoredValue } from "../src/validateStored";
 import { activate, page, pair } from "./browser";
 
 type Theme = { theme: string };
@@ -81,13 +83,45 @@ test("storage stays on the origin that wrote it", async () => {
 
         await mount(right);
         assert.equal(api.current?.value.theme, "light");
-        assert.equal(JSON.parse(right.window.localStorage.getItem("preferences") ?? "").theme, "light");
+        assert.equal(right.window.localStorage.getItem("preferences"), null);
         assert.equal(right.window.document.cookie, "");
     } finally {
         act(() => root?.unmount());
         left.window.close();
         right.window.close();
     }
+});
+
+test("invalid storage data is rejected and the server render does not overwrite it", async () => {
+    const fallbackProfile = { name: "Guest", visits: 0 };
+    assert.deepEqual(
+        validateStoredValue(JSON.stringify({ name: "Ada", visits: "many" }), fallbackProfile),
+        { name: "Ada", visits: 0 },
+    );
+
+    const dom = page("app.example.com");
+    activate(dom);
+    localStorage.setItem("preferences", JSON.stringify({ theme: "dark" }));
+    const [Provider, useStored] = createLocalStorageContext("preferences", fallback);
+
+    function View() {
+        const [value] = useStored();
+        return createElement("p", null, value.theme);
+    }
+
+    const html = renderToString(createElement(Provider, null, createElement(View)));
+    assert.match(html, />light</);
+
+    const container = dom.window.document.getElementById("root");
+    assert.ok(container);
+    container.innerHTML = html;
+    await act(async () => {
+        hydrateRoot(container, createElement(Provider, null, createElement(View)));
+    });
+    assert.equal(container.textContent, "dark");
+    assert.equal(JSON.parse(localStorage.getItem("preferences") ?? "").theme, "dark");
+    assert.equal(document.cookie, "");
+    dom.window.close();
 });
 
 test("the storage hook throws outside its provider", () => {

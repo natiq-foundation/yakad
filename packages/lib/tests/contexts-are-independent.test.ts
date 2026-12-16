@@ -52,7 +52,7 @@ test("the same key keeps a cookie value and a separate storage value", async () 
                 createElement(StorageProvider, null, createElement(Probe))));
         });
         assert.equal(seen.cookie, "cookie");
-        assert.equal(JSON.parse(right.window.localStorage.getItem("session") ?? "").theme, "light");
+        assert.equal(right.window.localStorage.getItem("session"), null);
     } finally {
         act(() => root?.unmount());
         left.window.close();
