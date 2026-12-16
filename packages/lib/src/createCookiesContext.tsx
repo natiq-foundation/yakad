@@ -4,85 +4,128 @@ import {
     createContext,
     useContext,
     useEffect,
-    useRef,
     useState,
-    type Dispatch,
     type ReactNode,
+    type Dispatch,
     type SetStateAction,
 } from "react";
-import { readCookieState, subscribeCookie, writeCookieState, type CookieStoreOptions } from "./cookieStore";
 
-export type CookieContextOptions = CookieStoreOptions;
+type CookieOptions = {
+    domain?: string;
+    path?: string;
+    maxAgeDays?: number;
+    secure?: boolean;
+    sameSite?: "Lax" | "Strict" | "None";
+};
 
-function contextNameFromKey(key: string): string {
-    return key.charAt(0).toUpperCase()
-        + key.slice(1).replace(/([A-Z])/g, " $1").trim().replace(/ /g, "");
+function getCookie(name: string): string | undefined {
+    if (typeof document === "undefined") return undefined;
+
+    const match = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith(`${name}=`));
+
+    if (!match) return undefined;
+
+    try {
+        return decodeURIComponent(
+            match.split("=").slice(1).join("=")
+        );
+    } catch {
+        return undefined;
+    }
 }
 
-function sameJson(left: unknown, right: unknown): boolean {
-    return JSON.stringify(left) === JSON.stringify(right);
+function setCookie(
+    name: string,
+    value: string,
+    options: CookieOptions
+) {
+    if (typeof document === "undefined") return;
+
+    const {
+        domain,
+        path = "/",
+        maxAgeDays = 365,
+        sameSite = "Lax",
+    } = options;
+    const secure = typeof location !== "undefined" && location.protocol === "https:";
+
+    let cookieStr = `${name}=${encodeURIComponent(value)}; path=${path}; max-age=${maxAgeDays * 24 * 60 * 60}; SameSite=${sameSite}`;
+
+    if (domain) cookieStr += `; domain=${domain}`;
+    if (secure) cookieStr += "; Secure";
+
+    document.cookie = cookieStr;
 }
 
-/**
- * Cookie-only state shared with every subdomain through the cookie Domain attribute.
- * This context does not read or write localStorage.
- */
 export function createCookiesContext<T extends object>(
     cookieKey: string,
     defaultValue: T,
-    path = "/",
+    path: string = "/",
     domain?: string,
 ) {
-    const options: CookieContextOptions = { path, domain };
-    const contextName = contextNameFromKey(cookieKey);
+    const contextName =
+        cookieKey.charAt(0).toUpperCase() +
+        cookieKey
+            .slice(1)
+            .replace(/([A-Z])/g, " $1")
+            .trim()
+            .replace(/ /g, "");
+
     type ContextType = [T, Dispatch<SetStateAction<T>>];
+
     const CookieContext = createContext<ContextType | undefined>(undefined);
+
     CookieContext.displayName = contextName;
 
     const Provider = ({ children }: { children: ReactNode }) => {
-        const [state, setState] = useState<T>(defaultValue);
-        const seenAt = useRef(0);
-        const echo = useRef(false);
-        const skipNextWrite = useRef(true);
+        const [state, setState] = useState<T>(() => {
+            try {
+                const stored = getCookie(cookieKey);
 
-        const pull = () => {
-            const snapshot = readCookieState(cookieKey, defaultValue, options);
-            setState((previous) => {
-                seenAt.current = snapshot.updatedAt;
-                if (sameJson(previous, snapshot.data)) return previous;
-                echo.current = true;
-                return snapshot.data;
-            });
-        };
+                if (stored) {
+                    const parsed: unknown = JSON.parse(stored);
+
+                    if (
+                        parsed !== null &&
+                        typeof parsed === "object" &&
+                        !Array.isArray(parsed)
+                    ) {
+                        return {
+                            ...defaultValue,
+                            ...parsed,
+                        };
+                    }
+                }
+            } catch (error) {
+                console.error(
+                    `Failed to load ${cookieKey} from cookies`,
+                    error
+                );
+            }
+
+            return defaultValue;
+        });
 
         useEffect(() => {
-            pull();
-            return subscribeCookie(pull);
-            // The key and default are fixed by the factory call.
-            // eslint-disable-next-line react-hooks/exhaustive-deps
-        }, []);
-
-        useEffect(() => {
-            if (skipNextWrite.current) {
-                skipNextWrite.current = false;
-                return;
+            try {
+                setCookie(cookieKey, JSON.stringify(state), {
+                    path,
+                    domain,
+                });
+            } catch (error) {
+                console.error(
+                    `Failed to save ${cookieKey} to cookies`,
+                    error
+                );
             }
-            if (echo.current) {
-                echo.current = false;
-                return;
-            }
-            const written = writeCookieState(cookieKey, state, options, seenAt.current);
-            if (!sameJson(written.data, state)) {
-                seenAt.current = written.updatedAt;
-                echo.current = true;
-                setState(written.data);
-                return;
-            }
-            seenAt.current = written.updatedAt;
         }, [state]);
 
+        const contextValue: ContextType = [state, setState];
+
         return (
-            <CookieContext.Provider value={[state, setState]}>
+            <CookieContext.Provider value={contextValue}>
                 {children}
             </CookieContext.Provider>
         );
@@ -90,9 +133,13 @@ export function createCookiesContext<T extends object>(
 
     const useValue = (): ContextType => {
         const context = useContext(CookieContext);
+
         if (context === undefined) {
-            throw new Error(`use${contextName} must be used within a ${contextName}Provider`);
+            throw new Error(
+                `use${contextName} must be used within a ${contextName}Provider`
+            );
         }
+
         return context;
     };
 
