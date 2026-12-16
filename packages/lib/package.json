@@ -9,7 +9,7 @@
         "build": "tsc",
         "typecheck": "tsc --noEmit",
         "lint": "eslint src/**/*.{ts,tsx}",
-        "test": "echo \"No tests specified\" && exit 0",
+        "test": "tsx --test tests/cookie-context.test.ts tests/storage-context.test.ts tests/contexts-are-independent.test.ts",
         "prepublishOnly": "npm run lint && npm run test && npm run build && npm run typecheck"
     },
     "keywords": [
@@ -24,7 +24,9 @@
         "react": "^19.2.0",
         "react-dom": "^19.2.0"
     },
-    "devDependencies": {},
+    "devDependencies": {
+        "jsdom": "^26.1.0"
+    },
     "engines": {
         "node": ">=16.0.0"
     },
